@@ -3,94 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مزارع الأقصى | منتجات طبيعية ولحوم نعام</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>مزارع الأقصى | AL AQSA FARMS - منتجات طبيعية ولحوم نعام طازجة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8f7f3;
+      --brand: #153c21;
+      --brand-2: #1f5430;
+      --gold: #d4a017;
+      --gold-light: #f0ca59;
+      --wood: #4a3127;
+      --bg: #f6f2e8;
       --surface: #ffffff;
       --ink: #1b221d;
-      --muted: #5d6860;
-      --line: #e4e7e2;
-      --brand: #1a4326;
-      --gold: #c8961e;
-      --danger: #991b1b;
-      --ok: #166534;
+      --muted: #5d665f;
+      --line: #e4ddcd;
+      --wa: #128c7e;
+      --shadow: 0 10px 28px rgba(21, 60, 33, 0.08);
     }
     * { box-sizing: border-box; font-family: 'Cairo', Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(212, 160, 23, 0.10) 1px, transparent 1px),
+        radial-gradient(rgba(21, 60, 33, 0.05) 1px, var(--bg) 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
 
-    /* Top Announcement */
+    /* Announcement Bar */
     .topbar {
-      background: var(--brand);
-      color: #f4efe2;
+      background: #0e2916;
+      color: #f4ebd2;
       text-align: center;
       font-size: 0.85rem;
       padding: 8px 12px;
-      font-weight: 600;
+      font-weight: 700;
+      border-bottom: 2px solid var(--gold);
     }
 
     /* Header */
     header {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
     }
     .header-inner {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 14px 18px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
     .brand-mark {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: var(--brand); color: var(--gold);
-      display: grid; place-items: center; font-weight: 800; font-size: 1rem;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: var(--gold-light); border: 2px solid var(--gold);
+      display: grid; place-items: center; font-weight: 900; font-size: 1.05rem;
     }
-    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; font-weight: 700; }
+    .nav-links { display: flex; gap: 16px; font-weight: 700; font-size: 0.92rem; flex-wrap: wrap; }
     .nav-links a { color: var(--ink); text-decoration: none; }
     .nav-links a:hover { color: var(--brand); }
     .cart-trigger {
-      background: var(--ink); color: #fff; border: 0;
-      padding: 9px 15px; border-radius: 8px; font-weight: 700; cursor: pointer;
+      background: var(--brand); color: #fff; border: 0;
+      padding: 9px 16px; border-radius: 10px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cart-badge {
+      background: var(--gold); color: #1a211b;
+      padding: 1px 8px; border-radius: 999px; font-size: 0.82rem; font-weight: 900;
     }
 
-    /* Collection Header (Emosha style) */
-    .collection-hero {
-      max-width: 1240px;
-      margin: 22px auto 0;
+    /* Hero Banner */
+    .hero {
+      max-width: 1280px;
+      margin: 20px auto 0;
       padding: 0 18px;
     }
-    .collection-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
+    .hero-card {
+      background:
+        linear-gradient(110deg, rgba(16, 48, 26, 0.95) 0%, rgba(26, 67, 38, 0.88) 55%, rgba(74, 49, 39, 0.85) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      border: 2px solid rgba(212, 160, 23, 0.5);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
     }
-    .collection-box h1 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 800; }
+    .hero-card h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 900; }
+    .hero-card h1 span { color: var(--gold-light); }
+    .hero-card p { margin: 0 0 18px; max-width: 720px; color: #ebf2ec; font-size: 1rem; line-height: 1.7; }
+    .hero-note {
+      display: inline-block;
+      background: rgba(212, 160, 23, 0.18);
+      border: 1px solid var(--gold);
+      color: #ffe8a3;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
     .specs-list {
-      display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none;
+      display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none;
     }
     .specs-list li {
-      background: #f2f5f2; border: 1px solid #dce3dc; color: var(--brand);
-      font-size: 0.82rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
     }
 
     /* Toolbar */
     .toolbar {
-      max-width: 1240px;
-      margin: 16px auto;
-      padding: 12px 18px;
+      max-width: 1280px;
+      margin: 20px auto 16px;
+      padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
       display: flex;
       gap: 10px;
       align-items: center;
@@ -99,143 +139,219 @@
     }
     .toolbar-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .toolbar input, .toolbar select {
-      border: 1px solid var(--line); border-radius: 8px;
-      padding: 8px 11px; font-size: 0.88rem; background: #fff; color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--ink);
     }
-    .count-label { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+    .count-label { font-size: 0.88rem; color: var(--brand); font-weight: 800; }
 
-    /* Grid */
-    .grid-wrap { max-width: 1240px; margin: 0 auto 48px; padding: 0 18px; }
+    /* Category Pills */
+    .pills {
+      max-width: 1280px;
+      margin: 0 auto 20px;
+      padding: 0 18px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--wood);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.9rem;
+      transition: .2s;
+    }
+    .pill.active, .pill:hover {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    /* Product Grid */
+    .grid-wrap { max-width: 1280px; margin: 0 auto 56px; padding: 0 18px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 4px 16px rgba(21,60,33,.05);
+      transition: transform .2s, box-shadow .2s;
     }
-    .img-box { position: relative; aspect-ratio: 4 / 3; background: #eef0ec; overflow: hidden; }
-    .img-box img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; display: block; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .img-box {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #ede9de;
+      overflow: hidden;
+    }
+    .img-box img {
+      width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;
+    }
+    .img-nav {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      background: rgba(0,0,0,0.55); color: #fff; border: 0;
+      width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+      font-weight: 900; display: grid; place-items: center;
+    }
+    .img-nav.prev { right: 8px; }
+    .img-nav.next { left: 8px; }
+    .img-dots {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 5px;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+    }
+    .dot.active { background: var(--gold-light); transform: scale(1.2); }
     .badge {
       position: absolute; top: 10px; right: 10px;
-      font-size: 0.75rem; font-weight: 800; padding: 3px 9px; border-radius: 6px;
-      background: rgba(255,255,255,0.94); color: var(--ink);
+      font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: rgba(21, 60, 33, 0.9); color: #ffe8a3;
     }
-    .badge.soldout { background: #fee2e2; color: var(--danger); }
-    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
-    .vendor { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
-    .title { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.35; }
-    .meta { font-size: 0.82rem; color: var(--muted); }
-    .price-row { margin-top: auto; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .price { font-weight: 800; font-size: 1.05rem; color: var(--brand); }
-    .unit { font-size: 0.75rem; color: var(--muted); }
+    .badge.special { background: var(--gold); color: #1b221d; }
+    .card-body { padding: 15px; display: flex; flex-direction: column; flex: 1; gap: 7px; }
+    .cat-line { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+    .title { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--wood); line-height: 1.35; }
+    .meta { font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+    .price-row { margin-top: auto; padding-top: 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .price { font-weight: 900; font-size: 1.12rem; color: var(--brand); }
+    .unit { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
     .btn-add {
-      width: 100%; border: 0; border-radius: 8px; padding: 10px;
-      font-weight: 800; cursor: pointer; background: var(--brand); color: #fff;
+      width: 100%; border: 0; border-radius: 10px; padding: 11px;
+      font-weight: 800; cursor: pointer; background: var(--brand); color: #fff; font-size: 0.92rem;
     }
-    .btn-add:disabled { background: #d6dbd6; color: #5f6860; cursor: not-allowed; }
+    .btn-add:hover { background: var(--brand-2); }
+    .btn-wa-order {
+      width: 100%; border: 0; border-radius: 10px; padding: 11px;
+      font-weight: 800; cursor: pointer; background: var(--wa); color: #fff;
+      font-size: 0.92rem; text-decoration: none; text-align: center; display: block;
+    }
 
     /* Cart Drawer */
-    .drawer-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200;
-    }
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 200; }
     .drawer-backdrop.open { display: block; }
     .drawer {
-      position: fixed; top: 0; left: 0; width: min(390px, 94vw); height: 100vh;
-      background: var(--surface); z-index: 210; padding: 18px;
-      display: flex; flex-direction: column; transform: translateX(-100%); transition: .22s;
+      position: fixed; top: 0; left: 0; width: min(400px, 94vw); height: 100vh;
+      background: var(--surface); z-index: 210; padding: 20px;
+      display: flex; flex-direction: column; transform: translateX(-100%); transition: .24s;
+      border-right: 4px solid var(--gold);
     }
     .drawer.open { transform: translateX(0); }
     .drawer-items { flex: 1; overflow-y: auto; margin: 12px 0; }
     .drawer-item { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
     .qty { display: flex; align-items: center; gap: 6px; }
-    .qty button { width: 26px; height: 26px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; font-weight: 800; }
+    .qty button { width: 28px; height: 28px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; font-weight: 800; }
 
-    /* Modal & Lightbox */
+    /* Checkout Modal & Lightbox */
     .modal-bg, .lightbox {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78);
       z-index: 300; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-bg.open, .lightbox.open { display: flex; }
     .modal {
-      background: var(--surface); width: 100%; max-width: 470px;
-      border-radius: 14px; padding: 20px; max-height: 92vh; overflow-y: auto;
+      background: var(--surface); width: 100%; max-width: 480px;
+      border-radius: 16px; padding: 22px; max-height: 92vh; overflow-y: auto;
+      border-top: 6px solid var(--gold);
     }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; color: var(--wood); }
     .field input, .field select, .field textarea {
-      width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 8px;
+      width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.94rem;
     }
-    .lightbox img { max-width: 94vw; max-height: 86vh; border-radius: 10px; }
+    .lightbox-inner { position: relative; max-width: 94vw; max-height: 88vh; text-align: center; }
+    .lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 12px; border: 3px solid var(--gold); }
+    .lb-close {
+      position: fixed; top: 18px; left: 22px; background: var(--gold); color: #111;
+      border: 0; padding: 8px 16px; border-radius: 8px; font-weight: 800; cursor: pointer;
+    }
 
     footer {
-      background: var(--surface); border-top: 1px solid var(--line);
-      padding: 24px 18px; text-align: center; color: var(--muted); font-size: 0.88rem;
+      background: #0e2916;
+      color: #e8e2d3;
+      padding: 28px 18px;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+      font-size: 0.9rem;
+      line-height: 1.8;
     }
+    footer a { color: var(--gold-light); text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
-  <div class="topbar">توصيل مبرد لباب البيت • دفع عند الاستلام أو فودافون كاش • واتساب 01202152369</div>
+  <div class="topbar">🌿 منتجات طازجة نيئة ومتبلة جاهزة للطهي (لا يوجد مطبوخ) • المريوطية هرم & طريق الإسماعيلية • واتساب: 01202152369 | 01067466422</div>
 
   <header>
     <div class="header-inner">
       <a class="brand" href="#">
         <div class="brand-mark">AQ</div>
         <div>
-          <div style="font-weight:800; line-height:1.1;">مزارع الأقصى</div>
-          <div style="font-size:0.75rem; color:var(--muted);">AL AQSA FARMS</div>
+          <div style="font-weight:900; font-size:1.1rem; line-height:1.1;">مزارع الأقصى</div>
+          <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">AL AQSA FARMS</div>
         </div>
       </a>
       <nav class="nav-links">
-        <a href="#catalog">المنتجات</a>
-        <a href="https://www.facebook.com/profile.php?id=100081577300468&mibextid=ZbWKwL" target="_blank">فيسبوك</a>
-        <a href="https://wa.me/201202152369" target="_blank">واتساب</a>
+        <a href="#catalog">المنيو الكامل</a>
+        <a href="https://www.facebook.com/profile.php?id=100081577300468&mibextid=ZbWKwL" target="_blank">صفحة فيسبوك</a>
+        <a href="https://wa.me/201202152369" target="_blank">واتساب الطلبات</a>
       </nav>
-      <button class="cart-trigger" onclick="toggleDrawer(true)">السلة (<span id="cart-count">0</span>)</button>
+      <button class="cart-trigger" onclick="toggleDrawer(true)">
+        🛒 السلة <span class="cart-badge" id="cart-count">0</span>
+      </button>
     </div>
   </header>
 
-  <section class="collection-hero">
-    <div class="collection-box">
-      <h1>لحوم نعام ومنتجات مزرعة طبيعية</h1>
-      <div style="color:var(--muted); font-size:0.92rem;">تقطيع طازج حسب الطلب • شفافية كاملة في الوزن ونسبة الدهون • تجهيز نظيف.</div>
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-note">✨ طازج من المزرعة مباشرة — نيئ أو متبل وجاهز للطهي في بيتك</div>
+      <h1>مزارع <span>الأقصى</span> للنعام والدواجن ومنتجات المزرعة</h1>
+      <p>
+        اختر من أكبر تشكيلة لحوم نعام طازجة، دواجن بلدي وتجهيزات متبلة، زبدة بلدي، زيت زيتون، عسل سدر جبلي أصلي، بالإضافة إلى أصناف الطلب المخصوص (لحم غزال، خراف برقي كاملة، فخذة ودبوس نعامة كاملين).
+      </p>
       <ul class="specs-list">
-        <li>بدون هرمونات</li>
-        <li>تجهيز وتغليف صحي</li>
-        <li>تحديد نسبة الدهون</li>
-        <li>تأكيد سريع قبل الشحن</li>
+        <li>🥩 لحوم نيئة وطازجة 100%</li>
+        <li>🔪 تقطيع وتغليف صحي</li>
+        <li>🚚 توصيل مبرد لباب البيت</li>
+        <li>💵 دفع عند الاستلام أو فودافون كاش</li>
       </ul>
     </div>
   </section>
 
   <section class="toolbar" id="catalog">
     <div class="toolbar-group">
-      <input type="search" id="search-input" placeholder="ابحث عن قطعة أو صنف..." oninput="applyFilters()" />
-      <select id="cat-select" onchange="applyFilters()">
-        <option value="all">كل الأقسام</option>
-        <option value="نعام">لحوم نعام</option>
-        <option value="دواجن وبيض">دواجن وبيض</option>
-        <option value="بوكسات">عروض وبوكسات</option>
-      </select>
-      <select id="stock-select" onchange="applyFilters()">
-        <option value="all">الكل (متوفر وغير متوفر)</option>
-        <option value="in">المتوفر فقط</option>
-      </select>
-    </div>
-    <div class="toolbar-group">
+      <input type="search" id="search-input" placeholder="ابحث عن صنف (نعام، بانيه، عسل، غزال...)" oninput="applyFilters()" style="min-width:250px;" />
       <select id="sort-select" onchange="applyFilters()">
-        <option value="featured">الترتيب: المميز</option>
+        <option value="featured">الترتيب: الافتراضي</option>
         <option value="price-asc">السعر: من الأقل للأعلى</option>
         <option value="price-desc">السعر: من الأعلى للأقل</option>
       </select>
-      <span class="count-label" id="result-count">0 منتج</span>
     </div>
+    <span class="count-label" id="result-count">0 منتج</span>
   </section>
+
+  <div class="pills" id="pills">
+    <button class="pill active" onclick="setCat('all', this)">الكل</button>
+    <button class="pill" onclick="setCat('نعام طازج', this)">لحوم نعام طازجة</button>
+    <button class="pill" onclick="setCat('مصنعات نعام', this)">تجهيزات ومصنعات النعام</button>
+    <button class="pill" onclick="setCat('دواجن', this)">دواجن طازجة ومتبلة</button>
+    <button class="pill" onclick="setCat('خيرات المزرعة', this)">زبدة وعسل وزيت زيتون</button>
+    <button class="pill" onclick="setCat('بالطلب المخصوص', this)">بالطلب (واتساب)</button>
+  </div>
 
   <main class="grid-wrap">
     <div class="grid" id="grid"></div>
@@ -245,26 +361,26 @@
   <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="drawer">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="margin:0;">سلة الطلبات</h3>
-      <button onclick="toggleDrawer(false)" style="border:0; background:none; font-size:1.2rem; cursor:pointer;">✕</button>
+      <h3 style="margin:0; color:var(--brand);">🛒 سلة الطلبات</h3>
+      <button onclick="toggleDrawer(false)" style="border:0; background:none; font-size:1.3rem; cursor:pointer;">✕</button>
     </div>
     <div class="drawer-items" id="drawer-items"></div>
     <div style="border-top:1px solid var(--line); padding-top:12px;">
-      <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; font-weight:900; font-size:1.08rem; margin-bottom:10px; color:var(--brand);">
         <span>الإجمالي</span>
         <span id="drawer-total">0 ج.م</span>
       </div>
-      <button class="btn-add" onclick="openCheckout()">إتمام الطلب (Checkout)</button>
+      <button class="btn-add" onclick="openCheckout()">إتمام الطلب وتحديد العنوان ←</button>
     </div>
   </aside>
 
   <!-- Checkout Modal -->
   <div class="modal-bg" id="checkout-modal">
     <div class="modal">
-      <h3 style="margin:0 0 12px;">إتمام الطلب</h3>
+      <h3 style="margin:0 0 12px; color:var(--brand);">إتمام الطلب</h3>
       <form onsubmit="submitOrder(event)">
-        <div class="field"><label>الاسم *</label><input id="c-name" required /></div>
-        <div class="field"><label>رقم الموبايل *</label><input id="c-phone" required /></div>
+        <div class="field"><label>الاسم بالكامل *</label><input id="c-name" required /></div>
+        <div class="field"><label>رقم الموبايل *</label><input id="c-phone" required placeholder="01xxxxxxxxx" /></div>
         <div class="field"><label>العنوان بالتفصيل *</label><textarea id="c-addr" rows="2" required></textarea></div>
         <div class="field">
           <label>طريقة الدفع</label>
@@ -274,184 +390,7 @@
           </select>
         </div>
         <div class="field"><label>ملاحظات التقطيع / التوصيل</label><input id="c-notes" /></div>
-        <div id="c-summary" style="background:#f4f5f2; padding:10px; border-radius:8px; font-size:0.86rem; margin-bottom:12px;"></div>
+        <div id="c-summary" style="background:#f5f2e9; padding:10px; border-radius:8px; font-size:0.86rem; margin-bottom:12px;"></div>
         <div style="display:flex; gap:8px;">
-          <button type="submit" class="btn-add" id="c-submit">تأكيد الطلب</button>
-          <button type="button" onclick="closeCheckout()" style="border:1px solid var(--line); background:#fff; border-radius:8px; padding:0 14px; cursor:pointer;">إلغاء</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="معاينة" />
-  </div>
-
-  <footer>
-    مزارع الأقصى • خدمة العملاء: 01202152369 • سياسة التوصيل: يتم تأكيد الموعد والوزن النهائي قبل الشحن.
-  </footer>
-
-  <script>
-    const GOOGLE_SHEET_WEBHOOK_URL = ""; // ضع رابط Apps Script هنا لتسجيل الطلبات + إشعار الإيميل
-    const WHATSAPP_PHONE = "201202152369";
-
-    const products = [
-      { id: 1, cat: "نعام", vendor: "مزارع الأقصى", name: "لحم نعام صافي (1 كجم)", meta: "دهون 0% • تقطيع طازج", price: 450, inStock: true, img: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=900" },
-      { id: 2, cat: "نعام", vendor: "مزارع الأقصى", name: "ستيك نعام (1 كجم)", meta: "شرائح للشواء • تغليف مفرغ", price: 520, inStock: true, img: "https://images.unsplash.com/photo-1544025162-d76694265947?w=900" },
-      { id: 3, cat: "نعام", vendor: "مزارع الأقصى", name: "كبدة نعام (1 كجم)", meta: "طازجة • مناسبة للقلي والشواء", price: 320, inStock: true, img: "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=900" },
-      { id: 4, cat: "دواجن وبيض", vendor: "مزارع الأقصى", name: "دواجن بلدي كاملة", meta: "تنظيف مجاني • وزن تقريبي", price: 180, inStock: true, img: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=900" },
-      { id: 5, cat: "دواجن وبيض", vendor: "مزارع الأقصى", name: "صدور فراخ مخلية (1 كجم)", meta: "جاهزة للتتبيل", price: 240, inStock: false, img: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=900" },
-      { id: 6, cat: "بوكسات", vendor: "مزارع الأقصى", name: "بوكس عزومة المزرعة", meta: "تشكيلة نعام + دواجن", price: 1150, inStock: true, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900" }
-    ];
-
-    let cart = [];
-
-    function applyFilters() {
-      const q = document.getElementById("search-input").value.trim().toLowerCase();
-      const cat = document.getElementById("cat-select").value;
-      const stock = document.getElementById("stock-select").value;
-      const sort = document.getElementById("sort-select").value;
-
-      let list = products.filter(p =>
-        (!q || p.name.toLowerCase().includes(q) || p.meta.toLowerCase().includes(q)) &&
-        (cat === "all" || p.cat === cat) &&
-        (stock === "all" || p.inStock)
-      );
-
-      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
-      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
-
-      document.getElementById("result-count").textContent = `${list.length} منتج`;
-      const grid = document.getElementById("grid");
-      grid.innerHTML = list.map(p => `
-        <article class="card">
-          <div class="img-box">
-            <img src="${p.img}" alt="${p.name}" onclick="openLightbox('${p.img}')" />
-            <span class="badge ${p.inStock ? "" : "soldout"}">${p.inStock ? p.cat : "نفدت الكمية"}</span>
-          </div>
-          <div class="card-body">
-            <div class="vendor">${p.vendor}</div>
-            <h3 class="title">${p.name}</h3>
-            <div class="meta">${p.meta}</div>
-            <div class="price-row">
-              <span class="price">${p.price.toLocaleString()} ج.م</span>
-              <span class="unit">لكل وحدة</span>
-            </div>
-            <button class="btn-add" ${p.inStock ? "" : "disabled"} onclick="addToCart(${p.id})">
-              ${p.inStock ? "أضف للسلة" : "غير متوفر حالياً"}
-            </button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function addToCart(id) {
-      const p = products.find(x => x.id === id);
-      const item = cart.find(x => x.id === id);
-      if (item) item.qty += 1;
-      else cart.push({ ...p, qty: 1 });
-      renderCart();
-      toggleDrawer(true);
-    }
-
-    function changeQty(id, d) {
-      const idx = cart.findIndex(x => x.id === id);
-      if (idx === -1) return;
-      cart[idx].qty += d;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      renderCart();
-    }
-
-    function renderCart() {
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById("cart-count").textContent = count;
-      document.getElementById("drawer-total").textContent = `${total.toLocaleString()} ج.م`;
-      const box = document.getElementById("drawer-items");
-      if (!cart.length) {
-        box.innerHTML = `<div style="color:var(--muted); font-size:0.9rem;">السلة فارغة.</div>`;
-        return;
-      }
-      box.innerHTML = cart.map(i => `
-        <div class="drawer-item">
-          <div>
-            <div style="font-weight:700; font-size:0.9rem;">${i.name}</div>
-            <div style="color:var(--muted); font-size:0.82rem;">${(i.price * i.qty).toLocaleString()} ج.م</div>
-          </div>
-          <div class="qty">
-            <button onclick="changeQty(${i.id}, -1)">-</button>
-            <span>${i.qty}</span>
-            <button onclick="changeQty(${i.id}, 1)">+</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function toggleDrawer(open) {
-      document.getElementById("drawer").classList.toggle("open", open);
-      document.getElementById("drawer-backdrop").classList.toggle("open", open);
-    }
-
-    function openCheckout() {
-      if (!cart.length) return alert("أضف منتجاً أولاً.");
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById("c-summary").innerHTML =
-        cart.map(i => `${i.name} × ${i.qty}`).join("، ") + `<br><strong>الإجمالي: ${total.toLocaleString()} ج.م</strong>`;
-      toggleDrawer(false);
-      document.getElementById("checkout-modal").classList.add("open");
-    }
-
-    function closeCheckout() {
-      document.getElementById("checkout-modal").classList.remove("open");
-    }
-
-    async function submitOrder(e) {
-      e.preventDefault();
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const payload = {
-        date: new Date().toLocaleString("ar-EG"),
-        name: document.getElementById("c-name").value.trim(),
-        phone: document.getElementById("c-phone").value.trim(),
-        address: document.getElementById("c-addr").value.trim(),
-        payment: document.getElementById("c-pay").value,
-        notes: document.getElementById("c-notes").value.trim(),
-        items: cart.map(i => `${i.name} (${i.qty})`).join(" | "),
-        total: `${total} ج.م`
-      };
-
-      if (GOOGLE_SHEET_WEBHOOK_URL) {
-        try {
-          await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-        } catch (err) { console.error(err); }
-      }
-
-      const msg = encodeURIComponent(
-        `طلب جديد - مزارع الأقصى:\nالاسم: ${payload.name}\nالموبايل: ${payload.phone}\nالعنوان: ${payload.address}\nالدفع: ${payload.payment}\nالأصناف: ${payload.items}\nالإجمالي: ${payload.total}`
-      );
-      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, "_blank");
-
-      cart = [];
-      renderCart();
-      closeCheckout();
-      e.target.reset();
-    }
-
-    function openLightbox(src) {
-      document.getElementById("lightbox-img").src = src;
-      document.getElementById("lightbox").classList.add("open");
-    }
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
-    }
-
-    applyFilters();
-    renderCart();
-  </script>
-</body>
-</html>
+          <button type="submit" class="btn-add">تأكيد وإرسال الطلب</button>
+          <button type="
