@@ -1,868 +1,134 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مزارع الأقصى للنعام والدواجن | Al-Aqsa Farms</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        gold: {
-                            DEFAULT: '#D4AF37',
-                            light: '#F3E5AB',
-                            dark: '#AA820A',
-                            muted: 'rgba(212, 175, 55, 0.15)'
-                        },
-                        obsidian: {
-                            950: '#060606',
-                            900: '#0B0B0B',
-                            800: '#121212',
-                            700: '#1A1A1A',
-                            600: '#262626'
-                        },
-                        platinum: {
-                            light: '#F5F5F5',
-                            DEFAULT: '#E0E0E0',
-                            muted: '#9E9E9E'
-                        }
-                    },
-                    fontFamily: {
-                        arabic: ['Cairo', 'sans-serif'],
-                        english: ['Inter', 'sans-serif']
-                    },
-                    boxShadow: {
-                        'gold-glow': '0 0 28px rgba(212, 175, 55, 0.28)',
-                        'gold-soft': '0 6px 24px rgba(212, 175, 55, 0.14)'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #0B0B0B;
-            color: #E0E0E0;
-            font-family: 'Cairo', sans-serif;
-            overflow-x: hidden;
-        }
-        body.lang-en {
-            font-family: 'Inter', sans-serif;
-        }
-        .glass-card {
-            background: linear-gradient(155deg, rgba(24, 24, 24, 0.92), rgba(13, 13, 13, 0.96));
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .glass-card:hover {
-            border-color: rgba(212, 175, 55, 0.65);
-            transform: translateY(-5px);
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 22px rgba(212, 175, 55, 0.18);
-        }
-        .text-gold-gradient {
-            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA820A 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .btn-gold {
-            background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #B8860B 100%);
-            background-size: 200% auto;
-            color: #0B0B0B;
-            transition: all 0.3s ease;
-        }
-        .btn-gold:hover {
-            background-position: right center;
-            box-shadow: 0 0 22px rgba(212, 175, 55, 0.5);
-            transform: translateY(-1px);
-        }
-        .gold-ring {
-            background: linear-gradient(135deg, #F3E5AB, #D4AF37, #7A5C00);
-            padding: 2.5px;
-        }
-        .hero-bg {
-            background:
-                radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 82% 75%, rgba(212, 175, 55, 0.09) 0%, transparent 45%),
-                linear-gradient(180deg, #060606 0%, #0B0B0B 65%, #121212 100%);
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0B0B0B; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
-
-        .cart-drawer {
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform;
-        }
-        .cart-drawer.closed-rtl { transform: translateX(-100%); }
-        .cart-drawer.closed-ltr { transform: translateX(100%); }
-        .cart-drawer.open { transform: translateX(0); }
-
-        @keyframes slideUpFade {
-            0% { opacity: 0; transform: translate(-50%, 20px); }
-            15% { opacity: 1; transform: translate(-50%, 0); }
-            85% { opacity: 1; transform: translate(-50%, 0); }
-            100% { opacity: 0; transform: translate(-50%, -10px); }
-        }
-        .toast-animate { animation: slideUpFade 2.6s ease forwards; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مزارع الأقصى للنعام والدواجن</title>
+  <style>
+    :root { --bg: #f6f7f4; --card: #fff; --ink: #1b241d; --accent: #1f6f43; --muted: #5c6b60; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    header { background: var(--accent); color: #fff; padding: 20px; text-align: center; }
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+    @media (max-width: 860px) { .container { grid-template-columns: 1fr; } }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.06); display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 180px; object-fit: cover; cursor: zoom-in; }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .price { font-weight: bold; color: var(--accent); font-size: 1.05rem; }
+    .desc { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+    button { cursor: pointer; border: 0; border-radius: 8px; padding: 10px 12px; font-weight: bold; }
+    .btn-add { background: var(--accent); color: #fff; width: 100%; }
+    .cart { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.06); height: fit-content; position: sticky; top: 16px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; font-size: .92rem; }
+    .btn-wa { background: #128c7e; color: #fff; width: 100%; margin-top: 12px; font-size: 1rem; }
+    .btn-remove { background: #fee2e2; color: #991b1b; padding: 4px 8px; font-size: .8rem; }
+    /* Lightbox لتكبير الصور */
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 88vh; border-radius: 10px; }
+    .lightbox-close { position: fixed; top: 18px; left: 24px; background: #fff; color: #111; padding: 8px 14px; border-radius: 8px; }
+  </style>
 </head>
-<body class="bg-obsidian-900 text-platinum antialiased selection:bg-gold selection:text-obsidian-950">
+<body>
+  <header>
+    <h1>مزارع الأقصى للنعام والدواجن</h1>
+    <p>منيو موسع + تكبير الصور + طلب مباشر عبر واتساب</p>
+  </header>
 
-    <header class="sticky top-0 z-40 w-full bg-obsidian-950/92 backdrop-blur-md border-b border-gold/25">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <a href="#home" class="flex items-center gap-3 group">
-                    <div class="w-12 h-12 rounded-full gold-ring flex items-center justify-center shadow-gold-soft shrink-0">
-                        <div class="w-full h-full rounded-full bg-obsidian-950 flex flex-col items-center justify-center relative">
-                            <i class="fa-solid fa-crown text-gold text-[9px] -mb-0.5"></i>
-                            <i class="fa-solid fa-feather-pointed text-gold-light text-base group-hover:scale-110 transition-transform"></i>
-                        </div>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="text-base sm:text-lg font-extrabold text-gold-gradient leading-tight tracking-wide" data-i18n="brandName">مزارع الأقصى</span>
-                        <span class="text-[10px] sm:text-[11px] font-semibold text-platinum-muted tracking-wider uppercase" data-i18n="brandSub">AL AQSA FARMS</span>
-                    </div>
-                </a>
+  <main class="container">
+    <section class="menu-grid" id="menu"></section>
 
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold">
-                    <a href="#home" class="text-platinum hover:text-gold transition-colors" data-i18n="navHome">الرئيسية</a>
-                    <a href="#catalog" onclick="setCategory('ostrich_cuts')" class="text-platinum hover:text-gold transition-colors" data-i18n="navOstrich">قطيعات النعام</a>
-                    <a href="#catalog" onclick="setCategory('ostrich_processed')" class="text-platinum hover:text-gold transition-colors" data-i18n="navProcessed">مصنعات النعام</a>
-                    <a href="#catalog" onclick="setCategory('poultry_marinated')" class="text-platinum hover:text-gold transition-colors" data-i18n="navMarinated">دواجن متبلة</a>
-                    <a href="#catalog" onclick="setCategory('poultry_fresh')" class="text-platinum hover:text-gold transition-colors" data-i18n="navFresh">دواجن طازجة</a>
-                    <a href="#contact" class="text-platinum hover:text-gold transition-colors" data-i18n="navContact">تواصل معنا</a>
-                </nav>
-
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                    <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full border border-gold/45 bg-obsidian-800 hover:bg-gold/15 text-gold-light text-xs font-bold tracking-wide transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-globe text-[11px]"></i>
-                        <span id="langToggleText">EN</span>
-                    </button>
-
-                    <button onclick="openCart()" class="relative p-2.5 sm:px-4 sm:py-2 rounded-full bg-gold/15 hover:bg-gold/25 border border-gold/55 text-gold-light transition-all flex items-center gap-2 shadow-gold-soft">
-                        <i class="fa-solid fa-basket-shopping text-base"></i>
-                        <span class="hidden sm:inline text-xs font-bold" data-i18n="cartBtn">السلة</span>
-                        <span id="navCartCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-obsidian-950 text-[11px] font-extrabold">0</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <section id="home" class="relative hero-bg pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-gold/15 overflow-hidden">
-        <div class="absolute top-0 left-0 w-36 h-36 border-t-2 border-l-2 border-gold/20 pointer-events-none"></div>
-        <div class="absolute bottom-0 right-0 w-36 h-36 border-b-2 border-r-2 border-gold/20 pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gold/50 bg-obsidian-800/90 backdrop-blur-sm mb-6 shadow-gold-soft">
-                <i class="fa-solid fa-certificate text-gold text-sm"></i>
-                <span class="text-xs sm:text-sm font-bold text-gold-light" data-i18n="heroBadge">منتج أورجانيك 100% - جودة لا تُقارن</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-4 leading-tight">
-                <span class="text-gold-gradient" data-i18n="heroTitle">مزارع الأقصى للنعام والدواجن</span>
-            </h1>
-
-            <p class="max-w-2xl mx-auto text-sm sm:text-lg text-platinum-muted leading-relaxed mb-6" data-i18n="heroSubtitle">
-                من المزرعة مباشرة إلى مائدتك — أجود قطيعات لحوم النعام الطازجة والمصنعات والدواجن الأورجانيك الطبيعية 100%، مذبوحة يومياً تحت إشراف بيطري.
-            </p>
-
-            <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-gold-light/90 mb-9">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-obsidian-800/80 border border-gold/25">
-                    <i class="fa-solid fa-location-dot text-gold"></i>
-                    <span data-i18n="heroLoc">المريوطية هرم | المزرعة - طريق الإسماعيلية</span>
-                </span>
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-300">
-                    <i class="fa-solid fa-truck-fast text-emerald-400"></i>
-                    <span data-i18n="heroDelivery">خدمة التوصيل متوفرة</span>
-                </span>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#catalog" class="w-full sm:w-auto px-8 py-3.5 rounded-full btn-gold font-extrabold text-sm sm:text-base shadow-gold-glow flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-utensils"></i>
-                    <span data-i18n="heroCtaMenu">تصفح المنيو والأسعار</span>
-                </a>
-                <a href="https://wa.me/201202152369?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B2%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-emerald-500/50 bg-obsidian-800/90 hover:bg-emerald-900/40 hover:border-emerald-400 text-platinum-light font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
-                    <span data-i18n="heroCtaWa">اطلب عبر واتساب (01202152369)</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-10 bg-obsidian-800/60 border-b border-gold/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-gold/10 border border-gold/35 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-leaf text-gold text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-bold text-gold-light mb-0.5" data-i18n="badge1Title">طبيعي وصحي 100%</h3>
-                        <p class="text-xs text-platinum-muted" data-i18n="badge1Desc">تغذية أورجانيك طبيعية بدون أي هرمونات أو إضافات كيميائية.</p>
-                    </div>
-                </div>
-                <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-gold/10 border border-gold/35 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-heart-pulse text-gold text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-bold text-gold-light mb-0.5" data-i18n="badge2Title">غني بالبروتين وقليل الكوليسترول</h3>
-                        <p class="text-xs text-platinum-muted" data-i18n="badge2Desc">لحم النعام بديل صحي ومثالي للحوم الحمراء، غني بالحديد وقليل الدهون.</p>
-                    </div>
-                </div>
-                <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-gold/10 border border-gold/35 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-truck-fast text-gold text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-bold text-gold-light mb-0.5" data-i18n="badge3Title">ذبح يومي وتوصيل متوفر</h3>
-                        <p class="text-xs text-platinum-muted" data-i18n="badge3Desc">تجهيز وتغليف صحي طازج يومياً مع خدمة توصيل لباب البيت.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="catalog" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-8">
-            <span class="text-xs font-bold tracking-widest uppercase text-gold mb-2 block" data-i18n="menuEyebrow">القائمة الرقمية الكاملة</span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-platinum-light mb-3" data-i18n="menuTitle">منتجات مزارع الأقصى</h2>
-            <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto rounded-full"></div>
-            <p class="text-xs text-platinum-muted mt-3" data-i18n="priceNote">الأسعار الرسمية بالجنيه المصري (ج.م) — اختر الكمية وأضف للسلة مباشرة</p>
-        </div>
-
-        <div class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-10" id="categoryTabs">
-            <button data-cat="all" onclick="setCategory('all')" class="cat-tab shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all border border-gold bg-gold text-obsidian-950 shadow-gold-soft">
-                <i class="fa-solid fa-border-all mx-1"></i>
-                <span data-i18n="tabAll">الكل</span>
-            </button>
-            <button data-cat="ostrich_cuts" onclick="setCategory('ostrich_cuts')" class="cat-tab shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all border border-gold/30 bg-obsidian-800 text-platinum hover:border-gold hover:text-gold-light">
-                <i class="fa-solid fa-drumstick-bite mx-1"></i>
-                <span data-i18n="tabOstrichCuts">قطيعات النعام</span>
-            </button>
-            <button data-cat="ostrich_processed" onclick="setCategory('ostrich_processed')" class="cat-tab shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all border border-gold/30 bg-obsidian-800 text-platinum hover:border-gold hover:text-gold-light">
-                <i class="fa-solid fa-burger mx-1"></i>
-                <span data-i18n="tabOstrichProcessed">مصنعات النعام</span>
-            </button>
-            <button data-cat="ostrich_extras" onclick="setCategory('ostrich_extras')" class="cat-tab shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all border border-gold/30 bg-obsidian-800 text-platinum hover:border-gold hover:text-gold-light">
-                <i class="fa-solid fa-egg mx-1"></i>
-                <span data-i18n="tabExtras">خيارات إضافية</span>
-            </button>
-            <button data-cat="poultry_marinated" onclick="setCategory('poultry_marinated')" class="cat-tab shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all border border-gold/30 bg-obsidian-800 text-platinum hover:border-gold hover:text-gold-light">
-                <i class="fa-solid fa-fire mx-1"></i>
-                <span data-i18n="tabMarinated">دواجن متبلة</span>
-            </button>
-            <button data-cat="poultry_fresh" onclick="setCategory('poultry_fresh')" class="cat-tab shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all border border-gold/30 bg-obsidian-800 text-platinum hover:border-gold hover:text-gold-light">
-                <i class="fa-solid fa-feather mx-1"></i>
-                <span data-i18n="tabFresh">دواجن طازجة</span>
-            </button>
-        </div>
-
-        <div id="productsContainer" class="space-y-14"></div>
-    </section>
-
-    <footer id="contact" class="bg-obsidian-950 border-t border-gold/25 pt-14 pb-24 md:pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
-                <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-11 h-11 rounded-full gold-ring flex items-center justify-center">
-                            <div class="w-full h-full rounded-full bg-obsidian-950 flex items-center justify-center">
-                                <i class="fa-solid fa-feather-pointed text-gold"></i>
-                            </div>
-                        </div>
-                        <span class="text-lg font-extrabold text-gold-gradient" data-i18n="brandNameFull">مزارع الأقصى للنعام والدواجن</span>
-                    </div>
-                    <p class="text-sm text-platinum-muted leading-relaxed" data-i18n="footerAbout">
-                        منتجات لحم النعام الطازج والدواجن الأورجانيك الطبيعية 100% — بديل صحي وخفيف، غني بالبروتين وقليل الدهون، طازج يومياً.
-                    </p>
-                </div>
-
-                <div>
-                    <h4 class="text-base font-bold text-gold-light mb-4" data-i18n="footerLocationTitle">العنوان والموقع</h4>
-                    <ul class="space-y-3 text-sm text-platinum-muted">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-location-dot text-gold mt-1"></i>
-                            <span data-i18n="footerAddress">المريوطية هرم | المزرعة - طريق الإسماعيلية</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-truck-fast text-emerald-400 mt-1"></i>
-                            <span class="text-emerald-300 font-semibold" data-i18n="footerDelivery">خدمة التوصيل متوفرة لباب البيت</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="text-base font-bold text-gold-light mb-4" data-i18n="footerContactTitle">أرقام التواصل والطلبات</h4>
-                    <div class="flex flex-col gap-3">
-                        <a href="https://wa.me/201202152369" target="_blank" rel="noopener" class="inline-flex items-center gap-3 text-sm text-platinum hover:text-emerald-400 transition-colors">
-                            <span class="w-9 h-9 rounded-full bg-obsidian-800 border border-emerald-500/40 flex items-center justify-center shrink-0">
-                                <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
-                            </span>
-                            <div>
-                                <span dir="ltr" class="font-bold text-base tracking-wide">01202152369</span>
-                                <span class="block text-[11px] text-emerald-400" data-i18n="footerWaBadge">واتساب أساسي للطلبات</span>
-                            </div>
-                        </a>
-                        <a href="tel:01067466472" class="inline-flex items-center gap-3 text-sm text-platinum hover:text-gold transition-colors">
-                            <span class="w-9 h-9 rounded-full bg-obsidian-800 border border-gold/30 flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-phone text-gold text-xs"></i>
-                            </span>
-                            <div>
-                                <span dir="ltr" class="font-bold text-base tracking-wide">01067466472</span>
-                                <span class="block text-[11px] text-platinum-muted" data-i18n="footerPhoneBadge">رقم هاتف إضافي</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="pt-6 border-t border-obsidian-700 text-center text-xs text-platinum-muted">
-                <p data-i18n="footerCopyright">© 2026 مزارع الأقصى للنعام والدواجن (AL AQSA FARMS) - جميع الحقوق محفوظة.</p>
-            </div>
-        </div>
-    </footer>
-
-    <a href="https://wa.me/201202152369?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B2%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D8%A3%D9%88%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl flex items-center justify-center transition-transform hover:scale-110 border-2 border-emerald-300/50">
-        <i class="fa-brands fa-whatsapp text-3xl"></i>
-    </a>
-
-    <button onclick="openCart()" aria-label="Open Cart" class="fixed bottom-6 left-6 z-30 w-14 h-14 rounded-full btn-gold shadow-gold-glow flex items-center justify-center md:hidden">
-        <i class="fa-solid fa-basket-shopping text-xl text-obsidian-950"></i>
-        <span id="floatingCartCount" class="absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1 rounded-full bg-obsidian-950 text-gold border border-gold text-[11px] font-extrabold flex items-center justify-center">0</span>
-    </button>
-
-    <div id="cartOverlay" onclick="closeCart()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
-
-    <aside id="cartDrawer" class="cart-drawer closed-rtl fixed top-0 bottom-0 left-0 w-full max-w-md bg-obsidian-900 border-r border-gold/35 z-50 flex flex-col shadow-2xl">
-        <div class="p-5 border-b border-gold/25 flex items-center justify-between bg-obsidian-950">
-            <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-basket-shopping text-gold text-lg"></i>
-                <h3 class="text-lg font-bold text-gold-light" data-i18n="drawerTitle">سلة الطلبات</h3>
-            </div>
-            <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-obsidian-800 hover:bg-gold/20 text-platinum hover:text-gold flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-        </div>
-
-        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
-
-        <div class="p-5 border-t border-gold/25 bg-obsidian-950 space-y-3.5">
-            <div class="flex items-center justify-between text-base font-bold">
-                <span class="text-platinum" data-i18n="totalLabel">الإجمالي:</span>
-                <span id="cartTotalPrice" class="text-2xl font-black text-gold-gradient">0 ج.م</span>
-            </div>
-
-            <div class="space-y-2.5">
-                <input type="text" id="custName" placeholder="الاسم بالكامل" data-i18n-placeholder="phName" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 focus:border-gold focus:outline-none text-sm text-platinum placeholder:text-platinum-muted/60">
-                <input type="tel" id="custPhone" placeholder="رقم الموبايل" data-i18n-placeholder="phPhone" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 focus:border-gold focus:outline-none text-sm text-platinum placeholder:text-platinum-muted/60">
-                <input type="text" id="custAddress" placeholder="العنوان بالتفصيل (المنطقة / الشارع)" data-i18n-placeholder="phAddress" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 focus:border-gold focus:outline-none text-sm text-platinum placeholder:text-platinum-muted/60">
-                <textarea id="custNotes" rows="2" placeholder="ملاحظات إضافية (اختياري)" data-i18n-placeholder="phNotes" class="w-full px-4 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 focus:border-gold focus:outline-none text-sm text-platinum placeholder:text-platinum-muted/60 resize-none"></textarea>
-            </div>
-
-            <p id="checkoutError" class="text-xs text-red-400 hidden"></p>
-
-            <button onclick="checkoutWhatsApp()" class="w-full py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
-                <i class="fa-brands fa-whatsapp text-xl"></i>
-                <span data-i18n="checkoutBtn">إتمام الطلب عبر واتساب</span>
-            </button>
-        </div>
+    <aside class="cart">
+      <h3>سلة الطلبات</h3>
+      <div id="cart-items">السلة فارغة</div>
+      <p id="cart-total" style="font-weight:bold; margin-top:12px;">الإجمالي: 0 ج.م</p>
+      <button class="btn-wa" onclick="sendWhatsApp()">إرسال الطلب على واتساب</button>
     </aside>
+  </main>
 
-    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-obsidian-800 border border-gold text-gold-light text-sm font-semibold shadow-gold-glow items-center gap-2">
-        <i class="fa-solid fa-circle-check text-gold"></i>
-        <span id="toastText">تمت الإضافة للسلة</span>
-    </div>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">إغلاق ✕</button>
+    <img id="lightbox-img" src="" alt="معاينة المنتج" />
+  </div>
 
-    <script>
-        const WHATSAPP_NUMBER = "201202152369";
-        const STORAGE_KEY = "alaqsa_cart_v1";
+  <script>
+    const WHATSAPP_PHONE = "201202152369";
+    const products = [
+      { id: 1, name: "لحم نعام صافي (1 كجم)", price: 450, desc: "تقطيع طازج حسب الطلب", img: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=900" },
+      { id: 2, name: "ستيك نعام (1 كجم)", price: 520, desc: "شرائح مختارة للشواء", img: "https://images.unsplash.com/photo-1544025162-d76694265947?w=900" },
+      { id: 3, name: "كبدة نعام (1 كجم)", price: 320, desc: "طازجة ومغلفة بعناية", img: "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=900" },
+      { id: 4, name: "دواجن بلدي كاملة", price: 180, desc: "تنظيف وتغليف مجاني", img: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=900" },
+      { id: 5, name: "صدور فراخ مخلية (1 كجم)", price: 240, desc: "مناسبة للتتبيل والقلي", img: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=900" },
+      { id: 6, name: "بوكس عزومة المزرعة", price: 1150, desc: "تشكيلة نعام + دواجن تكفي أسرة", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900" }
+    ];
 
-        let currentLang = 'ar';
-        let currentCategory = 'all';
-        let cart = loadCart();
-        let failedImgs = new Set();
+    const cart = [];
+    const menuEl = document.getElementById("menu");
 
-        const i18n = {
-            ar: {
-                brandName: "مزارع الأقصى",
-                brandNameFull: "مزارع الأقصى للنعام والدواجن",
-                brandSub: "AL AQSA FARMS",
-                navHome: "الرئيسية",
-                navOstrich: "قطيعات النعام",
-                navProcessed: "مصنعات النعام",
-                navMarinated: "دواجن متبلة",
-                navFresh: "دواجن طازجة",
-                navContact: "تواصل معنا",
-                cartBtn: "السلة",
-                heroBadge: "منتج أورجانيك 100% - جودة لا تُقارن",
-                heroTitle: "مزارع الأقصى للنعام والدواجن",
-                heroSubtitle: "من المزرعة مباشرة إلى مائدتك — أجود قطيعات لحوم النعام الطازجة والمصنعات والدواجن الأورجانيك الطبيعية 100%، مذبوحة يومياً تحت إشراف بيطري.",
-                heroLoc: "المريوطية هرم | المزرعة - طريق الإسماعيلية",
-                heroDelivery: "خدمة التوصيل متوفرة",
-                heroCtaMenu: "تصفح المنيو والأسعار",
-                heroCtaWa: "اطلب عبر واتساب (01202152369)",
-                badge1Title: "طبيعي وصحي 100%",
-                badge1Desc: "تغذية أورجانيك طبيعية بدون أي هرمونات أو إضافات كيميائية.",
-                badge2Title: "غني بالبروتين وقليل الكوليسترول",
-                badge2Desc: "لحم النعام بديل صحي ومثالي للحوم الحمراء، غني بالحديد وقليل الدهون.",
-                badge3Title: "ذبح يومي وتوصيل متوفر",
-                badge3Desc: "تجهيز وتغليف صحي طازج يومياً مع خدمة توصيل لباب البيت.",
-                menuEyebrow: "القائمة الرقمية الكاملة",
-                menuTitle: "منتجات مزارع الأقصى",
-                priceNote: "الأسعار الرسمية بالجنيه المصري (ج.م) — اختر الكمية وأضف للسلة مباشرة",
-                tabAll: "الكل",
-                tabOstrichCuts: "قطيعات النعام",
-                tabOstrichProcessed: "مصنعات النعام",
-                tabExtras: "خيارات إضافية",
-                tabMarinated: "دواجن متبلة",
-                tabFresh: "دواجن طازجة",
-                addToCart: "أضف للسلة",
-                currency: "ج.م",
-                drawerTitle: "سلة الطلبات",
-                emptyCart: "السلة فارغة حالياً. أضف منتجاتك المفضلة من المنيو!",
-                totalLabel: "الإجمالي:",
-                phName: "الاسم بالكامل",
-                phPhone: "رقم الموبايل",
-                phAddress: "العنوان بالتفصيل (المنطقة / الشارع)",
-                phNotes: "ملاحظات إضافية (اختياري)",
-                checkoutBtn: "إتمام الطلب عبر واتساب",
-                toastAdded: "تمت إضافة المنتج للسلة بنجاح",
-                errEmptyCart: "من فضلك أضف منتجاً واحداً على الأقل للسلة أولاً.",
-                errFields: "من فضلك أدخل الاسم ورقم الموبايل والعنوان لإتمام الطلب.",
-                footerAbout: "منتجات لحم النعام الطازج والدواجن الأورجانيك الطبيعية 100% — بديل صحي وخفيف، غني بالبروتين وقليل الدهون، طازج يومياً.",
-                footerLocationTitle: "العنوان والموقع",
-                footerAddress: "المريوطية هرم | المزرعة - طريق الإسماعيلية",
-                footerDelivery: "خدمة التوصيل متوفرة لباب البيت",
-                footerContactTitle: "أرقام التواصل والطلبات",
-                footerWaBadge: "واتساب أساسي للطلبات",
-                footerPhoneBadge: "رقم هاتف إضافي",
-                footerCopyright: "© 2026 مزارع الأقصى للنعام والدواجن (AL AQSA FARMS) - جميع الحقوق محفوظة."
-            },
-            en: {
-                brandName: "Al-Aqsa Farms",
-                brandNameFull: "Al-Aqsa Ostrich & Poultry Farms",
-                brandSub: "AL AQSA FARMS",
-                navHome: "Home",
-                navOstrich: "Ostrich Cuts",
-                navProcessed: "Processed Ostrich",
-                navMarinated: "Marinated Poultry",
-                navFresh: "Fresh Poultry",
-                navContact: "Contact",
-                cartBtn: "Cart",
-                heroBadge: "100% Organic Product - Unmatched Quality",
-                heroTitle: "Al-Aqsa Ostrich & Poultry Farms",
-                heroSubtitle: "Fresh from our farm to your table — premium ostrich cuts, processed meats, and 100% natural organic poultry, slaughtered daily under veterinary supervision.",
-                heroLoc: "El-Mariouteya Haram | Farm - Ismailia Road",
-                heroDelivery: "Delivery Service Available",
-                heroCtaMenu: "Browse Menu & Prices",
-                heroCtaWa: "Order via WhatsApp (01202152369)",
-                badge1Title: "100% Natural & Healthy",
-                badge1Desc: "Organic plant-based feed with zero hormones or chemical additives.",
-                badge2Title: "High Protein & Low Cholesterol",
-                badge2Desc: "Ostrich meat is the ideal healthy red meat alternative, rich in iron and lean.",
-                badge3Title: "Fresh Daily & Delivery Available",
-                badge3Desc: "Hygienic daily preparation and packaging with doorstep delivery.",
-                menuEyebrow: "Complete Digital Menu",
-                menuTitle: "Al-Aqsa Farm Products",
-                priceNote: "Official prices in Egyptian Pounds (EGP) — select quantity and add directly to cart",
-                tabAll: "All",
-                tabOstrichCuts: "Ostrich Cuts",
-                tabOstrichProcessed: "Processed Ostrich",
-                tabExtras: "Extras",
-                tabMarinated: "Marinated Poultry",
-                tabFresh: "Fresh Poultry",
-                addToCart: "Add to Cart",
-                currency: "EGP",
-                drawerTitle: "Shopping Cart",
-                emptyCart: "Your cart is currently empty. Add your favorite products from the menu!",
-                totalLabel: "Total:",
-                phName: "Full Name",
-                phPhone: "Mobile Number",
-                phAddress: "Full Delivery Address (Area / Street)",
-                phNotes: "Additional Notes (Optional)",
-                checkoutBtn: "Complete Order via WhatsApp",
-                toastAdded: "Item added to cart successfully",
-                errEmptyCart: "Please add at least one product to your cart first.",
-                errFields: "Please enter your name, mobile number, and address to complete the order.",
-                footerAbout: "100% natural fresh ostrich meat and organic poultry — a healthy, light, high-protein, low-fat alternative, fresh daily.",
-                footerLocationTitle: "Location & Delivery",
-                footerAddress: "El-Mariouteya Haram | Farm - Ismailia Road",
-                footerDelivery: "Doorstep Delivery Available",
-                footerContactTitle: "Contact & Orders",
-                footerWaBadge: "Primary WhatsApp for Orders",
-                footerPhoneBadge: "Additional Phone Number",
-                footerCopyright: "© 2026 Al-Aqsa Ostrich & Poultry Farms (AL AQSA FARMS) - All Rights Reserved."
-            }
-        };
+    products.forEach(p => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.name}" onclick="openLightbox('${p.img}')" />
+        <div class="card-body">
+          <div>
+            <strong>${p.name}</strong>
+            <p class="desc">${p.desc}</p>
+          </div>
+          <div>
+            <div class="price">${p.price} ج.م</div>
+            <button class="btn-add" onclick="addToCart(${p.id})">أضف للسلة</button>
+          </div>
+        </div>`;
+      menuEl.appendChild(card);
+    });
 
-        const categoriesMeta = [
-            { id: 'ostrich_cuts', titleAr: 'قطيعات النعام الفاخرة (بالكيلو)', titleEn: 'Premium Ostrich Cuts (per kg)', icon: 'fa-drumstick-bite' },
-            { id: 'ostrich_processed', titleAr: 'مصنعات وتجهيزات النعام (بالكيلو)', titleEn: 'Processed Ostrich Meats (per kg)', icon: 'fa-burger' },
-            { id: 'ostrich_extras', titleAr: 'خيارات إضافية (مزارع النعام)', titleEn: 'Extra Farm Options (Ostrich)', icon: 'fa-egg' },
-            { id: 'poultry_marinated', titleAr: 'تجهيزات الدواجن الخاصة (متبلة)', titleEn: 'Special Marinated Poultry', icon: 'fa-fire' },
-            { id: 'poultry_fresh', titleAr: 'أصناف الدواجن الطازجة (السادة)', titleEn: 'Fresh Plain Poultry', icon: 'fa-feather' }
-        ];
+    function addToCart(id) {
+      const prod = products.find(x => x.id === id);
+      const found = cart.find(x => x.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ ...prod, qty: 1 });
+      renderCart();
+    }
 
-        const products = [
-            { id: 'oc-1', category: 'ostrich_cuts', icon: 'fa-fire-burner', nameAr: 'كباب حلة نعام', nameEn: 'Ostrich Kebab Halla', price: 480, unitAr: 'كجم', unitEn: 'kg', descAr: 'مكعبات لحم طرية، مثالية للطهي البطيء، غنية بالنكهة', descEn: 'Tender meat cubes, ideal for slow cooking, rich in flavor', image: 'https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=600&q=80' },
-            { id: 'oc-2', category: 'ostrich_cuts', icon: 'fa-drumstick-bite', nameAr: 'موزة نعام', nameEn: 'Ostrich Shank / Moza', price: 480, unitAr: 'كجم', unitEn: 'kg', descAr: 'قطعة الموزة الكاملة من الفخذ، غنية بالجيلاتين، طعم تقليدي', descEn: 'Whole shank cut from the thigh, rich in gelatin, traditional taste', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80' },
-            { id: 'oc-3', category: 'ostrich_cuts', icon: 'fa-utensils', nameAr: 'ستيك نعام', nameEn: 'Ostrich Steak', price: 520, unitAr: 'كجم', unitEn: 'kg', descAr: 'شريحة ستيك فاخرة، سميكة وطرية، سهلة التحضير', descEn: 'Premium thick and tender steak slice, easy to prepare', image: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=600&q=80' },
-            { id: 'oc-4', category: 'ostrich_cuts', icon: 'fa-heart-pulse', nameAr: 'كبدة نعام', nameEn: 'Ostrich Liver', price: 450, unitAr: 'كجم', unitEn: 'kg', descAr: 'غنية بالفيتامينات والمعادن، نكهة مميزة، طازجة يومياً', descEn: 'Rich in vitamins and minerals, distinctive flavor, fresh daily', image: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=600&q=80' },
-            { id: 'oc-5', category: 'ostrich_cuts', icon: 'fa-bowl-food', nameAr: 'عكاوي النعام', nameEn: 'Ostrich Neck / Oxtail', price: 350, unitAr: 'كجم', unitEn: 'kg', descAr: 'عكاوي من الرقبة، طعم غني ومميز، مثالي للطهي البطيء والطواجن', descEn: 'Neck cuts with a rich distinctive taste, ideal for slow cooking & tajines', image: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=600&q=80' },
-            { id: 'oc-6', category: 'ostrich_cuts', icon: 'fa-plate-wheat', nameAr: 'قوانص نعام', nameEn: 'Ostrich Gizzards', price: 350, unitAr: 'كجم', unitEn: 'kg', descAr: 'قطعة غنية بالبروتين، مثالية للتحمير، قليلة الدسم', descEn: 'Protein-rich cut, ideal for pan-frying, very low in fat', image: 'https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=600&q=80' },
-            { id: 'op-1', category: 'ostrich_processed', icon: 'fa-burger', nameAr: 'برجر نعام', nameEn: 'Ostrich Burger', price: 350, unitAr: 'كجم', unitEn: 'kg', descAr: 'تشكيلة فاخرة من المصنعات الطازجة، بتتبيلاتنا الخاصة', descEn: 'Premium freshly prepared ostrich burgers with our signature seasoning', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80' },
-            { id: 'op-2', category: 'ostrich_processed', icon: 'fa-fire', nameAr: 'كفتة نعام', nameEn: 'Ostrich Kofta', price: 350, unitAr: 'كجم', unitEn: 'kg', descAr: 'كفتة نعام طازجة متبلة بتتبيلة المزرعة الخاصة', descEn: 'Fresh ostrich kofta seasoned with our special farm spices', image: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80' },
-            { id: 'op-3', category: 'ostrich_processed', icon: 'fa-bacon', nameAr: 'سجق نعام', nameEn: 'Ostrich Sausage / Sogok', price: 350, unitAr: 'كجم', unitEn: 'kg', descAr: 'سجق نعام بلدي طازج بتتبيلة مميزة', descEn: 'Fresh Baladi ostrich sausage with a distinctive blend of spices', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80' },
-            { id: 'op-4', category: 'ostrich_processed', icon: 'fa-hotdog', nameAr: 'سوسيس نعام', nameEn: 'Ostrich Hot Dog / Sosis', price: 350, unitAr: 'كجم', unitEn: 'kg', descAr: 'سوسيس نعام طازج وصحي 100%', descEn: 'Fresh and 100% healthy ostrich hot dogs', image: 'https://images.unsplash.com/photo-1627054248024-3e5d1f597d7f?auto=format&fit=crop&w=600&q=80' },
-            { id: 'op-5', category: 'ostrich_processed', icon: 'fa-bread-slice', nameAr: 'حواوشي نعام', nameEn: 'Ostrich Hawawshi', price: 350, unitAr: 'كجم', unitEn: 'kg', descAr: 'خلطة حواوشي نعام طازجة بتتبيلة المزرعة الخاصة', descEn: 'Fresh ostrich hawawshi mix seasoned with our signature farm recipe', image: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=600&q=80' },
-            { id: 'oe-1', category: 'ostrich_extras', icon: 'fa-egg', nameAr: 'بيضة النعام', nameEn: 'Ostrich Egg', price: 200, unitAr: 'بيضة', unitEn: 'egg', descAr: 'كاملة وطازجة، حجم عائلي، مثالية للطهي أو التزيين', descEn: 'Whole and fresh family-size egg, ideal for cooking or decoration', image: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80' },
-            { id: 'oe-2', category: 'ostrich_extras', icon: 'fa-jar', nameAr: 'دهن نعام خام (250 مل)', nameEn: 'Raw Ostrich Fat (250ml)', price: 200, unitAr: 'برطمان 250 مل', unitEn: '250ml jar', descAr: 'دهن نعام طبيعي 100% خام، برطمان 250 مل', descEn: '100% pure raw natural ostrich fat in a 250ml jar', image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80' },
-            { id: 'pm-1', category: 'poultry_marinated', icon: 'fa-layer-group', nameAr: 'بانيه متبل', nameEn: 'Marinated Chicken Pane', price: 220, unitAr: 'كجم', unitEn: 'kg', descAr: 'بانيه دجاج متبل بخلطتنا المميزة، جاهز للقلي', descEn: 'Chicken pane marinated with our special blend, ready to fry', image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80' },
-            { id: 'pm-2', category: 'poultry_marinated', icon: 'fa-bolt', nameAr: 'ستربس متبل', nameEn: 'Marinated Chicken Strips', price: 220, unitAr: 'كجم', unitEn: 'kg', descAr: 'قطع ستربس دجاج متبلة ومقرمشة، جاهزة للقلي', descEn: 'Crispy marinated chicken strips, ready to fry', image: 'https://images.unsplash.com/photo-1562967916-eb82221dfb92?auto=format&fit=crop&w=600&q=80' },
-            { id: 'pm-3', category: 'poultry_marinated', icon: 'fa-fire', nameAr: 'شيش طاووق متبل وأعواد', nameEn: 'Marinated Shish Tawook', price: 210, unitAr: 'كجم', unitEn: 'kg', descAr: 'مكعبات شيش طاووق متبلة وجاهزة للشوي', descEn: 'Marinated shish tawook cubes on skewers, ready to grill', image: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80' },
-            { id: 'pm-4', category: 'poultry_marinated', icon: 'fa-drumstick-bite', nameAr: 'دبابيس متبلة', nameEn: 'Marinated Drumsticks', price: 120, unitAr: 'كجم', unitEn: 'kg', descAr: 'دبابيس دجاج طازجة متبلة بخلطة الشوي', descEn: 'Fresh chicken drumsticks marinated in our grill blend', image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80' },
-            { id: 'pm-5', category: 'poultry_marinated', icon: 'fa-utensils', nameAr: 'فراخ جاهزة للشوي متبلة', nameEn: 'Marinated Whole Grilled Chicken', price: 150, unitAr: 'فرخة', unitEn: 'whole', descAr: 'دجاجة كاملة متبلة ومجهزة للشواء الفوري', descEn: 'Whole chicken marinated and ready for immediate grilling', image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=600&q=80' },
-            { id: 'pm-6', category: 'poultry_marinated', icon: 'fa-feather-pointed', nameAr: 'تشيكن وينجز', nameEn: 'Chicken Wings', price: 100, unitAr: 'كجم', unitEn: 'kg', descAr: 'أجنحة دجاج متبلة بصوص مميز، جاهزة للتحمير', descEn: 'Chicken wings marinated in a special sauce, ready to roast or fry', image: 'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=600&q=80' },
-            { id: 'pf-1', category: 'poultry_fresh', icon: 'fa-layer-group', nameAr: 'بانيه سادة', nameEn: 'Plain Chicken Pane', price: 200, unitAr: 'كجم', unitEn: 'kg', descAr: 'صدور دجاج مخلاة طازجة ومقطعة بدقة', descEn: 'Fresh boneless chicken breasts, finely sliced', image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&q=80' },
-            { id: 'pf-2', category: 'poultry_fresh', icon: 'fa-bolt', nameAr: 'ستربس سادة', nameEn: 'Plain Chicken Strips', price: 200, unitAr: 'كجم', unitEn: 'kg', descAr: 'شرائح ستربس دجاج طازجة خالية من العظم', descEn: 'Fresh boneless chicken breast strips', image: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=600&q=80' },
-            { id: 'pf-3', category: 'poultry_fresh', icon: 'fa-drumstick-bite', nameAr: 'أوراك سادة', nameEn: 'Plain Chicken Thighs', price: 110, unitAr: 'كجم', unitEn: 'kg', descAr: 'أوراك دجاج طازجة ومجهزة', descEn: 'Fresh and cleaned chicken thighs', image: 'https://images.unsplash.com/photo-1588767768106-1b20e51d9d68?auto=format&fit=crop&w=600&q=80' },
-            { id: 'pf-4', category: 'poultry_fresh', icon: 'fa-circle-dot', nameAr: 'كبد وقوانص دجاج', nameEn: 'Chicken Liver & Gizzards', price: 100, unitAr: 'كجم', unitEn: 'kg', descAr: 'كبد وقوانص دجاج طازجة ونظيفة تماماً', descEn: 'Fresh and thoroughly cleaned chicken liver & gizzards', image: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=600&q=80' },
-            { id: 'pf-5', category: 'poultry_fresh', icon: 'fa-feather', nameAr: 'فرخة كاملة صافي', nameEn: 'Whole Cleaned Chicken', price: 140, unitAr: 'فرخة', unitEn: 'whole', descAr: 'دجاجة كاملة طازجة، منظفة ومجهزة', descEn: 'Fresh whole chicken, cleaned and ready to cook', image: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=600&q=80' }
-        ];
+    function removeItem(id) {
+      const idx = cart.findIndex(x => x.id === id);
+      if (idx > -1) cart.splice(idx, 1);
+      renderCart();
+    }
 
-        function loadCart() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                return raw ? JSON.parse(raw) : [];
-            } catch {
-                return [];
-            }
-        }
+    function renderCart() {
+      const box = document.getElementById("cart-items");
+      if (!cart.length) {
+        box.textContent = "السلة فارغة";
+        document.getElementById("cart-total").textContent = "الإجمالي: 0 ج.م";
+        return;
+      }
+      box.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <span>${item.name} × ${item.qty}</span>
+          <span>${item.price * item.qty} ج.م <button class="btn-remove" onclick="removeItem(${item.id})">حذف</button></span>
+        </div>`).join("");
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cart-total").textContent = `الإجمالي: ${total} ج.م`;
+    }
 
-        function saveCart() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-            } catch {}
-        }
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
 
-        function toggleLanguage() {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            const html = document.documentElement;
-            html.lang = currentLang;
-            html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-            document.body.classList.toggle('lang-en', currentLang === 'en');
-            document.getElementById('langToggleText').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
-
-            const drawer = document.getElementById('cartDrawer');
-            const isOpen = drawer.classList.contains('open');
-            drawer.className = `cart-drawer fixed top-0 bottom-0 w-full max-w-md bg-obsidian-900 z-50 flex flex-col shadow-2xl ${
-                currentLang === 'ar'
-                    ? 'left-0 border-r border-gold/35'
-                    : 'right-0 border-l border-gold/35'
-            } ${isOpen ? 'open' : (currentLang === 'ar' ? 'closed-rtl' : 'closed-ltr')}`;
-
-            applyTranslations();
-            renderProducts();
-            renderCart();
-        }
-
-        function applyTranslations() {
-            const t = i18n[currentLang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (t[key]) el.textContent = t[key];
-            });
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (t[key]) el.placeholder = t[key];
-            });
-        }
-
-        function setCategory(cat) {
-            currentCategory = cat;
-            document.querySelectorAll('.cat-tab').forEach(btn => {
-                const isActive = btn.getAttribute('data-cat') === cat;
-                btn.className = isActive
-                    ? 'cat-tab shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all border border-gold bg-gold text-obsidian-950 shadow-gold-soft'
-                    : 'cat-tab shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all border border-gold/30 bg-obsidian-800 text-platinum hover:border-gold hover:text-gold-light';
-            });
-            renderProducts();
-        }
-
-        function markImgFailed(productId) {
-            failedImgs.add(productId);
-            renderProducts();
-        }
-
-        function getCartQty(productId) {
-            const item = cart.find(i => i.id === productId);
-            return item ? item.qty : 0;
-        }
-
-        function createProductCard(p) {
-            const t = i18n[currentLang];
-            const name = currentLang === 'ar' ? p.nameAr : p.nameEn;
-            const desc = currentLang === 'ar' ? p.descAr : p.descEn;
-            const unit = currentLang === 'ar' ? p.unitAr : p.unitEn;
-            const qty = getCartQty(p.id);
-
-            const mediaHtml = failedImgs.has(p.id)
-                ? `<div class="w-full h-full bg-obsidian-950 flex flex-col items-center justify-center border-b border-gold/20">
-                        <div class="w-16 h-16 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center mb-2">
-                            <i class="fa-solid ${p.icon} text-gold text-2xl"></i>
-                        </div>
-                        <span class="text-[10px] font-bold text-gold-light/80 tracking-widest uppercase">AL AQSA FARMS</span>
-                   </div>`
-                : `<img src="${p.image}" alt="${name}" loading="lazy" onerror="markImgFailed('${p.id}')" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`;
-
-            const actionHtml = qty === 0
-                ? `<button onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-full btn-gold text-xs font-extrabold flex items-center gap-1.5 shadow-gold-soft">
-                        <i class="fa-solid fa-plus text-[11px]"></i>
-                        <span>${t.addToCart}</span>
-                   </button>`
-                : `<div class="flex items-center gap-2 bg-obsidian-950 border border-gold/50 rounded-full px-2 py-1">
-                        <button onclick="updateQty('${p.id}', -1)" class="w-6 h-6 rounded-full bg-obsidian-800 hover:bg-gold hover:text-obsidian-950 text-gold flex items-center justify-center text-xs font-bold transition-colors">-</button>
-                        <span class="w-5 text-center text-xs font-extrabold text-gold-light">${qty}</span>
-                        <button onclick="updateQty('${p.id}', 1)" class="w-6 h-6 rounded-full bg-gold text-obsidian-950 hover:bg-gold-light flex items-center justify-center text-xs font-bold transition-colors">+</button>
-                   </div>`;
-
-            return `
-                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-48 w-full bg-obsidian-950 overflow-hidden border-b border-gold/20">
-                            ${mediaHtml}
-                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent pointer-events-none"></div>
-                            <span class="absolute top-3 ${currentLang === 'ar' ? 'right-3' : 'left-3'} px-3 py-1 rounded-full bg-obsidian-950/85 backdrop-blur-sm border border-gold/40 text-gold-light text-[11px] font-bold">
-                                ${unit}
-                            </span>
-                        </div>
-
-                        <div class="p-5 pb-3">
-                            <h3 class="text-lg font-extrabold text-platinum-light leading-snug mb-1.5 group-hover:text-gold-light transition-colors">${name}</h3>
-                            <p class="text-xs text-platinum-muted leading-relaxed">${desc}</p>
-                        </div>
-                    </div>
-
-                    <div class="px-5 pb-5 pt-3 border-t border-obsidian-700/70 flex items-center justify-between gap-3">
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-2xl font-black text-gold-gradient">${p.price}</span>
-                            <span class="text-xs font-bold text-platinum-muted">${t.currency}</span>
-                        </div>
-                        ${actionHtml}
-                    </div>
-                </article>
-            `;
-        }
-
-        function renderProducts() {
-            const container = document.getElementById('productsContainer');
-            const catsToRender = currentCategory === 'all'
-                ? categoriesMeta
-                : categoriesMeta.filter(c => c.id === currentCategory);
-
-            container.innerHTML = catsToRender.map(cat => {
-                const items = products.filter(p => p.category === cat.id);
-                if (items.length === 0) return '';
-                const title = currentLang === 'ar' ? cat.titleAr : cat.titleEn;
-
-                return `
-                    <div>
-                        <div class="flex items-center gap-3 mb-6">
-                            <div class="w-10 h-10 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0">
-                                <i class="fa-solid ${cat.icon} text-gold text-base"></i>
-                            </div>
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-gold-light">${title}</h3>
-                            <div class="flex-1 h-px bg-gradient-to-l from-gold/30 to-transparent"></div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            ${items.map(createProductCard).join('')}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
-
-            const existing = cart.find(item => item.id === productId);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ id: product.id, nameAr: product.nameAr, nameEn: product.nameEn, price: product.price, qty: 1 });
-            }
-
-            saveCart();
-            updateCartCounts();
-            renderProducts();
-            renderCart();
-            showToast(i18n[currentLang].toastAdded);
-        }
-
-        function updateQty(productId, delta) {
-            const item = cart.find(i => i.id === productId);
-            if (!item) return;
-            item.qty += delta;
-            if (item.qty <= 0) cart = cart.filter(i => i.id !== productId);
-            saveCart();
-            updateCartCounts();
-            renderProducts();
-            renderCart();
-        }
-
-        function removeFromCart(productId) {
-            cart = cart.filter(i => i.id !== productId);
-            saveCart();
-            updateCartCounts();
-            renderProducts();
-            renderCart();
-        }
-
-        function updateCartCounts() {
-            const count = cart.reduce((sum, item) => sum + item.qty, 0);
-            document.getElementById('navCartCount').textContent = count;
-            document.getElementById('floatingCartCount').textContent = count;
-        }
-
-        function renderCart() {
-            const container = document.getElementById('cartItemsContainer');
-            const t = i18n[currentLang];
-
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-platinum-muted">
-                        <i class="fa-solid fa-basket-shopping text-5xl text-gold/25 mb-4"></i>
-                        <p class="text-sm max-w-[240px]">${t.emptyCart}</p>
-                    </div>
-                `;
-                document.getElementById('cartTotalPrice').textContent = `0 ${t.currency}`;
-                return;
-            }
-
-            let total = 0;
-            container.innerHTML = cart.map(item => {
-                const name = currentLang === 'ar' ? item.nameAr : item.nameEn;
-                const lineTotal = item.price * item.qty;
-                total += lineTotal;
-
-                return `
-                    <div class="bg-obsidian-800/95 border border-gold/25 rounded-xl p-3.5 flex items-center justify-between gap-3">
-                        <div class="flex-1 min-w-0">
-                            <h4 class="text-sm font-bold text-platinum-light truncate">${name}</h4>
-                            <p class="text-xs font-bold text-gold-light mt-0.5">${lineTotal} ${t.currency}</p>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-full bg-obsidian-700 hover:bg-gold/25 text-platinum flex items-center justify-center text-xs font-bold">-</button>
-                            <span class="w-5 text-center text-sm font-extrabold">${item.qty}</span>
-                            <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-full bg-obsidian-700 hover:bg-gold/25 text-platinum flex items-center justify-center text-xs font-bold">+</button>
-                            <button onclick="removeFromCart('${item.id}')" class="w-7 h-7 rounded-full hover:bg-red-500/20 text-red-400 flex items-center justify-center text-xs mx-0.5">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            document.getElementById('cartTotalPrice').textContent = `${total} ${t.currency}`;
-        }
-
-        function openCart() {
-            const overlay = document.getElementById('cartOverlay');
-            const drawer = document.getElementById('cartDrawer');
-            overlay.classList.remove('hidden');
-            requestAnimationFrame(() => overlay.classList.remove('opacity-0'));
-            drawer.classList.remove('closed-rtl', 'closed-ltr');
-            drawer.classList.add('open');
-        }
-
-        function closeCart() {
-            const overlay = document.getElementById('cartOverlay');
-            const drawer = document.getElementById('cartDrawer');
-            overlay.classList.add('opacity-0');
-            drawer.classList.remove('open');
-            drawer.classList.add(currentLang === 'ar' ? 'closed-rtl' : 'closed-ltr');
-            setTimeout(() => overlay.classList.add('hidden'), 300);
-        }
-
-        function checkoutWhatsApp() {
-            const errEl = document.getElementById('checkoutError');
-            const t = i18n[currentLang];
-            errEl.classList.add('hidden');
-
-            if (cart.length === 0) {
-                errEl.textContent = t.errEmptyCart;
-                errEl.classList.remove('hidden');
-                return;
-            }
-
-            const name = document.getElementById('custName').value.trim();
-            const phone = document.getElementById('custPhone').value.trim();
-            const address = document.getElementById('custAddress').value.trim();
-            const notes = document.getElementById('custNotes').value.trim();
-
-            if (!name || !phone || !address) {
-                errEl.textContent = t.errFields;
-                errEl.classList.remove('hidden');
-                return;
-            }
-
-            let total = 0;
-            let message = currentLang === 'ar'
-                ? `*طلب جديد - مزارع الأقصى للنعام والدواجن*\n----------------------\n`
-                : `*New Order - Al-Aqsa Ostrich & Poultry Farms*\n----------------------\n`;
-
-            cart.forEach((item, idx) => {
-                const itemName = currentLang === 'ar' ? item.nameAr : item.nameEn;
-                const lineTotal = item.price * item.qty;
-                total += lineTotal;
-                message += `${idx + 1}. ${itemName} × ${item.qty} = ${lineTotal} ${t.currency}\n`;
-            });
-
-            message += `----------------------\n`;
-            if (currentLang === 'ar') {
-                message += `*الإجمالي:* ${total} ج.م\n\n*بيانات العميل:*\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${address}`;
-                if (notes) message += `\nملاحظات: ${notes}`;
-            } else {
-                message += `*Total:* ${total} EGP\n\n*Customer Details:*\nName: ${name}\nPhone: ${phone}\nAddress: ${address}`;
-                if (notes) message += `\nNotes: ${notes}`;
-            }
-
-            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank', 'noopener');
-        }
-
-        function showToast(text) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastText').textContent = text;
-            toast.classList.remove('hidden', 'toast-animate');
-            toast.classList.add('flex');
-            void toast.offsetWidth;
-            toast.classList.add('toast-animate');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('flex', 'toast-animate');
-            }, 2600);
-        }
-
-        updateCartCounts();
-        renderProducts();
-        renderCart();
-    </script>
+    function sendWhatsApp() {
+      if (!cart.length) return alert("أضف صنفاً للسلة أولاً.");
+      const lines = cart.map(i => `- ${i.name} (${i.qty}) = ${i.price * i.qty} ج.م`);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const msg = encodeURIComponent(`طلب جديد - مزارع الأقصى:\n${lines.join("\n")}\nالإجمالي: ${total} ج.م`);
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, "_blank");
+    }
+  </script>
 </body>
 </html>
