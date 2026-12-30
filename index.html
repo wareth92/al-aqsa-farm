@@ -77,7 +77,7 @@
 
   <script>
     const WA = "201202152369";
-    const VER = "v4.3";
+    const VER = "v4.5";
     const TTL_MS = 15 * 60 * 1000;
     const g = (f) => encodeURIComponent(f);
 
@@ -87,38 +87,20 @@
         top: "منتجات طازجة نيئة ومتبلة (لا يوجد مطبوخ) • المريوطية هرم & طريق الإسماعيلية • 01202152369",
         brand: "مزارع الأقصى — AL AQSA FARMS",
         search: "ابحث عن صنف...",
-        sort: [
-          ["def", "الترتيب الافتراضي"],
-          ["asc", "الأقل سعراً"],
-          ["desc", "الأعلى سعراً"]
-        ],
+        sort: [["def","الترتيب الافتراضي"],["asc","الأقل سعراً"],["desc","الأعلى سعراً"]],
         cats: [
-          ["الكل", "الكل"],
-          ["نعام", "نعام"],
-          ["مصنعات", "مصنعات"],
-          ["دواجن", "دواجن"],
-          ["خيرات المزرعة", "زبدة وعسل وزيت"],
-          ["بالطلب", "بالطلب (واتساب)"]
+          ["الكل","الكل"],["نعام","نعام"],["مصنعات","مصنعات"],
+          ["دواجن","دواجن"],["خيرات المزرعة","زبدة وعسل وزيت"],["بالطلب","بالطلب (واتساب)"]
         ],
         count: (n) => `${n} صنف`,
         cart: (n, t) => `السلة (${n}) — ${t} ج.م`,
-        cartTitle: "سلة الطلبات",
-        empty: "السلة فارغة",
-        namePh: "الاسم *",
-        phonePh: "الموبايل *",
-        addrPh: "العنوان بالتفصيل *",
-        pay: ["كاش عند الاستلام", "فودافون كاش"],
-        send: "إرسال الطلب على واتساب",
-        add: "+ أضف للسلة",
-        wa: "تواصل واتساب",
-        byReq: "بالطلب",
-        noImg: "لا توجد صورة مرفوعة",
-        errImg: "تأكد من رفع الصورة في المستودع",
-        cur: "ج.م",
-        perKg: "ج.م/كجم",
-        byWeight: "حسب الوزن",
-        alertEmpty: "أضف صنفاً أولاً",
-        alertFields: "أكمل الاسم والموبايل والعنوان",
+        cartTitle: "سلة الطلبات", empty: "السلة فارغة",
+        namePh: "الاسم *", phonePh: "الموبايل *", addrPh: "العنوان بالتفصيل *",
+        pay: ["كاش عند الاستلام", "فودافون كاش"], send: "إرسال الطلب على واتساب",
+        add: "+ أضف للسلة", wa: "تواصل واتساب", byReq: "بالطلب",
+        noImg: "لا توجد صورة مرفوعة بعد", errImg: "الصورة غير موجودة في المستودع",
+        cur: "ج.م", perKg: "ج.م/كجم", byWeight: "حسب الوزن",
+        alertEmpty: "أضف صنفاً أولاً", alertFields: "أكمل الاسم والموبايل والعنوان",
         waPrefix: (n, ph, ad, py, lines, tot) =>
           `طلب جديد - مزارع الأقصى\nالاسم: ${n}\nالموبايل: ${ph}\nالعنوان: ${ad}\nالدفع: ${py}\n${lines}\nالإجمالي: ${tot} ج.م`
       },
@@ -127,38 +109,20 @@
         top: "Fresh Raw & Marinated Farm Produce (No Cooked Food) • Mariouteya Haram & Ismailia Rd • 01202152369",
         brand: "AL AQSA FARMS — مزارع الأقصى",
         search: "Search items...",
-        sort: [
-          ["def", "Default Sort"],
-          ["asc", "Price: Low to High"],
-          ["desc", "Price: High to Low"]
-        ],
+        sort: [["def","Default Sort"],["asc","Price: Low to High"],["desc","Price: High to Low"]],
         cats: [
-          ["الكل", "All"],
-          ["نعام", "Ostrich"],
-          ["مصنعات", "Processed"],
-          ["دواجن", "Poultry"],
-          ["خيرات المزرعة", "Butter, Honey & Oil"],
-          ["بالطلب", "By Request (WhatsApp)"]
+          ["الكل","All"],["نعام","Ostrich"],["مصنعات","Processed"],
+          ["دواجن","Poultry"],["خيرات المزرعة","Butter, Honey & Oil"],["بالطلب","By Request (WhatsApp)"]
         ],
         count: (n) => `${n} items`,
         cart: (n, t) => `Cart (${n}) — ${t} EGP`,
-        cartTitle: "Order Cart",
-        empty: "Cart is empty",
-        namePh: "Full Name *",
-        phonePh: "Phone *",
-        addrPh: "Detailed Address *",
-        pay: ["Cash on Delivery", "Vodafone Cash"],
-        send: "Send Order on WhatsApp",
-        add: "+ Add to Cart",
-        wa: "Order on WhatsApp",
-        byReq: "By Request",
-        noImg: "No photo uploaded yet",
-        errImg: "Check image file in repo",
-        cur: "EGP",
-        perKg: "EGP/kg",
-        byWeight: "By Weight",
-        alertEmpty: "Add at least one item first",
-        alertFields: "Please enter name, phone, and address",
+        cartTitle: "Order Cart", empty: "Cart is empty",
+        namePh: "Full Name *", phonePh: "Phone *", addrPh: "Detailed Address *",
+        pay: ["Cash on Delivery", "Vodafone Cash"], send: "Send Order on WhatsApp",
+        add: "+ Add to Cart", wa: "Order on WhatsApp", byReq: "By Request",
+        noImg: "No real photo uploaded yet", errImg: "Image missing in repo",
+        cur: "EGP", perKg: "EGP/kg", byWeight: "By Weight",
+        alertEmpty: "Add at least one item first", alertFields: "Please enter name, phone, and address",
         waPrefix: (n, ph, ad, py, lines, tot) =>
           `New Order - Al Aqsa Farms\nName: ${n}\nPhone: ${ph}\nAddress: ${ad}\nPayment: ${py}\n${lines}\nTotal: ${tot} EGP`
       }
@@ -169,31 +133,31 @@
       {id:2,c:"نعام",n:"موزة نعام (1 كجم)",en:"Ostrich Shank / Moza (1 kg)",p:480,u:"kg",imgs:[g("ostrich-moza.jpg")]},
       {id:3,c:"نعام",n:"ستيك نعام (1 كجم)",en:"Ostrich Steak (1 kg)",p:520,u:"kg",imgs:[g("ostrich-steak.jpg")]},
       {id:4,c:"نعام",n:"شيش طاووق نعام (1 كجم)",en:"Ostrich Shish Tawook (1 kg)",p:450,u:"kg",imgs:[g("ostrich-shish.jpg")]},
-      {id:5,c:"نعام",n:"كبدة نعام (1 كجم)",en:"Ostrich Liver (1 kg)",p:450,u:"kg",imgs:[g("ostrich-kabab-halla.jpg")]},
+      {id:5,c:"نعام",n:"كبدة نعام (1 كجم)",en:"Ostrich Liver (1 kg)",p:450,u:"kg",imgs:[]},
       {id:6,c:"نعام",n:"عكاوي نعام (1 كجم)",en:"Ostrich Neck / Akawi (1 kg)",p:350,u:"kg",imgs:[g("ostrich-akawi.jpg")]},
-      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",en:"Ostrich Gizzards (1 kg)",p:350,u:"kg",imgs:[g("ostrich-gizzards.jpg")]},
-      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",en:"Raw Ostrich Fat (250 ml)",p:200,u:"unit",imgs:[g("ostrich-fat.jpg")]},
+      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",en:"Ostrich Gizzards (1 kg)",p:350,u:"kg",imgs:[]},
+      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",en:"Raw Ostrich Fat (250 ml)",p:200,u:"unit",imgs:[]},
       {id:9,c:"نعام",n:"بيضة النعام كاملة",en:"Whole Ostrich Egg",p:200,u:"unit",imgs:[g("ostrich-egg.jpg")]},
 
       {id:10,c:"مصنعات",n:"كفتة نعام (1 كجم)",en:"Ostrich Kofta (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta.jpg"),g("ostrich-kofta-2.jpg")]},
       {id:11,c:"مصنعات",n:"برجر نعام (1 كجم)",en:"Ostrich Burger (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta-ready.jpg")]},
-      {id:12,c:"مصنعات",n:"سجق نعام (1 كجم)",en:"Ostrich Sausage / Sogoq (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta-ready.jpg")]},
-      {id:13,c:"مصنعات",n:"سوسيس نعام (1 كجم)",en:"Ostrich Frankfurters (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta-ready.jpg")]},
+      {id:12,c:"مصنعات",n:"سجق نعام (1 كجم)",en:"Ostrich Sausage / Sogoq (1 kg)",p:350,u:"kg",imgs:[]},
+      {id:13,c:"مصنعات",n:"سوسيس نعام (1 كجم)",en:"Ostrich Frankfurters (1 kg)",p:350,u:"kg",imgs:[]},
       {id:14,c:"مصنعات",n:"حواوشي نعام (1 كجم)",en:"Ostrich Hawawshi Meat (1 kg)",p:350,u:"kg",imgs:[g("ostrich-hawawshi.jpg")]},
 
       {id:15,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",en:"Marinated Chicken Pane (1 kg)",p:220,u:"kg",imgs:[g("chicken-pane.jpg")]},
       {id:16,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",en:"Plain Chicken Pane (1 kg)",p:200,u:"kg",imgs:[g("chicken-pane.jpg")]},
       {id:17,c:"دواجن",n:"ستربس دجاج متبل (1 كجم)",en:"Marinated Chicken Strips (1 kg)",p:220,u:"kg",imgs:[g("chicken-strips-spicy.jpg")]},
-      {id:18,c:"دواجن",n:"ستربس دجاج سادة (1 كجم)",en:"Plain Chicken Strips (1 kg)",p:200,u:"kg",imgs:[g("chicken-strips-plain.jpg")]},
+      {id:18,c:"دواجن",n:"ستربس دجاج سادة (1 كجم)",en:"Plain Chicken Strips (1 kg)",p:200,u:"kg",imgs:[]},
       {id:19,c:"دواجن",n:"شيش طاووق دجاج متبل (1 كجم)",en:"Marinated Chicken Shish (1 kg)",p:210,u:"kg",imgs:[g("chicken-shish.jpg")]},
       {id:20,c:"دواجن",n:"دبابيس دجاج متبلة (1 كجم)",en:"Marinated Drumsticks (1 kg)",p:120,u:"kg",imgs:[g("chicken-drumsticks.jpg")]},
-      {id:21,c:"دواجن",n:"تشيكن وينجز / أجنحة (1 كجم)",en:"Chicken Wings (1 kg)",p:100,u:"kg",imgs:[g("chicken-wings.jpg"),g("chicken-wings-box.jpg")]},
+      {id:21,c:"دواجن",n:"تشيكن وينجز / أجنحة (1 كجم)",en:"Chicken Wings (1 kg)",p:100,u:"kg",imgs:[g("chicken-wings.jpg"),g("chicken-wings-2.jpg")]},
       {id:22,c:"دواجن",n:"فراخ جاهزة للشوي متبلة",en:"Marinated Whole Grill Chicken",p:150,u:"unit",imgs:[g("chicken-whole.jpg")]},
       {id:23,c:"دواجن",n:"فرخة كاملة صافي",en:"Whole Cleaned Chicken",p:140,u:"unit",imgs:[g("chicken-whole.jpg")]},
       {id:24,c:"دواجن",n:"أوراك دجاج سادة (1 كجم)",en:"Plain Chicken Thighs (1 kg)",p:110,u:"kg",imgs:[]},
       {id:25,c:"دواجن",n:"كبد وقوانص فراخ (1 كجم)",en:"Chicken Liver & Gizzards (1 kg)",p:100,u:"kg",imgs:[g("chicken-liver-gizzard.jpg")]},
 
-      {id:26,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",en:"Baladi Farm Butter (1 kg)",p:450,u:"kg",imgs:[g("baladi-butter.jpg")]},
+      {id:26,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",en:"Baladi Farm Butter (1 kg)",p:450,u:"kg",imgs:[]},
       {id:27,c:"خيرات المزرعة",n:"زيت زيتون (500 مل)",en:"Olive Oil (500 ml)",p:300,u:"unit",imgs:[]},
       {id:28,c:"خيرات المزرعة",n:"عسل سدر جبلي أصلي (1 كجم)",en:"Mountain Sidr Honey (1 kg)",p:1000,u:"kg",imgs:[]},
 
@@ -203,7 +167,8 @@
       {id:32,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",en:"Whole Ostrich Drumstick (4-7 kg)",p:450,u:"kg",s:1,imgs:[g("ostrich-moza.jpg")]}
     ];
 
-    let lang = "ar", cat = "الكل", cart = [], idx = {};
+    let lang="ar", cat="الكل", cart=[], idx={};
+    const lbImg = document.getElementById("lb-img");
 
     function loadSession(){
       try{
@@ -211,7 +176,7 @@
         const r = JSON.parse(localStorage.getItem("aqsa_cart")||"null");
         if(r && Date.now()<r.exp) cart = r.items||[];
         const savedLang = localStorage.getItem("aqsa_lang");
-        if(savedLang === "en" || savedLang === "ar") lang = savedLang;
+        if(savedLang==="en"||savedLang==="ar") lang = savedLang;
       }catch(e){}
     }
     function saveSession(){
@@ -220,46 +185,31 @@
         localStorage.setItem("aqsa_lang",lang);
       }catch(e){}
     }
-
     function applyLang(){
       const t = UI[lang];
-      document.documentElement.lang = t.lang;
-      document.documentElement.dir = t.dir;
-      topBar.textContent = t.top;
-      brandName.textContent = t.brand;
-      langBtn.textContent = t.toggle;
+      document.documentElement.lang = t.lang; document.documentElement.dir = t.dir;
+      topBar.textContent = t.top; brandName.textContent = t.brand; langBtn.textContent = t.toggle;
       q.placeholder = t.search;
       const curSort = sort.value || "def";
       sort.innerHTML = t.sort.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
       sort.value = curSort;
       cats.innerHTML = t.cats.map(([k,l])=>`<button class="pill ${cat===k?"active":""}" data-c="${k}">${l}</button>`).join("");
-      cats.querySelectorAll(".pill").forEach(b=>b.onclick=()=>{
-        cat = b.dataset.c; applyLang();
-      });
+      cats.querySelectorAll(".pill").forEach(b=>b.onclick=()=>{ cat=b.dataset.c; applyLang(); });
       cartTitle.textContent = t.cartTitle;
-      name.placeholder = t.namePh;
-      phone.placeholder = t.phonePh;
-      addr.placeholder = t.addrPh;
+      name.placeholder = t.namePh; phone.placeholder = t.phonePh; addr.placeholder = t.addrPh;
       const curPay = pay.selectedIndex || 0;
       pay.innerHTML = t.pay.map((l,i)=>`<option value="${i}">${l}</option>`).join("");
       pay.selectedIndex = curPay;
       sendBtn.textContent = t.send;
       draw(); syncCart();
     }
-
-    function toggleLang(){
-      lang = lang === "ar" ? "en" : "ar";
-      saveSession();
-      applyLang();
-    }
-
-    function itemName(x){ return lang === "en" ? x.en : x.n; }
+    function toggleLang(){ lang = lang==="ar"?"en":"ar"; saveSession(); applyLang(); }
+    function itemName(x){ return lang==="en"?x.en:x.n; }
     function itemUnit(x){
       const t = UI[lang];
-      if(x.u === "weight") return t.byWeight;
-      return x.u === "kg" ? `${x.p} ${t.perKg}` : `${x.p} ${t.cur}`;
+      if(x.u==="weight") return t.byWeight;
+      return x.u==="kg" ? `${x.p} ${t.perKg}` : `${x.p} ${t.cur}`;
     }
-
     function draw(){
       const t = UI[lang];
       const query = (q.value||"").trim().toLowerCase();
@@ -273,7 +223,7 @@
         const i = idx[x.id]||0, has = x.imgs && x.imgs.length;
         const src = has ? x.imgs[i%x.imgs.length] : "";
         const label = itemName(x);
-        const waMsg = encodeURIComponent(lang==="en" ? `Al Aqsa Farms order: ${x.en}` : `طلب مزارع الأقصى: ${x.n}`);
+        const waMsg = encodeURIComponent(lang==="en"?`Al Aqsa Farms order: ${x.en}`:`طلب مزارع الأقصى: ${x.n}`);
         return `
           <div class="card">
             <div class="img-box">
@@ -291,14 +241,12 @@
           </div>`;
       }).join("");
     }
-
     function slide(id,d){
       const x = items.find(o=>o.id===id); if(!x||!x.imgs.length) return;
       idx[id] = ((idx[id]||0)+d+x.imgs.length)%x.imgs.length;
       const im = document.getElementById("im-"+id); if(im){im.style.display="block";im.src=x.imgs[idx[id]];}
     }
     function zoom(src){ lbImg.src=src; lb.classList.add("open"); }
-    const lbImg = document.getElementById("lb-img");
     function add(id){
       const p = items.find(x=>x.id===id), f = cart.find(x=>x.id===id);
       if(f) f.q++; else cart.push({id:p.id,n:p.n,en:p.en,p:p.p,q:1});
@@ -306,8 +254,7 @@
     }
     function syncCart(){
       const t = UI[lang];
-      const n = cart.reduce((s,x)=>s+x.q,0);
-      const tot = cart.reduce((s,x)=>s+x.p*x.q,0);
+      const n = cart.reduce((s,x)=>s+x.q,0), tot = cart.reduce((s,x)=>s+x.p*x.q,0);
       cartBtn.textContent = t.cart(n, tot);
       clist.innerHTML = cart.length
         ? cart.map(x=>`<div style="display:flex;justify-content:space-between;margin:6px 0"><span>${lang==="en"?x.en:x.n} × ${x.q}</span><strong>${x.p*x.q} ${t.cur}</strong></div>`).join("")
@@ -318,8 +265,7 @@
     function sendOrder(){
       const t = UI[lang];
       if(!cart.length) return alert(t.alertEmpty);
-      const n = name.value.trim(), ph = phone.value.trim(), ad = addr.value.trim();
-      const py = t.pay[pay.selectedIndex||0];
+      const n=name.value.trim(), ph=phone.value.trim(), ad=addr.value.trim(), py=t.pay[pay.selectedIndex||0];
       if(!n||!ph||!ad) return alert(t.alertFields);
       const tot = cart.reduce((s,x)=>s+x.p*x.q,0);
       const lines = cart.map(x=>`- ${lang==="en"?x.en:x.n} (${x.q})`).join("\n");
