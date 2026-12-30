@@ -10,6 +10,8 @@
     .top{background:#0e2916;color:#f4ebd2;text-align:center;padding:9px;font-size:13px;border-bottom:2px solid #d4a017}
     header{background:#fff;border-bottom:1px solid #e4ddcd;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
     .brand{font-weight:bold;color:#153c21;font-size:18px}
+    .hdr-right{display:flex;align-items:center;gap:10px}
+    .lang-btn{background:#f6f2e8;color:#153c21;border:1px solid #153c21;border-radius:8px;padding:6px 12px;font-weight:bold;cursor:pointer}
     .bar{max-width:1240px;margin:14px auto;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
     input,select{padding:9px 12px;border:1px solid #ccc;border-radius:8px;background:#fff}
     .pill{padding:8px 14px;border-radius:999px;border:1px solid #153c21;background:#fff;color:#153c21;cursor:pointer;font-weight:bold}
@@ -20,15 +22,18 @@
     .img-box img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
     .ph{font-size:12px;color:#5d665f;padding:10px;text-align:center}
     .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.55);color:#fff;border:0;width:28px;height:28px;border-radius:50%;cursor:pointer;font-weight:bold}
-    .prev{right:8px}.next{left:8px}
-    .tag{position:absolute;top:8px;right:8px;font-size:11px;background:#153c21;color:#ffe8a3;padding:3px 9px;border-radius:999px}
+    html[dir="rtl"] .prev{right:8px} html[dir="rtl"] .next{left:8px}
+    html[dir="ltr"] .prev{left:8px}  html[dir="ltr"] .next{right:8px}
+    .tag{position:absolute;top:8px;font-size:11px;background:#153c21;color:#ffe8a3;padding:3px 9px;border-radius:999px}
+    html[dir="rtl"] .tag{right:8px} html[dir="ltr"] .tag{left:8px}
     .special{background:#d4a017;color:#1b221d}
     .body{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
     .price{font-weight:bold;color:#153c21;font-size:16px;margin-top:auto}
     button,a.btn{border:0;border-radius:8px;padding:10px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
     .add{background:#153c21;color:#fff}
     .wa{background:#128c7e;color:#fff;display:block}
-    .cart{position:fixed;bottom:16px;left:16px;background:#153c21;color:#fff;border:2px solid #d4a017;padding:12px 18px;border-radius:999px;z-index:50}
+    .cart{position:fixed;bottom:16px;background:#153c21;color:#fff;border:2px solid #d4a017;padding:12px 18px;border-radius:999px;z-index:50;cursor:pointer}
+    html[dir="rtl"] .cart{left:16px} html[dir="ltr"] .cart{right:16px}
     .modal,.lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);align-items:center;justify-content:center;padding:16px;z-index:99}
     .modal.open,.lb.open{display:flex}
     .box{background:#fff;padding:20px;border-radius:12px;width:100%;max-width:430px;max-height:88vh;overflow:auto}
@@ -36,46 +41,35 @@
   </style>
 </head>
 <body>
-  <div class="top">منتجات طازجة نيئة ومتبلة (لا يوجد مطبوخ) • المريوطية هرم &amp; طريق الإسماعيلية • 01202152369</div>
+  <div class="top" id="topBar"></div>
   <header>
-    <div class="brand">مزارع الأقصى — AL AQSA FARMS</div>
-    <div><span id="count">0 صنف</span></div>
+    <div class="brand" id="brandName"></div>
+    <div class="hdr-right">
+      <span id="count">0 صنف</span>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    </div>
   </header>
 
   <div class="bar">
-    <input id="q" placeholder="ابحث عن صنف..." oninput="draw()" />
-    <select id="sort" onchange="draw()">
-      <option value="def">الترتيب الافتراضي</option>
-      <option value="asc">الأقل سعراً</option>
-      <option value="desc">الأعلى سعراً</option>
-    </select>
+    <input id="q" oninput="draw()" />
+    <select id="sort" onchange="draw()"></select>
   </div>
 
-  <div class="bar" id="cats">
-    <button class="pill active" data-c="الكل">الكل</button>
-    <button class="pill" data-c="نعام">نعام</button>
-    <button class="pill" data-c="مصنعات">مصنعات</button>
-    <button class="pill" data-c="دواجن">دواجن</button>
-    <button class="pill" data-c="خيرات المزرعة">زبدة وعسل وزيت</button>
-    <button class="pill" data-c="بالطلب">بالطلب (واتساب)</button>
-  </div>
+  <div class="bar" id="cats"></div>
 
   <div class="grid" id="grid"></div>
-  <button class="cart" onclick="openCart()">السلة (<span id="cnum">0</span>) — <span id="ctot">0</span> ج.م</button>
+  <button class="cart" onclick="openCart()" id="cartBtn"></button>
 
   <div class="modal" id="modal" onclick="if(event.target===this)closeCart()">
     <div class="box">
-      <h3>سلة الطلبات</h3>
+      <h3 id="cartTitle"></h3>
       <div id="clist"></div>
       <hr>
-      <input id="name" placeholder="الاسم *" style="width:100%;margin-bottom:8px" />
-      <input id="phone" placeholder="الموبايل *" style="width:100%;margin-bottom:8px" />
-      <input id="addr" placeholder="العنوان بالتفصيل *" style="width:100%;margin-bottom:8px" />
-      <select id="pay" style="width:100%;margin-bottom:10px">
-        <option>كاش عند الاستلام</option>
-        <option>فودافون كاش</option>
-      </select>
-      <button class="wa" style="width:100%" onclick="sendOrder()">إرسال الطلب على واتساب</button>
+      <input id="name" style="width:100%;margin-bottom:8px;box-sizing:border-box" />
+      <input id="phone" style="width:100%;margin-bottom:8px;box-sizing:border-box" />
+      <input id="addr" style="width:100%;margin-bottom:8px;box-sizing:border-box" />
+      <select id="pay" style="width:100%;margin-bottom:10px;box-sizing:border-box"></select>
+      <button class="wa" style="width:100%" onclick="sendOrder()" id="sendBtn"></button>
     </div>
   </div>
 
@@ -83,129 +77,256 @@
 
   <script>
     const WA = "201202152369";
-    const VER = "v4.2";
+    const VER = "v4.3";
     const TTL_MS = 15 * 60 * 1000;
     const g = (f) => encodeURIComponent(f);
 
+    const UI = {
+      ar: {
+        dir: "rtl", lang: "ar", toggle: "EN",
+        top: "منتجات طازجة نيئة ومتبلة (لا يوجد مطبوخ) • المريوطية هرم & طريق الإسماعيلية • 01202152369",
+        brand: "مزارع الأقصى — AL AQSA FARMS",
+        search: "ابحث عن صنف...",
+        sort: [
+          ["def", "الترتيب الافتراضي"],
+          ["asc", "الأقل سعراً"],
+          ["desc", "الأعلى سعراً"]
+        ],
+        cats: [
+          ["الكل", "الكل"],
+          ["نعام", "نعام"],
+          ["مصنعات", "مصنعات"],
+          ["دواجن", "دواجن"],
+          ["خيرات المزرعة", "زبدة وعسل وزيت"],
+          ["بالطلب", "بالطلب (واتساب)"]
+        ],
+        count: (n) => `${n} صنف`,
+        cart: (n, t) => `السلة (${n}) — ${t} ج.م`,
+        cartTitle: "سلة الطلبات",
+        empty: "السلة فارغة",
+        namePh: "الاسم *",
+        phonePh: "الموبايل *",
+        addrPh: "العنوان بالتفصيل *",
+        pay: ["كاش عند الاستلام", "فودافون كاش"],
+        send: "إرسال الطلب على واتساب",
+        add: "+ أضف للسلة",
+        wa: "تواصل واتساب",
+        byReq: "بالطلب",
+        noImg: "لا توجد صورة مرفوعة",
+        errImg: "تأكد من رفع الصورة في المستودع",
+        cur: "ج.م",
+        perKg: "ج.م/كجم",
+        byWeight: "حسب الوزن",
+        alertEmpty: "أضف صنفاً أولاً",
+        alertFields: "أكمل الاسم والموبايل والعنوان",
+        waPrefix: (n, ph, ad, py, lines, tot) =>
+          `طلب جديد - مزارع الأقصى\nالاسم: ${n}\nالموبايل: ${ph}\nالعنوان: ${ad}\nالدفع: ${py}\n${lines}\nالإجمالي: ${tot} ج.م`
+      },
+      en: {
+        dir: "ltr", lang: "en", toggle: "عربي",
+        top: "Fresh Raw & Marinated Farm Produce (No Cooked Food) • Mariouteya Haram & Ismailia Rd • 01202152369",
+        brand: "AL AQSA FARMS — مزارع الأقصى",
+        search: "Search items...",
+        sort: [
+          ["def", "Default Sort"],
+          ["asc", "Price: Low to High"],
+          ["desc", "Price: High to Low"]
+        ],
+        cats: [
+          ["الكل", "All"],
+          ["نعام", "Ostrich"],
+          ["مصنعات", "Processed"],
+          ["دواجن", "Poultry"],
+          ["خيرات المزرعة", "Butter, Honey & Oil"],
+          ["بالطلب", "By Request (WhatsApp)"]
+        ],
+        count: (n) => `${n} items`,
+        cart: (n, t) => `Cart (${n}) — ${t} EGP`,
+        cartTitle: "Order Cart",
+        empty: "Cart is empty",
+        namePh: "Full Name *",
+        phonePh: "Phone *",
+        addrPh: "Detailed Address *",
+        pay: ["Cash on Delivery", "Vodafone Cash"],
+        send: "Send Order on WhatsApp",
+        add: "+ Add to Cart",
+        wa: "Order on WhatsApp",
+        byReq: "By Request",
+        noImg: "No photo uploaded yet",
+        errImg: "Check image file in repo",
+        cur: "EGP",
+        perKg: "EGP/kg",
+        byWeight: "By Weight",
+        alertEmpty: "Add at least one item first",
+        alertFields: "Please enter name, phone, and address",
+        waPrefix: (n, ph, ad, py, lines, tot) =>
+          `New Order - Al Aqsa Farms\nName: ${n}\nPhone: ${ph}\nAddress: ${ad}\nPayment: ${py}\n${lines}\nTotal: ${tot} EGP`
+      }
+    };
+
     const items = [
-      {id:1,c:"نعام",n:"كباب حلة نعام (1 كجم)",p:480,u:"ج.م/كجم",imgs:[g("ostrich-kabab-halla.jpg")]},
-      {id:2,c:"نعام",n:"موزة نعام (1 كجم)",p:480,u:"ج.م/كجم",imgs:[g("ostrich-moza.jpg")]},
-      {id:3,c:"نعام",n:"ستيك نعام (1 كجم)",p:520,u:"ج.م/كجم",imgs:[g("ostrich-steak.jpg")]},
-      {id:4,c:"نعام",n:"شيش طاووق نعام (1 كجم)",p:450,u:"ج.م/كجم",imgs:[g("ostrich-shish.jpg")]},
-      {id:5,c:"نعام",n:"كبدة نعام (1 كجم)",p:450,u:"ج.م/كجم",imgs:[g("ostrich-kabab-halla.jpg")]},
-      {id:6,c:"نعام",n:"عكاوي نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[g("ostrich-akawi.jpg")]},
-      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[]},
-      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",p:200,u:"ج.م",imgs:[]},
-      {id:9,c:"نعام",n:"بيضة النعام كاملة",p:200,u:"ج.م",imgs:[g("ostrich-egg.jpg")]},
+      {id:1,c:"نعام",n:"كباب حلة نعام (1 كجم)",en:"Ostrich Kabab Halla (1 kg)",p:480,u:"kg",imgs:[g("ostrich-kabab-halla.jpg")]},
+      {id:2,c:"نعام",n:"موزة نعام (1 كجم)",en:"Ostrich Shank / Moza (1 kg)",p:480,u:"kg",imgs:[g("ostrich-moza.jpg")]},
+      {id:3,c:"نعام",n:"ستيك نعام (1 كجم)",en:"Ostrich Steak (1 kg)",p:520,u:"kg",imgs:[g("ostrich-steak.jpg")]},
+      {id:4,c:"نعام",n:"شيش طاووق نعام (1 كجم)",en:"Ostrich Shish Tawook (1 kg)",p:450,u:"kg",imgs:[g("ostrich-shish.jpg")]},
+      {id:5,c:"نعام",n:"كبدة نعام (1 كجم)",en:"Ostrich Liver (1 kg)",p:450,u:"kg",imgs:[g("ostrich-kabab-halla.jpg")]},
+      {id:6,c:"نعام",n:"عكاوي نعام (1 كجم)",en:"Ostrich Neck / Akawi (1 kg)",p:350,u:"kg",imgs:[g("ostrich-akawi.jpg")]},
+      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",en:"Ostrich Gizzards (1 kg)",p:350,u:"kg",imgs:[g("ostrich-gizzards.jpg")]},
+      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",en:"Raw Ostrich Fat (250 ml)",p:200,u:"unit",imgs:[g("ostrich-fat.jpg")]},
+      {id:9,c:"نعام",n:"بيضة النعام كاملة",en:"Whole Ostrich Egg",p:200,u:"unit",imgs:[g("ostrich-egg.jpg")]},
 
-      {id:10,c:"مصنعات",n:"كفتة نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[g("ostrich-kofta.jpg"),g("ostrich-kofta-2.jpg")]},
-      {id:11,c:"مصنعات",n:"برجر نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[g("ostrich-kofta-ready.jpg")]},
-      {id:12,c:"مصنعات",n:"سجق نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[g("ostrich-kofta-ready.jpg")]},
-      {id:13,c:"مصنعات",n:"سوسيس نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[g("ostrich-kofta-ready.jpg")]},
-      {id:14,c:"مصنعات",n:"حواوشي نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[g("ostrich-hawawshi.jpg")]},
+      {id:10,c:"مصنعات",n:"كفتة نعام (1 كجم)",en:"Ostrich Kofta (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta.jpg"),g("ostrich-kofta-2.jpg")]},
+      {id:11,c:"مصنعات",n:"برجر نعام (1 كجم)",en:"Ostrich Burger (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta-ready.jpg")]},
+      {id:12,c:"مصنعات",n:"سجق نعام (1 كجم)",en:"Ostrich Sausage / Sogoq (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta-ready.jpg")]},
+      {id:13,c:"مصنعات",n:"سوسيس نعام (1 كجم)",en:"Ostrich Frankfurters (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta-ready.jpg")]},
+      {id:14,c:"مصنعات",n:"حواوشي نعام (1 كجم)",en:"Ostrich Hawawshi Meat (1 kg)",p:350,u:"kg",imgs:[g("ostrich-hawawshi.jpg")]},
 
-      {id:15,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",p:220,u:"ج.م/كجم",imgs:[g("chicken-pane.jpg")]},
-      {id:16,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",p:200,u:"ج.م/كجم",imgs:[g("chicken-pane.jpg")]},
-      {id:17,c:"دواجن",n:"ستربس دجاج متبل (1 كجم)",p:220,u:"ج.م/كجم",imgs:[g("chicken-strips-spicy.jpg")]},
-      {id:18,c:"دواجن",n:"ستربس دجاج سادة (1 كجم)",p:200,u:"ج.م/كجم",imgs:[]},
-      {id:19,c:"دواجن",n:"شيش طاووق دجاج متبل (1 كجم)",p:210,u:"ج.م/كجم",imgs:[g("chicken-shish.jpg")]},
-      {id:20,c:"دواجن",n:"دبابيس دجاج متبلة (1 كجم)",p:120,u:"ج.م/كجم",imgs:[g("chicken-drumsticks.jpg")]},
-      {id:21,c:"دواجن",n:"تشيكن وينجز / أجنحة (1 كجم)",p:100,u:"ج.م/كجم",imgs:[g("chicken-wings.jpg"),g("chicken-wings-box.jpg")]},
-      {id:22,c:"دواجن",n:"فراخ جاهزة للشوي متبلة",p:150,u:"ج.م",imgs:[g("chicken-whole.jpg")]},
-      {id:23,c:"دواجن",n:"فرخة كاملة صافي",p:140,u:"ج.م",imgs:[g("chicken-whole.jpg")]},
-      {id:24,c:"دواجن",n:"أوراك دجاج سادة (1 كجم)",p:110,u:"ج.م/كجم",imgs:[]},
-      {id:25,c:"دواجن",n:"كبد وقوانص فراخ (1 كجم)",p:100,u:"ج.م/كجم",imgs:[g("chicken-liver-gizzard.jpg")]},
+      {id:15,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",en:"Marinated Chicken Pane (1 kg)",p:220,u:"kg",imgs:[g("chicken-pane.jpg")]},
+      {id:16,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",en:"Plain Chicken Pane (1 kg)",p:200,u:"kg",imgs:[g("chicken-pane.jpg")]},
+      {id:17,c:"دواجن",n:"ستربس دجاج متبل (1 كجم)",en:"Marinated Chicken Strips (1 kg)",p:220,u:"kg",imgs:[g("chicken-strips-spicy.jpg")]},
+      {id:18,c:"دواجن",n:"ستربس دجاج سادة (1 كجم)",en:"Plain Chicken Strips (1 kg)",p:200,u:"kg",imgs:[g("chicken-strips-plain.jpg")]},
+      {id:19,c:"دواجن",n:"شيش طاووق دجاج متبل (1 كجم)",en:"Marinated Chicken Shish (1 kg)",p:210,u:"kg",imgs:[g("chicken-shish.jpg")]},
+      {id:20,c:"دواجن",n:"دبابيس دجاج متبلة (1 كجم)",en:"Marinated Drumsticks (1 kg)",p:120,u:"kg",imgs:[g("chicken-drumsticks.jpg")]},
+      {id:21,c:"دواجن",n:"تشيكن وينجز / أجنحة (1 كجم)",en:"Chicken Wings (1 kg)",p:100,u:"kg",imgs:[g("chicken-wings.jpg"),g("chicken-wings-box.jpg")]},
+      {id:22,c:"دواجن",n:"فراخ جاهزة للشوي متبلة",en:"Marinated Whole Grill Chicken",p:150,u:"unit",imgs:[g("chicken-whole.jpg")]},
+      {id:23,c:"دواجن",n:"فرخة كاملة صافي",en:"Whole Cleaned Chicken",p:140,u:"unit",imgs:[g("chicken-whole.jpg")]},
+      {id:24,c:"دواجن",n:"أوراك دجاج سادة (1 كجم)",en:"Plain Chicken Thighs (1 kg)",p:110,u:"kg",imgs:[]},
+      {id:25,c:"دواجن",n:"كبد وقوانص فراخ (1 كجم)",en:"Chicken Liver & Gizzards (1 kg)",p:100,u:"kg",imgs:[g("chicken-liver-gizzard.jpg")]},
 
-      {id:26,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",p:450,u:"ج.م/كجم",imgs:[]},
-      {id:27,c:"خيرات المزرعة",n:"زيت زيتون (500 مل)",p:300,u:"ج.م",imgs:[]},
-      {id:28,c:"خيرات المزرعة",n:"عسل سدر جبلي أصلي (1 كجم)",p:1000,u:"ج.م/كجم",imgs:[]},
+      {id:26,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",en:"Baladi Farm Butter (1 kg)",p:450,u:"kg",imgs:[g("baladi-butter.jpg")]},
+      {id:27,c:"خيرات المزرعة",n:"زيت زيتون (500 مل)",en:"Olive Oil (500 ml)",p:300,u:"unit",imgs:[]},
+      {id:28,c:"خيرات المزرعة",n:"عسل سدر جبلي أصلي (1 كجم)",en:"Mountain Sidr Honey (1 kg)",p:1000,u:"kg",imgs:[]},
 
-      {id:29,c:"بالطلب",n:"لحم غزال (بالطلب)",p:1800,u:"ج.م/كجم",s:1,imgs:[]},
-      {id:30,c:"بالطلب",n:"خراف برقي كاملة (صاحي/مدبوح)",p:0,u:"حسب الوزن",s:1,imgs:[]},
-      {id:31,c:"بالطلب",n:"فخذة نعامة كاملة (15-25 كجم)",p:450,u:"ج.م/كجم",s:1,imgs:[g("ostrich-leg.jpg")]},
-      {id:32,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",p:450,u:"ج.م/كجم",s:1,imgs:[g("ostrich-moza.jpg")]}
-      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[g("ostrich-gizzards.jpg")]},
-      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",p:200,u:"ج.م",imgs:[g("ostrich-fat.jpg")]},
-      {id:18,c:"دواجن",n:"ستربس دجاج سادة (1 كجم)",p:200,u:"ج.م/كجم",imgs:[g("chicken-strips-plain.jpg")]},
-      {id:26,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",p:450,u:"ج.م/كجم",imgs:[g("baladi-butter.jpg")]},
+      {id:29,c:"بالطلب",n:"لحم غزال (بالطلب)",en:"Gazelle Meat (By Request)",p:1800,u:"kg",s:1,imgs:[]},
+      {id:30,c:"بالطلب",n:"خراف برقي كاملة (صاحي/مدبوح)",en:"Whole Barki Sheep (Live/Slaughtered)",p:0,u:"weight",s:1,imgs:[]},
+      {id:31,c:"بالطلب",n:"فخذة نعامة كاملة (15-25 كجم)",en:"Whole Ostrich Leg (15-25 kg)",p:450,u:"kg",s:1,imgs:[g("ostrich-leg.jpg")]},
+      {id:32,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",en:"Whole Ostrich Drumstick (4-7 kg)",p:450,u:"kg",s:1,imgs:[g("ostrich-moza.jpg")]}
     ];
 
-    let cat="الكل", cart=[], idx={};
+    let lang = "ar", cat = "الكل", cart = [], idx = {};
 
     function loadSession(){
       try{
         if(localStorage.getItem("aqsa_v")!==VER){ localStorage.clear(); localStorage.setItem("aqsa_v",VER); }
-        const r=JSON.parse(localStorage.getItem("aqsa_cart")||"null");
-        if(r && Date.now()<r.exp) cart=r.items||[];
+        const r = JSON.parse(localStorage.getItem("aqsa_cart")||"null");
+        if(r && Date.now()<r.exp) cart = r.items||[];
+        const savedLang = localStorage.getItem("aqsa_lang");
+        if(savedLang === "en" || savedLang === "ar") lang = savedLang;
       }catch(e){}
     }
     function saveSession(){
-      try{ localStorage.setItem("aqsa_cart",JSON.stringify({items:cart,exp:Date.now()+TTL_MS})); }catch(e){}
+      try{
+        localStorage.setItem("aqsa_cart",JSON.stringify({items:cart,exp:Date.now()+TTL_MS}));
+        localStorage.setItem("aqsa_lang",lang);
+      }catch(e){}
     }
 
-    document.querySelectorAll("#cats .pill").forEach(b=>b.onclick=()=>{
-      document.querySelectorAll("#cats .pill").forEach(x=>x.classList.remove("active"));
-      b.classList.add("active"); cat=b.dataset.c; draw();
-    });
+    function applyLang(){
+      const t = UI[lang];
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      topBar.textContent = t.top;
+      brandName.textContent = t.brand;
+      langBtn.textContent = t.toggle;
+      q.placeholder = t.search;
+      const curSort = sort.value || "def";
+      sort.innerHTML = t.sort.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
+      sort.value = curSort;
+      cats.innerHTML = t.cats.map(([k,l])=>`<button class="pill ${cat===k?"active":""}" data-c="${k}">${l}</button>`).join("");
+      cats.querySelectorAll(".pill").forEach(b=>b.onclick=()=>{
+        cat = b.dataset.c; applyLang();
+      });
+      cartTitle.textContent = t.cartTitle;
+      name.placeholder = t.namePh;
+      phone.placeholder = t.phonePh;
+      addr.placeholder = t.addrPh;
+      const curPay = pay.selectedIndex || 0;
+      pay.innerHTML = t.pay.map((l,i)=>`<option value="${i}">${l}</option>`).join("");
+      pay.selectedIndex = curPay;
+      sendBtn.textContent = t.send;
+      draw(); syncCart();
+    }
+
+    function toggleLang(){
+      lang = lang === "ar" ? "en" : "ar";
+      saveSession();
+      applyLang();
+    }
+
+    function itemName(x){ return lang === "en" ? x.en : x.n; }
+    function itemUnit(x){
+      const t = UI[lang];
+      if(x.u === "weight") return t.byWeight;
+      return x.u === "kg" ? `${x.p} ${t.perKg}` : `${x.p} ${t.cur}`;
+    }
 
     function draw(){
-      const q=(document.getElementById("q").value||"").trim().toLowerCase();
-      const sort=document.getElementById("sort").value;
-      let list=items.filter(x=>(cat==="الكل"||x.c===cat)&&(!q||x.n.toLowerCase().includes(q)));
-      if(sort==="asc") list.sort((a,b)=>(a.p||999999)-(b.p||999999));
-      if(sort==="desc") list.sort((a,b)=>(b.p||0)-(a.p||0));
-      document.getElementById("count").textContent=list.length+" صنف";
-      document.getElementById("grid").innerHTML=list.map(x=>{
-        const i=idx[x.id]||0, has=x.imgs && x.imgs.length;
-        const src=has ? x.imgs[i%x.imgs.length] : "";
+      const t = UI[lang];
+      const query = (q.value||"").trim().toLowerCase();
+      const sVal = sort.value;
+      let list = items.filter(x=>(cat==="الكل"||x.c===cat)&&(!query||x.n.toLowerCase().includes(query)||x.en.toLowerCase().includes(query)));
+      if(sVal==="asc") list.sort((a,b)=>(a.p||999999)-(b.p||999999));
+      if(sVal==="desc") list.sort((a,b)=>(b.p||0)-(a.p||0));
+      count.textContent = t.count(list.length);
+      const catMap = Object.fromEntries(t.cats);
+      grid.innerHTML = list.map(x=>{
+        const i = idx[x.id]||0, has = x.imgs && x.imgs.length;
+        const src = has ? x.imgs[i%x.imgs.length] : "";
+        const label = itemName(x);
+        const waMsg = encodeURIComponent(lang==="en" ? `Al Aqsa Farms order: ${x.en}` : `طلب مزارع الأقصى: ${x.n}`);
         return `
           <div class="card">
             <div class="img-box">
-              ${has ? `<img id="im-${x.id}" src="${src}" alt="${x.n}" onclick="zoom(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="ph" style="display:none">ارفع الصورة في images/</div>`
-                   : `<div class="ph">لا توجد صورة مرفوعة</div>`}
-              <span class="tag ${x.s?"special":""}">${x.s?"بالطلب":x.c}</span>
+              ${has ? `<img id="im-${x.id}" src="${src}" alt="${label}" onclick="zoom(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="ph" style="display:none">${t.errImg}</div>`
+                   : `<div class="ph">${t.noImg}</div>`}
+              <span class="tag ${x.s?"special":""}">${x.s?t.byReq:(catMap[x.c]||x.c)}</span>
               ${has && x.imgs.length>1 ? `<button class="nav prev" onclick="slide(${x.id},-1)">‹</button><button class="nav next" onclick="slide(${x.id},1)">›</button>` : ""}
             </div>
             <div class="body">
-              <strong>${x.n}</strong>
-              <div class="price">${x.p?x.p+" "+x.u:x.u}</div>
-              ${x.s ? `<a class="btn wa" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent("طلب مزارع الأقصى: "+x.n)}">تواصل واتساب</a>`
-                   : `<button class="add" onclick="add(${x.id})">+ أضف للسلة</button>`}
+              <strong>${label}</strong>
+              <div class="price">${itemUnit(x)}</div>
+              ${x.s ? `<a class="btn wa" target="_blank" href="https://wa.me/${WA}?text=${waMsg}">${t.wa}</a>`
+                   : `<button class="add" onclick="add(${x.id})">${t.add}</button>`}
             </div>
           </div>`;
       }).join("");
     }
 
     function slide(id,d){
-      const x=items.find(o=>o.id===id); if(!x||!x.imgs.length) return;
-      idx[id]=((idx[id]||0)+d+x.imgs.length)%x.imgs.length;
-      const im=document.getElementById("im-"+id); if(im){im.style.display="block";im.src=x.imgs[idx[id]];}
+      const x = items.find(o=>o.id===id); if(!x||!x.imgs.length) return;
+      idx[id] = ((idx[id]||0)+d+x.imgs.length)%x.imgs.length;
+      const im = document.getElementById("im-"+id); if(im){im.style.display="block";im.src=x.imgs[idx[id]];}
     }
-    function zoom(src){ document.getElementById("lb-img").src=src; document.getElementById("lb").classList.add("open"); }
+    function zoom(src){ lbImg.src=src; lb.classList.add("open"); }
+    const lbImg = document.getElementById("lb-img");
     function add(id){
-      const p=items.find(x=>x.id===id), f=cart.find(x=>x.id===id);
-      if(f) f.q++; else cart.push({id:p.id,n:p.n,p:p.p,q:1});
+      const p = items.find(x=>x.id===id), f = cart.find(x=>x.id===id);
+      if(f) f.q++; else cart.push({id:p.id,n:p.n,en:p.en,p:p.p,q:1});
       saveSession(); syncCart();
     }
     function syncCart(){
-      document.getElementById("cnum").textContent=cart.reduce((s,x)=>s+x.q,0);
-      document.getElementById("ctot").textContent=cart.reduce((s,x)=>s+x.p*x.q,0);
-      document.getElementById("clist").innerHTML=cart.length
-        ? cart.map(x=>`<div style="display:flex;justify-content:space-between;margin:6px 0"><span>${x.n} × ${x.q}</span><strong>${x.p*x.q} ج.م</strong></div>`).join("")
-        : "السلة فارغة";
+      const t = UI[lang];
+      const n = cart.reduce((s,x)=>s+x.q,0);
+      const tot = cart.reduce((s,x)=>s+x.p*x.q,0);
+      cartBtn.textContent = t.cart(n, tot);
+      clist.innerHTML = cart.length
+        ? cart.map(x=>`<div style="display:flex;justify-content:space-between;margin:6px 0"><span>${lang==="en"?x.en:x.n} × ${x.q}</span><strong>${x.p*x.q} ${t.cur}</strong></div>`).join("")
+        : t.empty;
     }
-    function openCart(){syncCart();document.getElementById("modal").classList.add("open");}
-    function closeCart(){document.getElementById("modal").classList.remove("open");}
+    function openCart(){syncCart();modal.classList.add("open");}
+    function closeCart(){modal.classList.remove("open");}
     function sendOrder(){
-      if(!cart.length) return alert("أضف صنفاً أولاً");
-      const n=name.value.trim(), ph=phone.value.trim(), ad=addr.value.trim(), py=pay.value;
-      if(!n||!ph||!ad) return alert("أكمل الاسم والموبايل والعنوان");
-      const tot=cart.reduce((s,x)=>s+x.p*x.q,0);
-      const txt=`طلب جديد - مزارع الأقصى\nالاسم: ${n}\nالموبايل: ${ph}\nالعنوان: ${ad}\nالدفع: ${py}\n`+cart.map(x=>`- ${x.n} (${x.q})`).join("\n")+`\nالإجمالي: ${tot} ج.م`;
-      window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(txt),"_blank");
+      const t = UI[lang];
+      if(!cart.length) return alert(t.alertEmpty);
+      const n = name.value.trim(), ph = phone.value.trim(), ad = addr.value.trim();
+      const py = t.pay[pay.selectedIndex||0];
+      if(!n||!ph||!ad) return alert(t.alertFields);
+      const tot = cart.reduce((s,x)=>s+x.p*x.q,0);
+      const lines = cart.map(x=>`- ${lang==="en"?x.en:x.n} (${x.q})`).join("\n");
+      window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t.waPrefix(n,ph,ad,py,lines,tot)),"_blank");
       cart=[]; saveSession(); syncCart(); closeCart();
     }
-    loadSession(); draw(); syncCart();
+    loadSession(); applyLang();
   </script>
 </body>
 </html>
