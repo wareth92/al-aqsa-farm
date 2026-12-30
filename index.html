@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- منع الكاش تماماً عشان التحديثات تظهر فوراً عند أي عميل -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>مزارع الأقصى | AL AQSA FARMS</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -88,49 +92,4 @@
       <nav class="nav-links">
         <a href="#catalog">المنيو</a>
         <a href="https://www.facebook.com/profile.php?id=100081577300468&mibextid=ZbWKwL" target="_blank">فيسبوك</a>
-        <a href="https://wa.me/201202152369" target="_blank">واتساب</a>
-      </nav>
-      <button class="cart-trigger" onclick="toggleDrawer(true)">🛒 السلة <span class="cart-badge" id="cart-count">0</span></button>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-card">
-      <h1>مزارع <span>الأقصى</span> للنعام والدواجن ومنتجات المزرعة</h1>
-      <p>لحوم نعام طازجة، دواجن وتجهيزات متبلة، زبدة بلدي، زيت زيتون، عسل سدر جبلي أصلي، وأصناف بالطلب المخصوص.</p>
-      <ul class="specs-list">
-        <li>🥩 نيئ وطازج 100%</li>
-        <li>🔪 تقطيع وتغليف صحي</li>
-        <li>🚚 توصيل مبرد</li>
-        <li>💵 كاش أو فودافون كاش</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="toolbar" id="catalog">
-    <div class="toolbar-group">
-      <input type="search" id="search-input" placeholder="ابحث عن صنف..." oninput="applyFilters()" />
-      <select id="sort-select" onchange="applyFilters()">
-        <option value="featured">الترتيب: الافتراضي</option>
-        <option value="price-asc">السعر: من الأقل للأعلى</option>
-        <option value="price-desc">السعر: من الأعلى للأقل</option>
-      </select>
-    </div>
-    <span class="count-label" id="result-count">0 صنف</span>
-  </section>
-
-  <div class="pills" id="pills">
-    <button class="pill active" onclick="setCat('all',this)">الكل</button>
-    <button class="pill" onclick="setCat('نعام طازج',this)">لحوم نعام طازجة</button>
-    <button class="pill" onclick="setCat('مصنعات نعام',this)">مصنعات نعام</button>
-    <button class="pill" onclick="setCat('دواجن',this)">دواجن</button>
-    <button class="pill" onclick="setCat('خيرات المزرعة',this)">زبدة وعسل وزيت زيتون</button>
-    <button class="pill" onclick="setCat('بالطلب المخصوص',this)">بالطلب (واتساب)</button>
-  </div>
-
-  <main class="grid-wrap"><div class="grid" id="grid"></div></main>
-
-  <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
-  <aside class="drawer" id="drawer">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="margin:0; color:var(--brand);">🛒 سلة الطلبات</h3>
+        <a href="
