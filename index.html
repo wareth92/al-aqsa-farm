@@ -3,93 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- منع الكاش تماماً عشان التحديثات تظهر فوراً عند أي عميل -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
   <title>مزارع الأقصى | AL AQSA FARMS</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --brand: #153c21; --brand-2: #1f5430; --gold: #d4a017; --gold-light: #f0ca59;
-      --wood: #4a3127; --bg: #f6f2e8; --surface: #ffffff; --ink: #1b221d;
-      --muted: #5d665f; --line: #e4ddcd; --wa: #128c7e;
-      --shadow: 0 10px 28px rgba(21, 60, 33, 0.08);
-    }
-    * { box-sizing: border-box; font-family: 'Cairo', Tahoma, sans-serif; }
-    body {
-      margin: 0; color: var(--ink); background-color: var(--bg);
-      background-image: radial-gradient(rgba(212,160,23,.12) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-    .topbar { background:#0e2916; color:#f4ebd2; text-align:center; font-size:.84rem; padding:8px 12px; font-weight:700; border-bottom:2px solid var(--gold); }
-    header { background:rgba(255,255,255,.97); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:60; }
-    .header-inner { max-width:1280px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); }
-    .brand-mark { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:var(--gold-light); border:2px solid var(--gold); display:grid; place-items:center; font-weight:900; }
-    .nav-links { display:flex; gap:16px; font-weight:700; font-size:.92rem; }
-    .nav-links a { color:var(--ink); text-decoration:none; }
-    .cart-trigger { background:var(--brand); color:#fff; border:0; padding:9px 16px; border-radius:10px; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:8px; }
-    .cart-badge { background:var(--gold); color:#1a211b; padding:1px 8px; border-radius:999px; font-size:.82rem; font-weight:900; }
-    .hero { max-width:1280px; margin:20px auto 0; padding:0 18px; }
-    .hero-card { background:linear-gradient(110deg,rgba(16,48,26,.96),rgba(74,49,39,.9)); color:#fff; border-radius:20px; padding:32px 26px; border:2px solid rgba(212,160,23,.5); box-shadow:var(--shadow); }
-    .hero-card h1 { margin:0 0 8px; font-size:clamp(1.6rem,3vw,2.3rem); font-weight:900; }
-    .hero-card h1 span { color:var(--gold-light); }
-    .hero-card p { margin:0 0 14px; color:#ebf2ec; line-height:1.7; }
-    .specs-list { display:flex; flex-wrap:wrap; gap:10px; padding:0; margin:0; list-style:none; }
-    .specs-list li { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); padding:5px 14px; border-radius:999px; font-size:.84rem; font-weight:700; }
-    .toolbar { max-width:1280px; margin:18px auto 14px; padding:12px 18px; background:var(--surface); border:1px solid var(--line); border-radius:14px; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
-    .toolbar-group { display:flex; gap:8px; flex-wrap:wrap; }
-    .toolbar input, .toolbar select { border:1px solid var(--line); border-radius:9px; padding:9px 12px; font-size:.9rem; background:#fff; }
-    .count-label { font-weight:800; color:var(--brand); }
-    .pills { max-width:1280px; margin:0 auto 18px; padding:0 18px; display:flex; gap:8px; flex-wrap:wrap; }
-    .pill { border:1px solid var(--line); background:var(--surface); color:var(--wood); padding:8px 15px; border-radius:999px; cursor:pointer; font-weight:800; font-size:.88rem; }
-    .pill.active, .pill:hover { background:var(--brand); color:#fff; border-color:var(--brand); }
-    .grid-wrap { max-width:1280px; margin:0 auto 52px; padding:0 18px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:18px; }
-    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 4px 16px rgba(21,60,33,.05); }
-    .img-box { position:relative; aspect-ratio:4/3; background:#e7e2d6; overflow:hidden; display:grid; place-items:center; }
-    .img-box img { width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in; }
-    .no-img { color:var(--muted); font-weight:800; font-size:.85rem; padding:12px; text-align:center; }
-    .img-nav { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,.55); color:#fff; border:0; width:30px; height:30px; border-radius:50%; cursor:pointer; font-weight:900; }
-    .img-nav.prev { right:8px; } .img-nav.next { left:8px; }
-    .badge { position:absolute; top:10px; right:10px; font-size:.74rem; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(21,60,33,.92); color:#ffe8a3; }
-    .badge.special { background:var(--gold); color:#1b221d; }
-    .card-body { padding:14px; display:flex; flex-direction:column; flex:1; gap:7px; }
-    .title { margin:0; font-size:1.03rem; font-weight:800; color:var(--wood); }
-    .meta { font-size:.84rem; color:var(--muted); }
-    .price { margin-top:auto; font-weight:900; font-size:1.08rem; color:var(--brand); }
-    .unit { font-size:.78rem; color:var(--muted); font-weight:700; }
-    .btn-add { width:100%; border:0; border-radius:10px; padding:10px; font-weight:800; cursor:pointer; background:var(--brand); color:#fff; }
-    .btn-wa-order { width:100%; border-radius:10px; padding:10px; font-weight:800; background:var(--wa); color:#fff; text-decoration:none; text-align:center; display:block; }
-    .drawer-backdrop { display:none; position:fixed; inset:0; background:rgba(0,0,0,.48); z-index:200; }
-    .drawer-backdrop.open { display:block; }
-    .drawer { position:fixed; top:0; left:0; width:min(390px,94vw); height:100vh; background:var(--surface); z-index:210; padding:20px; display:flex; flex-direction:column; transform:translateX(-100%); transition:.22s; border-right:4px solid var(--gold); }
-    .drawer.open { transform:translateX(0); }
-    .drawer-items { flex:1; overflow-y:auto; margin:12px 0; }
-    .drawer-item { display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
-    .qty { display:flex; align-items:center; gap:6px; }
-    .qty button { width:26px; height:26px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; font-weight:800; }
-    .modal-bg, .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); z-index:300; align-items:center; justify-content:center; padding:16px; }
-    .modal-bg.open, .lightbox.open { display:flex; }
-    .modal { background:var(--surface); width:100%; max-width:470px; border-radius:16px; padding:20px; border-top:6px solid var(--gold); }
-    .field { margin-bottom:10px; }
-    .field label { display:block; font-size:.85rem; font-weight:700; margin-bottom:4px; }
-    .field input, .field select, .field textarea { width:100%; padding:9px; border:1px solid var(--line); border-radius:8px; }
-    .lightbox img { max-width:94vw; max-height:86vh; border-radius:12px; border:3px solid var(--gold); }
-    footer { background:#0e2916; color:#e8e2d3; padding:24px 18px; text-align:center; border-top:4px solid var(--gold); font-size:.9rem; line-height:1.8; }
-    footer a { color:var(--gold-light); text-decoration:none; font-weight:700; }
+    body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6f2e8;color:#1b221d}
+    .top{background:#0e2916;color:#f4ebd2;text-align:center;padding:9px;font-size:13px;border-bottom:2px solid #d4a017}
+    header{background:#fff;border-bottom:1px solid #e4ddcd;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .brand{font-weight:bold;color:#153c21;font-size:18px}
+    .bar{max-width:1200px;margin:16px auto;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    input,select{padding:9px 12px;border:1px solid #ccc;border-radius:8px;background:#fff}
+    .pill{padding:8px 14px;border-radius:999px;border:1px solid #153c21;background:#fff;color:#153c21;cursor:pointer;font-weight:bold}
+    .pill.active{background:#153c21;color:#fff}
+    .grid{max-width:1200px;margin:16px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+    .card{background:#fff;border:1px solid #e4ddcd;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+    .tag{font-size:11px;background:#153c21;color:#ffe8a3;padding:3px 9px;border-radius:999px;align-self:flex-start}
+    .special{background:#d4a017;color:#1b221d}
+    .price{font-weight:bold;color:#153c21;font-size:16px;margin-top:auto}
+    button,a.btn{border:0;border-radius:8px;padding:10px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
+    .add{background:#153c21;color:#fff}
+    .wa{background:#128c7e;color:#fff;display:block}
+    .cart{position:fixed;bottom:16px;left:16px;background:#153c21;color:#fff;border:2px solid #d4a017;padding:12px 18px;border-radius:999px;z-index:50}
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:16px;z-index:99}
+    .modal.open{display:flex}
+    .box{background:#fff;padding:20px;border-radius:12px;width:100%;max-width:420px;max-height:88vh;overflow:auto}
   </style>
 </head>
 <body>
-  <div class="topbar">منتجات طازجة نيئة ومتبلة جاهزة للطهي (لا يوجد مطبوخ) • المريوطية هرم & طريق الإسماعيلية • 01202152369 | 01067466422</div>
+  <div class="top">منتجات طازجة نيئة ومتبلة (لا يوجد مطبوخ) • المريوطية هرم &amp; طريق الإسماعيلية • 01202152369</div>
   <header>
-    <div class="header-inner">
-      <a class="brand" href="#">
-        <div class="brand-mark">AQ</div>
-        <div><div style="font-weight:900;">مزارع الأقصى</div><div style="font-size:.74rem; color:var(--muted);">AL AQSA FARMS</div></div>
-      </a>
-      <nav class="nav-links">
-        <a href="#catalog">المنيو</a>
-        <a href="https://www.facebook.com/profile.php?id=100081577300468&mibextid=ZbWKwL" target="_blank">فيسبوك</a>
-        <a href="
+    <div class="brand">مزارع الأقصى — AL AQSA FARMS</div>
+    <div><span id="count">0 صنف</span></div>
+  </header>
+
+  <div class="bar">
+    <input id="q" placeholder="ابحث عن صنف..." oninput="draw()" />
+    <select id="sort" onchange="draw()">
+      <option value="def">الترتيب الافتراضي</option>
+      <option value="asc">الأقل سعراً</option>
+      <option value="desc">الأعلى سعراً</option>
+    </select>
+  </div>
+
+  <div class="bar" id="cats">
+    <button class="pill active" data-c="الكل">الكل</button>
+    <button class="pill" data-c="نعام">نعام</button>
+    <button class="pill" data-c="مصنعات">مصنعات</button>
+    <button class="pill" data-c="دواجن">دواجن</button>
+    <button class="pill" data-c="خيرات المزرعة">زبدة وعسل وزيت</button>
+    <button class="pill" data-c="بالطلب">بالطلب (واتساب)</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <button class="cart" onclick="openCart()">السلة (<span id="cnum">0</span>) — <span id="ctot">0</span> ج.م</button>
+
+  <div class="modal" id="modal" onclick="if(event.target===this)closeCart()">
+    <div class="box">
+      <h3>سلة الطلبات</h3>
+      <div id="clist"></div>
+      <hr>
+      <input id="name" placeholder="الاسم *" style="width:100%;margin-bottom:8px" />
+      <input id="phone" placeholder="الموبايل *" style="width:100%;margin-bottom:8px" />
+      <input id="addr" placeholder="العنوان بالتفصيل *" style="width:100%;margin-bottom:8px" />
+      <select id="pay" style="width:100%;margin-bottom:10px">
+        <option>كاش عند الاستلام</option>
+        <option>فودافون كاش</option>
+      </select>
+      <button class="wa" style="width:100%" onclick="sendOrder()">إرسال الطلب على واتساب</button>
+    </div>
+  </div>
+
+  <script>
+    const WA = "201202152369";
+    const items = [
+      {id:1,c:"نعام",n:"كباب حلة نعام (1 كجم)",p:480,u:"ج.م/كجم"},
+      {id:2,c:"نعام",n:"موزة نعام (1 كجم)",p:480,u:"ج.م/كجم"},
+      {id:3,c:"نعام",n:"ستيك نعام (1 كجم)",p:520,u:"ج.م/كجم"},
+      {id:4,c:"نعام",n:"شيش طاووق نعام (1 كجم)",p:450,u:"ج.م/كجم"},
+      {id:5,c:"نعام",n:"كبدة نعام (1 كجم)",p:450,u:"ج.م/كجم"},
+      {id:6,c:"نعام",n:"عكاوي نعام (1 كجم)",p:350,u:"ج.م/كجم"},
+      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",p:350,u:"ج.م/كجم"},
+      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",p:200,u:"ج.م"},
+      {id:9,c:"نعام",n:"بيضة النعام كاملة",p:200,u:"ج.م"},
+      {id:10,c:"مصنعات",n:"كفتة نعام (1 كجم)",p:350,u:"ج.م/كجم"},
+      {id:11,c:"مصنعات",n:"حواوشي نعام (1 كجم)",p:350,u:"ج.م/كجم"},
+      {id:12,c:"مصنعات",n:"برجر / سجق / سوسيس نعام",p:350,u:"ج.م/كجم"},
+      {id:13,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",p:220,u:"ج.م/كجم"},
+      {id:14,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",p:200,u:"ج.م/كجم"},
+      {id:15,c:"دواجن",n:"ستربس دجاج (1 كجم)",p:220,u:"ج.م/كجم"},
+      {id:16,c:"دواجن",n:"شيش طاووق دجاج (1 كجم)",p:210,u:"ج.م/كجم"},
+      {id:17,c:"دواجن",n:"دبابيس دجاج متبلة",p:120,u:"ج.م/كجم"},
+      {id:18,c:"دواجن",n:"تشيكن وينجز / أجنحة",p:100,u:"ج.م/كجم"},
+      {id:19,c:"دواجن",n:"فرخة كاملة متبلة / صافي",p:150,u:"ج.م"},
+      {id:20,c:"دواجن",n:"أوراك / كبد وقوانص دجاج",p:110,u:"ج.م/كجم"},
+      {id:21,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",p:450,u:"ج.م/كجم"},
+      {id:22,c:"خيرات المزرعة",n:"زيت زيتون (500 مل)",p:300,u:"ج.م"},
+      {id:23,c:"خيرات المزرعة",n:"عسل سدر جبلي أصلي (1 كجم)",p:1000,u:"ج.م/كجم"},
+      {id:24,c:"بالطلب",n:"لحم غزال (بالطلب)",p:1800,u:"ج.م/كجم",s:1},
+      {id:25,c:"بالطلب",n:"خراف برقي كاملة (صاحي/مدبوح)",p:0,u:"حسب الوزن",s:1},
+      {id:26,c:"بالطلب",n:"فخذة نعامة كاملة (15-25 كجم)",p:450,u:"ج.م/كجم",s:1},
+      {id:27,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",p:450,u:"ج.م/كجم",s:1}
+    ];
+    let cat="الكل", cart=[];
+    document.querySelectorAll("#cats .pill").forEach(b=>b.onclick=()=>{
+      document.querySelectorAll("#cats .pill").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active"); cat=b.dataset.c; draw();
+    });
+    function draw(){
+      const q=(document.getElementById("q").value||"").trim().toLowerCase();
+      const sort=document.getElementById("sort").value;
+      let list=items.filter(x=>(cat==="الكل"||x.c===cat)&&(!q||x.n.toLowerCase().includes(q)));
+      if(sort==="asc") list.sort((a,b)=>(a.p||999999)-(b.p||999999));
+      if(sort==="desc") list.sort((a,b)=>(b.p||0)-(a.p||0));
+      document.getElementById("count").textContent=list.length+" صنف";
+      document.getElementById("grid").innerHTML=list.map(x=>`
+        <div class="card">
+          <span class="tag ${x.s?"special":""}">${x.s?"بالطلب":x.c}</span>
+          <strong>${x.n}</strong>
+          <div class="price">${x.p?x.p+" "+x.u:x.u}</div>
+          ${x.s
+            ? `<a class="btn wa" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent("طلب مزارع الأقصى: "+x.n)}">تواصل واتساب</a>`
+            : `<button class="add" onclick="add(${x.id})">+ أضف للسلة</button>`}
+        </div>`).join("");
+    }
+    function add(id){
+      const p=items.find(x=>x.id===id), f=cart.find(x=>x.id===id);
+      if(f) f.q++; else cart.push({id:p.id,n:p.n,p:p.p,q:1});
+      syncCart();
+    }
+    function syncCart(){
+      document.getElementById("cnum").textContent=cart.reduce((s,x)=>s+x.q,0);
+      document.getElementById("ctot").textContent=cart.reduce((s,x)=>s+x.p*x.q,0);
+      document.getElementById("clist").innerHTML=cart.length
+        ? cart.map(x=>`<div style="display:flex;justify-content:space-between;margin:6px 0"><span>${x.n} × ${x.q}</span><strong>${x.p*x.q} ج.م</strong></div>`).join("")
+        : "السلة فارغة";
+    }
+    function openCart(){syncCart();document.getElementById("modal").classList.add("open");}
+    function closeCart(){document.getElementById("modal").classList.remove("open");}
+    function sendOrder(){
+      if(!cart.length) return alert("أضف صنفاً أولاً");
+      const n=name.value.trim(), ph=phone.value.trim(), ad=addr.value.trim(), py=pay.value;
+      if(!n||!ph||!ad) return alert("أكمل الاسم والموبايل والعنوان");
+      const tot=cart.reduce((s,x)=>s+x.p*x.q,0);
+      const txt=`طلب جديد - مزارع الأقصى\nالاسم: ${n}\nالموبايل: ${ph}\nالعنوان: ${ad}\nالدفع: ${py}\n`+cart.map(x=>`- ${x.n} (${x.q})`).join("\n")+`\nالإجمالي: ${tot} ج.م`;
+      window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(txt),"_blank");
+      cart=[]; syncCart(); closeCart();
+    }
+    draw(); syncCart();
+  </script>
+</body>
+</html>
