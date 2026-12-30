@@ -3,28 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>مزارع الأقصى | AL AQSA FARMS</title>
   <style>
     body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6f2e8;color:#1b221d}
     .top{background:#0e2916;color:#f4ebd2;text-align:center;padding:9px;font-size:13px;border-bottom:2px solid #d4a017}
     header{background:#fff;border-bottom:1px solid #e4ddcd;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
     .brand{font-weight:bold;color:#153c21;font-size:18px}
-    .bar{max-width:1200px;margin:16px auto;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .bar{max-width:1240px;margin:14px auto;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
     input,select{padding:9px 12px;border:1px solid #ccc;border-radius:8px;background:#fff}
     .pill{padding:8px 14px;border-radius:999px;border:1px solid #153c21;background:#fff;color:#153c21;cursor:pointer;font-weight:bold}
     .pill.active{background:#153c21;color:#fff}
-    .grid{max-width:1200px;margin:16px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-    .card{background:#fff;border:1px solid #e4ddcd;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
-    .tag{font-size:11px;background:#153c21;color:#ffe8a3;padding:3px 9px;border-radius:999px;align-self:flex-start}
+    .grid{max-width:1240px;margin:14px auto 60px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+    .card{background:#fff;border:1px solid #e4ddcd;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+    .img-box{position:relative;aspect-ratio:4/3;background:#e8e3d7;display:grid;place-items:center}
+    .img-box img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+    .ph{font-size:12px;color:#5d665f;padding:10px;text-align:center}
+    .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.55);color:#fff;border:0;width:28px;height:28px;border-radius:50%;cursor:pointer;font-weight:bold}
+    .prev{right:8px}.next{left:8px}
+    .tag{position:absolute;top:8px;right:8px;font-size:11px;background:#153c21;color:#ffe8a3;padding:3px 9px;border-radius:999px}
     .special{background:#d4a017;color:#1b221d}
+    .body{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
     .price{font-weight:bold;color:#153c21;font-size:16px;margin-top:auto}
     button,a.btn{border:0;border-radius:8px;padding:10px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
     .add{background:#153c21;color:#fff}
     .wa{background:#128c7e;color:#fff;display:block}
     .cart{position:fixed;bottom:16px;left:16px;background:#153c21;color:#fff;border:2px solid #d4a017;padding:12px 18px;border-radius:999px;z-index:50}
-    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:16px;z-index:99}
-    .modal.open{display:flex}
-    .box{background:#fff;padding:20px;border-radius:12px;width:100%;max-width:420px;max-height:88vh;overflow:auto}
+    .modal,.lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);align-items:center;justify-content:center;padding:16px;z-index:99}
+    .modal.open,.lb.open{display:flex}
+    .box{background:#fff;padding:20px;border-radius:12px;width:100%;max-width:430px;max-height:88vh;overflow:auto}
+    .lb img{max-width:94vw;max-height:86vh;border-radius:10px;border:3px solid #d4a017}
   </style>
 </head>
 <body>
@@ -53,7 +61,6 @@
   </div>
 
   <div class="grid" id="grid"></div>
-
   <button class="cart" onclick="openCart()">السلة (<span id="cnum">0</span>) — <span id="ctot">0</span> ج.م</button>
 
   <div class="modal" id="modal" onclick="if(event.target===this)closeCart()">
@@ -72,42 +79,62 @@
     </div>
   </div>
 
+  <div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="" /></div>
+
   <script>
     const WA = "201202152369";
+    const VER = "v3.0";
+    const TTL_MS = 15 * 60 * 1000;
+    const g = (f) => "images/" + encodeURIComponent(f);
+
     const items = [
-      {id:1,c:"نعام",n:"كباب حلة نعام (1 كجم)",p:480,u:"ج.م/كجم"},
-      {id:2,c:"نعام",n:"موزة نعام (1 كجم)",p:480,u:"ج.م/كجم"},
-      {id:3,c:"نعام",n:"ستيك نعام (1 كجم)",p:520,u:"ج.م/كجم"},
-      {id:4,c:"نعام",n:"شيش طاووق نعام (1 كجم)",p:450,u:"ج.م/كجم"},
-      {id:5,c:"نعام",n:"كبدة نعام (1 كجم)",p:450,u:"ج.م/كجم"},
-      {id:6,c:"نعام",n:"عكاوي نعام (1 كجم)",p:350,u:"ج.م/كجم"},
-      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",p:350,u:"ج.م/كجم"},
-      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",p:200,u:"ج.م"},
-      {id:9,c:"نعام",n:"بيضة النعام كاملة",p:200,u:"ج.م"},
-      {id:10,c:"مصنعات",n:"كفتة نعام (1 كجم)",p:350,u:"ج.م/كجم"},
-      {id:11,c:"مصنعات",n:"حواوشي نعام (1 كجم)",p:350,u:"ج.م/كجم"},
-      {id:12,c:"مصنعات",n:"برجر / سجق / سوسيس نعام",p:350,u:"ج.م/كجم"},
-      {id:13,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",p:220,u:"ج.م/كجم"},
-      {id:14,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",p:200,u:"ج.م/كجم"},
-      {id:15,c:"دواجن",n:"ستربس دجاج (1 كجم)",p:220,u:"ج.م/كجم"},
-      {id:16,c:"دواجن",n:"شيش طاووق دجاج (1 كجم)",p:210,u:"ج.م/كجم"},
-      {id:17,c:"دواجن",n:"دبابيس دجاج متبلة",p:120,u:"ج.م/كجم"},
-      {id:18,c:"دواجن",n:"تشيكن وينجز / أجنحة",p:100,u:"ج.م/كجم"},
-      {id:19,c:"دواجن",n:"فرخة كاملة متبلة / صافي",p:150,u:"ج.م"},
-      {id:20,c:"دواجن",n:"أوراك / كبد وقوانص دجاج",p:110,u:"ج.م/كجم"},
-      {id:21,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",p:450,u:"ج.م/كجم"},
-      {id:22,c:"خيرات المزرعة",n:"زيت زيتون (500 مل)",p:300,u:"ج.م"},
-      {id:23,c:"خيرات المزرعة",n:"عسل سدر جبلي أصلي (1 كجم)",p:1000,u:"ج.م/كجم"},
-      {id:24,c:"بالطلب",n:"لحم غزال (بالطلب)",p:1800,u:"ج.م/كجم",s:1},
-      {id:25,c:"بالطلب",n:"خراف برقي كاملة (صاحي/مدبوح)",p:0,u:"حسب الوزن",s:1},
-      {id:26,c:"بالطلب",n:"فخذة نعامة كاملة (15-25 كجم)",p:450,u:"ج.م/كجم",s:1},
-      {id:27,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",p:450,u:"ج.م/كجم",s:1}
+      {id:1,c:"نعام",n:"كباب حلة نعام (1 كجم)",p:480,u:"ج.م/كجم",imgs:[g("كباب حاله.jpg"),g("فجده نعام.jpg")]},
+      {id:2,c:"نعام",n:"موزة نعام (1 كجم)",p:480,u:"ج.م/كجم",imgs:[g("موزه.jpg")]},
+      {id:3,c:"نعام",n:"ستيك نعام (1 كجم)",p:520,u:"ج.م/كجم",imgs:[g("فجده نعام.jpg")]},
+      {id:4,c:"نعام",n:"شيش طاووق نعام (1 كجم)",p:450,u:"ج.م/كجم",imgs:[g("شيش طوك نعام.jpg")]},
+      {id:5,c:"نعام",n:"كبدة نعام (1 كجم)",p:450,u:"ج.م/كجم",imgs:[g("كباب حاله.jpg")]},
+      {id:6,c:"نعام",n:"عكاوي نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[g("موزه.jpg")]},
+      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[g("كبده و قنصه فراخ.jpg")]},
+      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",p:200,u:"ج.م",imgs:[]},
+      {id:9,c:"نعام",n:"بيضة النعام كاملة",p:200,u:"ج.م",imgs:[g("بيط نعام.jpg")]},
+      {id:10,c:"مصنعات",n:"كفتة نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[g("كوفته نعام.jpg"),g("kofta gahza .jpg"),g("kofta.jpg")]},
+      {id:11,c:"مصنعات",n:"حواوشي نعام (1 كجم)",p:350,u:"ج.م/كجم",imgs:[g("لحم حوشي.jpg")]},
+      {id:12,c:"مصنعات",n:"برجر / سجق / سوسيس نعام",p:350,u:"ج.م/كجم",imgs:[g("kofta gahza .jpg")]},
+      {id:13,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",p:220,u:"ج.م/كجم",imgs:[g("بانيه.jpg")]},
+      {id:14,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",p:200,u:"ج.م/كجم",imgs:[g("بانيه.jpg")]},
+      {id:15,c:"دواجن",n:"ستربس دجاج (1 كجم)",p:220,u:"ج.م/كجم",imgs:[g("بانيه.jpg")]},
+      {id:16,c:"دواجن",n:"شيش طاووق دجاج (1 كجم)",p:210,u:"ج.م/كجم",imgs:[g("شيش طوك فراخ.jpg")]},
+      {id:17,c:"دواجن",n:"دبابيس دجاج متبلة",p:120,u:"ج.م/كجم",imgs:[g("دابابس متبله.jpg")]},
+      {id:18,c:"دواجن",n:"تشيكن وينجز / أجنحة",p:100,u:"ج.م/كجم",imgs:[g("اجنحه فراخ.jpg"),g("اجنحه فارخ كتير.jpg")]},
+      {id:19,c:"دواجن",n:"فرخة كاملة متبلة / صافي",p:150,u:"ج.م",imgs:[g("فرحه كمله.jpg")]},
+      {id:20,c:"دواجن",n:"أوراك / كبد وقوانص دجاج",p:110,u:"ج.م/كجم",imgs:[g("كبده و قنصه فراخ.jpg")]},
+      {id:21,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",p:450,u:"ج.م/كجم",imgs:[]},
+      {id:22,c:"خيرات المزرعة",n:"زيت زيتون (500 مل)",p:300,u:"ج.م",imgs:[]},
+      {id:23,c:"خيرات المزرعة",n:"عسل سدر جبلي أصلي (1 كجم)",p:1000,u:"ج.م/كجم",imgs:[]},
+      {id:24,c:"بالطلب",n:"لحم غزال (بالطلب)",p:1800,u:"ج.م/كجم",s:1,imgs:[]},
+      {id:25,c:"بالطلب",n:"خراف برقي كاملة (صاحي/مدبوح)",p:0,u:"حسب الوزن",s:1,imgs:[]},
+      {id:26,c:"بالطلب",n:"فخذة نعامة كاملة (15-25 كجم)",p:450,u:"ج.م/كجم",s:1,imgs:[g("فجده نعام.jpg")]},
+      {id:27,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",p:450,u:"ج.م/كجم",s:1,imgs:[g("موزه.jpg")]}
     ];
-    let cat="الكل", cart=[];
+
+    let cat="الكل", cart=[], idx={};
+
+    function loadSession(){
+      try{
+        if(localStorage.getItem("aqsa_v")!==VER){ localStorage.clear(); localStorage.setItem("aqsa_v",VER); }
+        const r=JSON.parse(localStorage.getItem("aqsa_cart")||"null");
+        if(r && Date.now()<r.exp) cart=r.items||[];
+      }catch(e){}
+    }
+    function saveSession(){
+      try{ localStorage.setItem("aqsa_cart",JSON.stringify({items:cart,exp:Date.now()+TTL_MS})); }catch(e){}
+    }
+
     document.querySelectorAll("#cats .pill").forEach(b=>b.onclick=()=>{
       document.querySelectorAll("#cats .pill").forEach(x=>x.classList.remove("active"));
       b.classList.add("active"); cat=b.dataset.c; draw();
     });
+
     function draw(){
       const q=(document.getElementById("q").value||"").trim().toLowerCase();
       const sort=document.getElementById("sort").value;
@@ -115,20 +142,37 @@
       if(sort==="asc") list.sort((a,b)=>(a.p||999999)-(b.p||999999));
       if(sort==="desc") list.sort((a,b)=>(b.p||0)-(a.p||0));
       document.getElementById("count").textContent=list.length+" صنف";
-      document.getElementById("grid").innerHTML=list.map(x=>`
-        <div class="card">
-          <span class="tag ${x.s?"special":""}">${x.s?"بالطلب":x.c}</span>
-          <strong>${x.n}</strong>
-          <div class="price">${x.p?x.p+" "+x.u:x.u}</div>
-          ${x.s
-            ? `<a class="btn wa" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent("طلب مزارع الأقصى: "+x.n)}">تواصل واتساب</a>`
-            : `<button class="add" onclick="add(${x.id})">+ أضف للسلة</button>`}
-        </div>`).join("");
+      document.getElementById("grid").innerHTML=list.map(x=>{
+        const i=idx[x.id]||0, has=x.imgs && x.imgs.length;
+        const src=has ? x.imgs[i%x.imgs.length] : "";
+        return `
+          <div class="card">
+            <div class="img-box">
+              ${has ? `<img id="im-${x.id}" src="${src}" alt="${x.n}" onclick="zoom(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="ph" style="display:none">ارفع الصورة في images/</div>`
+                   : `<div class="ph">لا توجد صورة مرفوعة</div>`}
+              <span class="tag ${x.s?"special":""}">${x.s?"بالطلب":x.c}</span>
+              ${has && x.imgs.length>1 ? `<button class="nav prev" onclick="slide(${x.id},-1)">‹</button><button class="nav next" onclick="slide(${x.id},1)">›</button>` : ""}
+            </div>
+            <div class="body">
+              <strong>${x.n}</strong>
+              <div class="price">${x.p?x.p+" "+x.u:x.u}</div>
+              ${x.s ? `<a class="btn wa" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent("طلب مزارع الأقصى: "+x.n)}">تواصل واتساب</a>`
+                   : `<button class="add" onclick="add(${x.id})">+ أضف للسلة</button>`}
+            </div>
+          </div>`;
+      }).join("");
     }
+
+    function slide(id,d){
+      const x=items.find(o=>o.id===id); if(!x||!x.imgs.length) return;
+      idx[id]=((idx[id]||0)+d+x.imgs.length)%x.imgs.length;
+      const im=document.getElementById("im-"+id); if(im){im.style.display="block";im.src=x.imgs[idx[id]];}
+    }
+    function zoom(src){ document.getElementById("lb-img").src=src; document.getElementById("lb").classList.add("open"); }
     function add(id){
       const p=items.find(x=>x.id===id), f=cart.find(x=>x.id===id);
       if(f) f.q++; else cart.push({id:p.id,n:p.n,p:p.p,q:1});
-      syncCart();
+      saveSession(); syncCart();
     }
     function syncCart(){
       document.getElementById("cnum").textContent=cart.reduce((s,x)=>s+x.q,0);
@@ -146,9 +190,9 @@
       const tot=cart.reduce((s,x)=>s+x.p*x.q,0);
       const txt=`طلب جديد - مزارع الأقصى\nالاسم: ${n}\nالموبايل: ${ph}\nالعنوان: ${ad}\nالدفع: ${py}\n`+cart.map(x=>`- ${x.n} (${x.q})`).join("\n")+`\nالإجمالي: ${tot} ج.م`;
       window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(txt),"_blank");
-      cart=[]; syncCart(); closeCart();
+      cart=[]; saveSession(); syncCart(); closeCart();
     }
-    draw(); syncCart();
+    loadSession(); draw(); syncCart();
   </script>
 </body>
 </html>
