@@ -6,54 +6,252 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>مزارع الأقصى | AL AQSA FARMS</title>
   <style>
-    :root{--g:#153c21;--gd:#0e2916;--gold:#d4a017;--bg:#f6f2e8;--card:#fff;--line:#e4ddcd}
+    :root{
+      --bg:#0b1a12;
+      --bg2:#10251a;
+      --panel:#132b1e;
+      --card:#163122;
+      --gold:#d8a846;
+      --gold2:#f1d38b;
+      --ink:#f4efe2;
+      --muted:#c7bea6;
+      --line:rgba(216,168,70,.34);
+    }
     *{box-sizing:border-box}
-    body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#1b221d}
-    .top{background:var(--gd);color:#f4ebd2;text-align:center;padding:9px;font-size:13px;border-bottom:2px solid var(--gold)}
-    header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:40}
-    .brand{font-weight:bold;color:var(--g);font-size:18px;cursor:pointer}
+    body{
+      margin:0;
+      font-family:Tahoma,Arial,sans-serif;
+      background:radial-gradient(circle at top,#173726 0%,var(--bg) 62%);
+      color:var(--ink);
+      min-height:100vh;
+    }
+    .top{
+      background:#07120c;
+      color:var(--gold2);
+      text-align:center;
+      padding:9px 12px;
+      font-size:12.5px;
+      border-bottom:1px solid var(--line);
+    }
+    header{
+      background:rgba(13,31,21,.95);
+      border-bottom:1px solid var(--line);
+      padding:12px 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter:blur(8px);
+    }
+    .brand{font-weight:bold;color:var(--gold2);font-size:18px;cursor:pointer;letter-spacing:.3px}
     .hdr-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .home-btn,.lang-btn{background:var(--bg);color:var(--g);border:1px solid var(--g);border-radius:8px;padding:6px 12px;font-weight:bold;cursor:pointer}
-    .home-btn.active{background:var(--g);color:#fff}
-    .wrap{max-width:1240px;margin:16px auto 84px;padding:0 16px}
-    .page-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+    .home-btn,.lang-btn{
+      background:transparent;
+      color:var(--gold2);
+      border:1px solid var(--line);
+      border-radius:9px;
+      padding:6px 12px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    .home-btn.active,.home-btn:hover,.lang-btn:hover{
+      background:var(--gold);
+      color:#0b1a12;
+      border-color:var(--gold);
+    }
+    #count{color:var(--muted);font-size:13px;padding:0 4px}
+    .wrap{max-width:1240px;margin:18px auto 92px;padding:0 16px}
+
+    .hero-banner{
+      display:grid;
+      grid-template-columns:minmax(240px,360px) 1fr;
+      gap:18px;
+      align-items:center;
+      background:linear-gradient(135deg,#132c1f 0%,#0c1d14 100%);
+      border:1px solid var(--gold);
+      border-radius:18px;
+      padding:16px;
+      margin-bottom:20px;
+      box-shadow:0 12px 28px rgba(0,0,0,.35);
+    }
+    .hero-img-box{
+      background:#07120c;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:210px;
+    }
+    .hero-img-box img{
+      max-width:100%;
+      max-height:260px;
+      width:auto;
+      height:auto;
+      object-fit:contain;
+      border-radius:10px;
+      display:block;
+      cursor:zoom-in;
+    }
+    .hero-copy h1{margin:0 0 8px;color:var(--gold2);font-size:24px}
+    .hero-copy p{margin:0 0 12px;color:var(--muted);line-height:1.65;font-size:14px}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{
+      background:rgba(216,168,70,.12);
+      border:1px solid var(--line);
+      color:var(--gold2);
+      padding:5px 11px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:bold;
+    }
+
+    .page-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+    .page-title{margin:0;font-size:20px;color:var(--gold2)}
     .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-    input,select{padding:10px 12px;border:1px solid #cfc6b2;border-radius:10px;background:var(--card)}
-    .pages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-    .page-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 6px 18px rgba(21,60,33,.06);transition:transform .15s,border-color .15s}
-    .page-card:hover{transform:translateY(-3px);border-color:var(--gold)}
-    .page-hero{position:relative;aspect-ratio:16/10;background:#223026;overflow:hidden}
-    .page-hero img{width:100%;height:100%;object-fit:cover;display:block}
-    .page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,41,22,.82),rgba(14,41,22,.1))}
-    .page-badge{position:absolute;bottom:10px;inset-inline-start:12px;z-index:2;color:#fff;font-weight:bold;font-size:17px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-    .page-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
-    .page-body small{color:#556058;line-height:1.45}
-    .page-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(21,60,33,.05)}
-    .img-box{position:relative;aspect-ratio:4/3;background:#e8e3d7;display:grid;place-items:center;overflow:hidden}
-    .img-box img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
-    .ph{font-size:12px;color:#556058;padding:12px;text-align:center}
-    .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.58);color:#fff;border:0;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:bold}
+    input,select{
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#0e2217;
+      color:var(--ink);
+    }
+
+    .sections-menu{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+      gap:14px;
+    }
+    .sec-card{
+      position:relative;
+      background:linear-gradient(180deg,#183626 0%,#10251a 100%);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      cursor:pointer;
+      transition:transform .16s,border-color .16s,box-shadow .16s;
+      overflow:hidden;
+    }
+    .sec-card::before{
+      content:"";
+      position:absolute;
+      top:0;inset-inline:0;height:3px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    }
+    .sec-card:hover{
+      transform:translateY(-3px);
+      border-color:var(--gold);
+      box-shadow:0 10px 24px rgba(0,0,0,.35);
+    }
+    .sec-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .sec-name{font-size:18px;font-weight:bold;color:var(--gold2)}
+    .sec-badge{
+      background:rgba(216,168,70,.16);
+      color:var(--gold2);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:3px 10px;
+      font-size:12px;
+      font-weight:bold;
+      white-space:nowrap;
+    }
+    .sec-desc{color:var(--muted);font-size:13.5px;line-height:1.55}
+    .sec-cta{
+      margin-top:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding-top:10px;
+      border-top:1px dashed var(--line);
+      color:var(--gold);
+      font-weight:bold;
+      font-size:13.5px;
+    }
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      box-shadow:0 6px 18px rgba(0,0,0,.25);
+    }
+    .img-box{
+      position:relative;
+      aspect-ratio:4/3;
+      background:#09160f;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      padding:6px;
+    }
+    .img-box img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border-radius:10px;
+      display:block;
+      cursor:zoom-in;
+    }
+    .ph{font-size:12px;color:var(--muted);padding:12px;text-align:center}
+    .nav{
+      position:absolute;top:50%;transform:translateY(-50%);
+      background:rgba(7,18,12,.78);color:var(--gold2);
+      border:1px solid var(--line);width:30px;height:30px;border-radius:50%;
+      cursor:pointer;font-weight:bold;
+    }
     html[dir="rtl"] .prev{right:8px} html[dir="rtl"] .next{left:8px}
     html[dir="ltr"] .prev{left:8px}  html[dir="ltr"] .next{right:8px}
-    .tag{position:absolute;top:8px;font-size:11px;background:var(--g);color:#ffe8a3;padding:4px 10px;border-radius:999px;font-weight:bold}
+    .tag{
+      position:absolute;top:8px;font-size:11px;
+      background:#0d2217;color:var(--gold2);border:1px solid var(--line);
+      padding:4px 10px;border-radius:999px;font-weight:bold;
+    }
     html[dir="rtl"] .tag{right:8px} html[dir="ltr"] .tag{left:8px}
-    .special{background:var(--gold);color:#1b221d}
+    .special{background:var(--gold);color:#0b1a12;border-color:var(--gold)}
     .body{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}
-    .price{font-weight:bold;color:var(--g);font-size:16px;margin-top:auto}
+    .title{color:var(--ink);font-size:15px}
+    .price{font-weight:bold;color:var(--gold2);font-size:16px;margin-top:auto}
     button,a.btn{border:0;border-radius:10px;padding:10px 12px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
-    .add{background:var(--g);color:#fff}
+    .add{background:var(--gold);color:#0b1a12}
     .wa{background:#128c7e;color:#fff;display:block}
-    .cart-page{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:600px}
+
+    .cart-page{
+      background:var(--card);
+      border:1px solid var(--gold);
+      border-radius:16px;
+      padding:20px;
+      max-width:620px;
+    }
     .crow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
     .qty{display:inline-flex;align-items:center;gap:6px}
-    .qty button{padding:4px 10px;background:var(--bg);color:var(--g);border:1px solid var(--g)}
-    .cart{position:fixed;bottom:16px;background:var(--g);color:#fff;border:2px solid var(--gold);padding:12px 18px;border-radius:999px;z-index:50;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+    .qty button{padding:4px 10px;background:#0d2217;color:var(--gold2);border:1px solid var(--line)}
+    .cart{
+      position:fixed;bottom:16px;
+      background:var(--gold);color:#0b1a12;border:2px solid var(--gold2);
+      padding:12px 18px;border-radius:999px;z-index:50;cursor:pointer;
+      font-weight:bold;box-shadow:0 8px 22px rgba(0,0,0,.45);
+    }
     html[dir="rtl"] .cart{left:16px} html[dir="ltr"] .cart{right:16px}
-    .lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:16px;z-index:99}
+    .lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:16px;z-index:99}
     .lb.open{display:flex}
-    .lb img{max-width:94vw;max-height:86vh;border-radius:12px;border:3px solid var(--gold)}
+    .lb img{max-width:94vw;max-height:86vh;object-fit:contain;border-radius:12px;border:2px solid var(--gold)}
+
+    @media (max-width:720px){
+      .hero-banner{grid-template-columns:1fr}
+      .sections-menu{grid-template-columns:1fr}
+    }
   </style>
 </head>
 <body>
@@ -68,13 +266,29 @@
   </header>
 
   <div class="wrap">
-    <div class="page-bar">
-      <h2 id="pageTitle" style="margin:0;font-size:19px;color:var(--g)"></h2>
+    <div id="homeView">
+      <section class="hero-banner">
+        <div class="hero-img-box">
+          <img id="heroImg" src="" alt="AL AQSA FARMS" onclick="zoom(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+          <div class="ph" id="heroPh" style="display:none"></div>
+        </div>
+        <div class="hero-copy">
+          <h1 id="heroHeading"></h1>
+          <p id="heroSub"></p>
+          <div class="hero-pills" id="heroPills"></div>
+        </div>
+      </section>
+
+      <div class="page-bar">
+        <h2 class="page-title" id="pageTitle"></h2>
+      </div>
+      <div class="sections-menu" id="sectionsGrid"></div>
     </div>
 
-    <div id="homeView" class="pages-grid"></div>
-
     <div id="catView" style="display:none">
+      <div class="page-bar">
+        <h2 class="page-title" id="catTitle"></h2>
+      </div>
       <div class="bar">
         <input id="q" oninput="drawCat()" />
         <select id="sort" onchange="drawCat()"></select>
@@ -83,6 +297,9 @@
     </div>
 
     <div id="cartView" style="display:none">
+      <div class="page-bar">
+        <h2 class="page-title" id="cartTitle"></h2>
+      </div>
       <div class="cart-page">
         <div id="clist"></div>
         <hr style="margin:14px 0;border:0;border-top:1px solid var(--line)">
@@ -100,16 +317,17 @@
 
   <script>
     const WA = "201202152369";
-    const VER = "v4.8";
+    const VER = "v4.9";
     const TTL_MS = 15 * 60 * 1000;
+    const HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
 
     const SECTIONS = [
-      { key: "نعام", slug: "ostrich", ar: "نعام", en: "Ostrich", hero: "ostrich-steak.jpg", descAr: "قطع نعام طازجة نيئة وكبدة وقوانص ودهن خام", descEn: "Fresh raw ostrich cuts, liver, gizzards & fat" },
-      { key: "مصنعات", slug: "processed", ar: "مصنعات", en: "Processed", hero: "ostrich-kofta-2.jpg", descAr: "كفتة، برجر، سجق، سوسيس، حواوشي نعام", descEn: "Ostrich kofta, burger, sogoq, sausage & hawawshi" },
-      { key: "دواجن", slug: "poultry", ar: "دواجن", en: "Poultry", hero: "chicken-whole.jpg", descAr: "متبل وسادة، دبابيس سادة ومتبلة، أجنحة وكامل", descEn: "Marinated & plain cuts, drumsticks, wings & whole" },
-      { key: "خيرات المزرعة", slug: "farm", ar: "زبدة وعسل وزيت", en: "Butter, Honey & Oil", hero: "baladi-butter.jpg", descAr: "زبدة بلدي، زيت زيتون، عسل سدر جبلي أصلي", descEn: "Baladi butter, olive oil & mountain sidr honey" },
-      { key: "بالطلب", slug: "request", ar: "بالطلب (واتساب)", en: "By Request (WhatsApp)", hero: "ostrich-leg.jpg", descAr: "لحم غزال، خراف برقي، فخذة ودبوس نعام كامل", descEn: "Gazelle meat, Barki sheep, whole leg & drumstick" }
+      { key: "نعام", slug: "ostrich", tagAr: "01", tagEn: "01", ar: "نعام", en: "Ostrich", descAr: "قطع نعام طازجة نيئة، كبدة، قوانص، دهن خام وبيض", descEn: "Fresh raw ostrich cuts, liver, gizzards, fat & eggs" },
+      { key: "مصنعات", slug: "processed", tagAr: "02", tagEn: "02", ar: "مصنعات", en: "Processed", descAr: "كفتة، برجر، سجق، سوسيس، حواوشي نعام", descEn: "Ostrich kofta, burger, sogoq, sausage & hawawshi" },
+      { key: "دواجن", slug: "poultry", tagAr: "03", tagEn: "03", ar: "دواجن", en: "Poultry", descAr: "متبل وسادة، دبابيس سادة ومتبلة، أجنحة وكامل", descEn: "Marinated & plain cuts, drumsticks, wings & whole" },
+      { key: "خيرات المزرعة", slug: "farm", tagAr: "04", tagEn: "04", ar: "زبدة وعسل وزيت", en: "Butter, Honey & Oil", descAr: "زبدة بلدي، زيت زيتون بكر، عسل سدر جبلي أصلي", descEn: "Baladi butter, olive oil & mountain sidr honey" },
+      { key: "بالطلب", slug: "request", tagAr: "05", tagEn: "05", ar: "بالطلب (واتساب)", en: "By Request (WhatsApp)", descAr: "لحم غزال، خراف برقي، فخذة ودبوس نعام كامل", descEn: "Gazelle meat, Barki sheep, whole leg & drumstick" }
     ];
 
     const UI = {
@@ -117,11 +335,15 @@
         dir: "rtl", lang: "ar", toggle: "EN", homeBtn: "الرئيسية",
         top: "منتجات طازجة نيئة ومتبلة (لا يوجد مطبوخ) • المريوطية هرم & طريق الإسماعيلية • 01202152369",
         brand: "مزارع الأقصى — AL AQSA FARMS",
+        heroH: "مزارع الأقصى — جودة لا تُقارن",
+        heroSub: "تجهيزات طازجة يومياً من الدواجن والنعام والمصنعات وخيرات المزرعة. اختر القسم لفتح صفحته المستقلة.",
+        pills: ["100% طبيعي وطازج", "بدون مطبوخ", "طلب مباشر واتساب"],
+        heroPh: "ارفع صورة اللوجو/البنر باسم al-aqsa-hero.jpg في جذر المستودع",
         homeTitle: "أقسام المزرعة", cartTitle: "صفحة السلة",
         search: "ابحث داخل القسم...",
         sort: [["def","الترتيب الافتراضي"],["asc","الأقل سعراً"],["desc","الأعلى سعراً"]],
         sectionsCount: (n) => `${n} أقسام`, itemsCount: (n) => `${n} صنف`,
-        openSection: "فتح القسم ←", cart: (n, t) => `السلة (${n}) — ${t} ج.م`,
+        openSection: "دخول القسم", cart: (n, t) => `السلة (${n}) — ${t} ج.م`,
         empty: "السلة فارغة", total: "الإجمالي",
         namePh: "الاسم *", phonePh: "الموبايل *", addrPh: "العنوان بالتفصيل *",
         pay: ["كاش عند الاستلام", "فودافون كاش"], send: "إرسال الطلب على واتساب",
@@ -136,11 +358,15 @@
         dir: "ltr", lang: "en", toggle: "عربي", homeBtn: "Home",
         top: "Fresh Raw & Marinated Farm Produce (No Cooked Food) • Mariouteya Haram & Ismailia Rd • 01202152369",
         brand: "AL AQSA FARMS — مزارع الأقصى",
-        homeTitle: "Farm Section Pages", cartTitle: "Cart Page",
+        heroH: "AL AQSA FARMS — Unmatched Quality",
+        heroSub: "Fresh daily farm cuts, marinated poultry, ostrich specialties, and natural goods. Pick a section to open its page.",
+        pills: ["100% Fresh & Raw", "No Cooked Food", "Direct WhatsApp Order"],
+        heroPh: "Upload al-aqsa-hero.jpg to repo root",
+        homeTitle: "Farm Sections", cartTitle: "Cart Page",
         search: "Search in section...",
         sort: [["def","Default Sort"],["asc","Price: Low to High"],["desc","Price: High to Low"]],
         sectionsCount: (n) => `${n} sections`, itemsCount: (n) => `${n} items`,
-        openSection: "Open Page →", cart: (n, t) => `Cart (${n}) — ${t} EGP`,
+        openSection: "Open Section", cart: (n, t) => `Cart (${n}) — ${t} EGP`,
         empty: "Cart is empty", total: "Total",
         namePh: "Full Name *", phonePh: "Phone *", addrPh: "Detailed Address *",
         pay: ["Cash on Delivery", "Vodafone Cash"], send: "Send Order on WhatsApp",
@@ -195,6 +421,7 @@
 
     let lang="ar", view="home", activeCat=null, cart=[], idx={};
     const lbImg = document.getElementById("lb-img");
+    const heroImg = document.getElementById("heroImg");
 
     function loadSession(){
       try{
@@ -225,6 +452,7 @@
         view="cat"; activeCat=target; location.hash = sec ? sec.slug : "";
       }
       render();
+      window.scrollTo({top:0,behavior:"smooth"});
     }
     function toggleLang(){ lang = lang==="ar"?"en":"ar"; saveSession(); render(); }
     function itemUnit(x){
@@ -237,39 +465,44 @@
       document.documentElement.lang = t.lang; document.documentElement.dir = t.dir;
       topBar.textContent = t.top; brandName.textContent = t.brand; langBtn.textContent = t.toggle;
       homeBtn.textContent = t.homeBtn; homeBtn.classList.toggle("active", view==="home");
-      homeView.style.display = view==="home" ? "grid" : "none";
+      homeView.style.display = view==="home" ? "block" : "none";
       catView.style.display = view==="cat" ? "block" : "none";
       cartView.style.display = view==="cart" ? "block" : "none";
 
       if(view==="home"){
+        heroImg.style.display = "block";
+        heroPh.style.display = "none";
+        heroImg.src = g(HERO_FILE);
+        heroHeading.textContent = t.heroH;
+        heroSub.textContent = t.heroSub;
+        heroPh.textContent = t.heroPh;
+        heroPills.innerHTML = t.pills.map(p=>`<span class="pill">${p}</span>`).join("");
         pageTitle.textContent = t.homeTitle;
         count.textContent = t.sectionsCount(SECTIONS.length);
-        homeView.innerHTML = SECTIONS.map(s=>{
+        sectionsGrid.innerHTML = SECTIONS.map(s=>{
           const n = items.filter(x=>x.c===s.key).length;
-          return `<div class="page-card" onclick="goPage('${s.key}')">
-            <div class="page-hero">
-              <img src="${g(s.hero)}" alt="${lang==="en"?s.en:s.ar}" onerror="this.style.display='none'"/>
-              <div class="page-badge">${lang==="en"?s.en:s.ar}</div>
+          return `<div class="sec-card" onclick="goPage('${s.key}')">
+            <div class="sec-top">
+              <div class="sec-name">${lang==="en"?s.en:s.ar}</div>
+              <span class="sec-badge">${t.itemsCount(n)}</span>
             </div>
-            <div class="page-body">
-              <small>${lang==="en"?s.descEn:s.descAr}</small>
-              <div class="page-foot">
-                <strong style="color:var(--g)">${t.itemsCount(n)}</strong>
-                <span style="color:var(--g);font-weight:bold">${t.openSection}</span>
-              </div>
+            <div class="sec-desc">${lang==="en"?s.descEn:s.descAr}</div>
+            <div class="sec-cta">
+              <span>${t.openSection}</span>
+              <span>${lang==="en"?s.tagEn:s.tagAr}</span>
             </div>
           </div>`;
         }).join("");
       } else if(view==="cat"){
         const sec = SECTIONS.find(s=>s.key===activeCat) || SECTIONS[0];
-        pageTitle.textContent = lang==="en"?sec.en:sec.ar;
+        catTitle.textContent = lang==="en"?sec.en:sec.ar;
         q.placeholder = t.search;
         const curSort = sort.value || "def";
         sort.innerHTML = t.sort.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
         sort.value = curSort;
         drawCat();
       } else {
-        pageTitle.textContent = t.cartTitle;
+        cartTitle.textContent = t.cartTitle;
         count.textContent = "";
         name.placeholder = t.namePh; phone.placeholder = t.phonePh; addr.placeholder = t.addrPh;
         const curPay = pay.selectedIndex || 0;
@@ -301,7 +534,7 @@
             ${has && x.imgs.length>1 ? `<button class="nav prev" onclick="slide(${x.id},-1)">‹</button><button class="nav next" onclick="slide(${x.id},1)">›</button>` : ""}
           </div>
           <div class="body">
-            <strong>${label}</strong>
+            <strong class="title">${label}</strong>
             <div class="price">${itemUnit(x)}</div>
             ${x.s ? `<a class="btn wa" target="_blank" href="https://wa.me/${WA}?text=${waMsg}">${t.wa}</a>`
                  : `<button class="add" onclick="add(${x.id})">${t.add}</button>`}
@@ -332,7 +565,7 @@
       cartBtn.textContent = t.cart(n, tot);
       clist.innerHTML = cart.length
         ? cart.map(x=>`<div class="crow">
-            <div><strong>${lang==="en"?x.en:x.n}</strong><div style="font-size:13px;color:#556058">${x.p*x.q} ${t.cur}</div></div>
+            <div><strong>${lang==="en"?x.en:x.n}</strong><div style="font-size:13px;color:var(--muted)">${x.p*x.q} ${t.cur}</div></div>
             <div class="qty"><button onclick="chgQty(${x.id},-1)">-</button><span>${x.q}</span><button onclick="chgQty(${x.id},1)">+</button></div>
           </div>`).join("") + `<div class="crow"><strong>${t.total}</strong><strong>${tot} ${t.cur}</strong></div>`
         : t.empty;
