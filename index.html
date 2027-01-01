@@ -130,13 +130,16 @@
     .page-title{margin:0;font-size:20px;color:var(--gold2)}
     .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
     input,select{
-      padding:10px 12px;
+      padding:11px 12px;
       border:1px solid var(--line);
       border-radius:10px;
       background:#0e2217;
       color:var(--ink);
       font-family:inherit;
+      font-size:14px;
     }
+    input::placeholder{color:#9aa396}
+    select option{background:#0e2217;color:var(--ink)}
 
     .sections-menu{
       display:grid;
@@ -245,13 +248,22 @@
     .sub-btn{background:var(--gold);color:#0b1a12;width:100%;font-size:15px}
     .sub-btn:disabled{opacity:.6;cursor:wait}
 
-    .choice-box{
+    .choice-box,.pay-box{
       background:#0e2217;
       border:1px solid var(--line);
       border-radius:12px;
       padding:12px;
       margin-bottom:12px;
     }
+    .pay-box strong{color:var(--gold2);font-size:14px;display:block;margin-bottom:5px}
+    .pay-box small{color:var(--muted);font-size:12.5px;line-height:1.6;display:block}
+    .copy-row{
+      display:flex;justify-content:space-between;align-items:center;gap:8px;
+      margin-top:8px;background:#07120c;border:1px dashed var(--gold);border-radius:8px;padding:8px 10px;
+    }
+    .copy-row span{color:var(--gold2);font-weight:bold;font-size:14px;direction:ltr}
+    .copy-btn{background:var(--gold);color:#0b1a12;padding:5px 10px;border-radius:6px;font-size:12px}
+
     .choice-title{font-size:13px;color:var(--gold2);font-weight:bold;margin-bottom:8px}
     .choice-opt{
       display:flex;
@@ -283,7 +295,7 @@
       text-align:center;
     }
     .ok-box h3{margin:0 0 8px;color:var(--gold2)}
-    .ok-box p{margin:0 0 12px;color:var(--muted);line-height:1.6;font-size:13.5px}
+    .ok-box p{margin:0 0 12px;color:var(--muted);line-height:1.6;font-size:13.5px;white-space:pre-line}
     .cart{
       position:fixed;bottom:16px;
       background:var(--gold);color:#0b1a12;border:2px solid var(--gold2);
@@ -353,21 +365,29 @@
         <div id="clist"></div>
         <div id="checkoutForm">
           <hr style="margin:14px 0;border:0;border-top:1px solid var(--line)">
-          <input id="name" style="width:100%;margin-bottom:8px" />
-          <input id="phone" style="width:100%;margin-bottom:8px" />
-          <input id="area" style="width:100%;margin-bottom:8px" />
-          <input id="addr" style="width:100%;margin-bottom:8px" />
-          <select id="pay" style="width:100%;margin-bottom:10px"></select>
+          <input id="custName" required style="width:100%;margin-bottom:8px" />
+          <input id="custPhone" required type="tel" style="width:100%;margin-bottom:8px" />
+          <input id="custArea" required style="width:100%;margin-bottom:8px" />
+          <input id="custAddr" required style="width:100%;margin-bottom:10px" />
+
+          <div class="pay-box">
+            <strong id="payTitle"></strong>
+            <small id="payDesc"></small>
+            <div class="copy-row">
+              <span id="instaHandle"></span>
+              <button type="button" class="copy-btn" onclick="copyInsta()" id="copyInstaBtn"></button>
+            </div>
+          </div>
 
           <div class="choice-box">
             <div class="choice-title" id="channelTitle"></div>
             <label class="choice-opt">
-              <input type="radio" name="orderChannel" value="sheet" checked />
-              <span id="optSheet"></span>
+              <input type="radio" name="orderChannel" value="whatsapp" checked />
+              <span id="optWa"></span>
             </label>
             <label class="choice-opt">
-              <input type="radio" name="orderChannel" value="whatsapp" />
-              <span id="optWa"></span>
+              <input type="radio" name="orderChannel" value="sheet" />
+              <span id="optSheet"></span>
             </label>
           </div>
 
@@ -388,8 +408,9 @@
 
   <script>
     const WA = "201202152369";
+    const INSTAPAY_HANDLE = "01202152369"; // غيّر ده لرقم/عنوان InstaPay بتاعك لو مختلف
     const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec";
-    const VER = "v5.1";
+    const VER = "v5.2";
     const TTL_MS = 15 * 60 * 1000;
     const HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
@@ -425,20 +446,22 @@
         namePh: "الاسم بالكامل *", phonePh: "رقم الموبايل *",
         areaPh: "المنطقة (مثال: التجمع / مدينتي / الشروق / العبور) *",
         addrPh: "العنوان بالتفصيل *",
-        pay: ["كاش عند الاستلام", "فودافون كاش"],
+        payTitle: "طريقة الدفع: InstaPay (إنستاباي)",
+        payDesc: "حوّل إجمالي الطلب عبر InstaPay على الرقم/العنوان التالي، وبعدها ابعت سكرين شوت التحويل على واتساب مع رقم الطلب لتأكيد الشحن فوراً:",
+        copy: "نسخ", copied: "تم النسخ ✓",
         channelTitle: "طريقة إرسال الطلب (في الحالتين يُسجل في الشيت):",
+        optWa: "تسجيل في الشيت + فتح واتساب بالرسالة جاهزة (تقدر تعدّل فيها)",
         optSheet: "تسجيل الطلب في الشيت فقط",
-        optWa: "إرسال الطلب على واتساب + تسجيله في الشيت",
         send: "تأكيد الطلب", sending: "جاري تسجيل الطلب...",
         doneTitle: "تم تسجيل طلبك بنجاح ✅",
-        doneMsg: (id, openedWa) => `رقم الطلب: ${id}\nتم تسجيل الطلب في الشيت وهنتواصل معاك لتأكيد التوصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى.${openedWa ? "\nتم فتح واتساب بنسخة الطلب." : ""}`,
-        doneWa: "فتح واتساب بنسخة الطلب", doneHome: "العودة للرئيسية",
+        doneMsg: (id, openedWa) => `رقم الطلب: ${id}\nتم تسجيل الطلب في الشيت وهنتواصل معاك لتأكيد التوصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى.\nمن فضلك أرسل صورة تحويل InstaPay على واتساب لتأكيد التجهيز.${openedWa ? "\nتم فتح واتساب بنسخة الطلب." : ""}`,
+        doneWa: "فتح واتساب لإرسال الطلب / صورة التحويل", doneHome: "العودة للرئيسية",
         add: "+ أضف للسلة", wa: "تواصل واتساب", byReq: "بالطلب",
         noImg: "بانتظار رفع صورة الصنف", errImg: "ارفع الصورة بنفس الاسم في جذر المستودع",
         cur: "ج.م", perKg: "ج.م/كجم", byWeight: "حسب الوزن",
-        alertEmpty: "أضف صنفاً أولاً", alertFields: "أكمل الاسم والموبايل والمنطقة والعنوان",
-        waPrefix: (id, n, ph, ar, ad, py, lines, tot) =>
-          `طلب جديد - مزارع الأقصى\nرقم الطلب: ${id}\nالاسم: ${n}\nالموبايل: ${ph}\nالمنطقة: ${ar}\nالعنوان: ${ad}\nالدفع: ${py}\n${lines}\nالإجمالي: ${tot} ج.م`
+        alertEmpty: "أضف صنفاً أولاً", alertFields: "أكمل الاسم والموبايل والمنطقة والعنوان (كلهم أساسيين)",
+        waPrefix: (id, n, ph, ar, ad, lines, tot) =>
+          `طلب جديد - مزارع الأقصى\nرقم الطلب: ${id}\nالاسم: ${n}\nالموبايل: ${ph}\nالمنطقة: ${ar}\nالعنوان: ${ad}\nالدفع: InstaPay\n${lines}\nالإجمالي: ${tot} ج.م\n(سأرسل صورة تحويل InstaPay الآن)`
       },
       en: {
         dir: "ltr", lang: "en", toggle: "عربي", homeBtn: "Home",
@@ -463,20 +486,22 @@
         namePh: "Full Name *", phonePh: "Phone *",
         areaPh: "Area (e.g. Tagamoa / Madinaty / Shorouk / Obour) *",
         addrPh: "Detailed Address *",
-        pay: ["Cash on Delivery", "Vodafone Cash"],
+        payTitle: "Payment Method: InstaPay",
+        payDesc: "Transfer the order total via InstaPay to the number/address below, then send the transfer screenshot on WhatsApp with your Order ID:",
+        copy: "Copy", copied: "Copied ✓",
         channelTitle: "Order Delivery Option (Both log to Sheet):",
+        optWa: "Log to Sheet + Open WhatsApp with ready message (editable)",
         optSheet: "Log order to Sheet only",
-        optWa: "Send via WhatsApp + Log to Sheet",
         send: "Confirm Order", sending: "Saving order...",
         doneTitle: "Order Confirmed ✅",
-        doneMsg: (id, openedWa) => `Order ID: ${id}\nYour order has been logged to the Sheet. We will confirm delivery within 24–48 hours in Greater Cairo.${openedWa ? "\nWhatsApp opened with your order summary." : ""}`,
-        doneWa: "Open WhatsApp Copy", doneHome: "Back to Home",
+        doneMsg: (id, openedWa) => `Order ID: ${id}\nYour order has been logged to the Sheet. We will confirm delivery within 24–48 hours in Greater Cairo.\nPlease send your InstaPay screenshot on WhatsApp to confirm processing.${openedWa ? "\nWhatsApp opened with your order summary." : ""}`,
+        doneWa: "Open WhatsApp Copy / Payment Proof", doneHome: "Back to Home",
         add: "+ Add to Cart", wa: "Order on WhatsApp", byReq: "By Request",
         noImg: "Product photo pending upload", errImg: "Upload matching file to repo root",
         cur: "EGP", perKg: "EGP/kg", byWeight: "By Weight",
-        alertEmpty: "Add at least one item first", alertFields: "Please enter name, phone, area, and address",
-        waPrefix: (id, n, ph, ar, ad, py, lines, tot) =>
-          `New Order - Al Aqsa Farms\nOrder ID: ${id}\nName: ${n}\nPhone: ${ph}\nArea: ${ar}\nAddress: ${ad}\nPayment: ${py}\n${lines}\nTotal: ${tot} EGP`
+        alertEmpty: "Add at least one item first", alertFields: "Please enter name, phone, area, and address (all required)",
+        waPrefix: (id, n, ph, ar, ad, lines, tot) =>
+          `New Order - Al Aqsa Farms\nOrder ID: ${id}\nName: ${n}\nPhone: ${ph}\nArea: ${ar}\nAddress: ${ad}\nPayment: InstaPay\n${lines}\nTotal: ${tot} EGP\n(I will send the InstaPay screenshot now)`
       }
     };
 
@@ -559,6 +584,12 @@
       window.scrollTo({top:0,behavior:"smooth"});
     }
     function toggleLang(){ lang = lang==="ar"?"en":"ar"; saveSession(); render(); }
+    function copyInsta(){
+      const t = UI[lang];
+      navigator.clipboard?.writeText(INSTAPAY_HANDLE).catch(()=>{});
+      copyInstaBtn.textContent = t.copied;
+      setTimeout(()=>{ copyInstaBtn.textContent = t.copy; }, 1600);
+    }
     function itemUnit(x){
       const t = UI[lang];
       if(x.u==="weight") return t.byWeight;
@@ -609,16 +640,17 @@
       } else {
         cartTitle.textContent = t.cartTitle;
         count.textContent = "";
-        name.placeholder = t.namePh;
-        phone.placeholder = t.phonePh;
-        area.placeholder = t.areaPh;
-        addr.placeholder = t.addrPh;
-        const curPay = pay.selectedIndex || 0;
-        pay.innerHTML = t.pay.map((l,i)=>`<option value="${i}">${l}</option>`).join("");
-        pay.selectedIndex = curPay;
+        document.getElementById("custName").placeholder = t.namePh;
+        document.getElementById("custPhone").placeholder = t.phonePh;
+        document.getElementById("custArea").placeholder = t.areaPh;
+        document.getElementById("custAddr").placeholder = t.addrPh;
+        payTitle.textContent = t.payTitle;
+        payDesc.textContent = t.payDesc;
+        instaHandle.textContent = INSTAPAY_HANDLE;
+        copyInstaBtn.textContent = t.copy;
         channelTitle.textContent = t.channelTitle;
-        optSheet.textContent = t.optSheet;
         optWa.textContent = t.optWa;
+        optSheet.textContent = t.optSheet;
         sendBtn.textContent = t.send;
         doneTitle.textContent = t.doneTitle;
         doneWa.textContent = t.doneWa;
@@ -710,11 +742,14 @@
     async function sendOrder(){
       const t = UI[lang];
       if(!cart.length) return alert(t.alertEmpty);
-      const n=name.value.trim(), ph=phone.value.trim(), ar=area.value.trim(), ad=addr.value.trim(), py=t.pay[pay.selectedIndex||0];
+      const n = document.getElementById("custName").value.trim();
+      const ph = document.getElementById("custPhone").value.trim();
+      const ar = document.getElementById("custArea").value.trim();
+      const ad = document.getElementById("custAddr").value.trim();
       if(!n||!ph||!ar||!ad) return alert(t.alertFields);
 
       const channelEl = document.querySelector('input[name="orderChannel"]:checked');
-      const channel = channelEl ? channelEl.value : "sheet";
+      const channel = channelEl ? channelEl.value : "whatsapp";
 
       const tot = cart.reduce((s,x)=>s+x.p*x.q,0);
       const lines = cart.map(x=>`- ${lang==="en"?x.en:x.n} (${x.q})`).join("\n");
@@ -730,12 +765,12 @@
           phone: ph,
           area: ar,
           address: ad,
-          payment: py + (channel === "whatsapp" ? " + WhatsApp" : " (Sheet)"),
+          payment: "InstaPay" + (channel === "whatsapp" ? " + WhatsApp" : " (Sheet)"),
           items: lines,
           total: tot
         });
 
-        const waText = t.waPrefix(orderId, n, ph, ar, ad, py, lines, tot);
+        const waText = t.waPrefix(orderId, n, ph, ar, ad, lines, tot);
         const waUrl = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waText);
         doneWa.href = waUrl;
 
