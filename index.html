@@ -402,7 +402,7 @@
       "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec",
       "https://script.google.com/macros/s/BACKUP_EXEC_URL_HERE/exec"
     ];
-    const VER = "v5.8";
+    const VER = "v5.9";
     const TTL_MS = 15 * 60 * 1000;
     const HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
@@ -464,13 +464,12 @@
         send: "تأكيد الطلب", sending: "جاري تسجيل طلبك...",
         doneTitle: "شكراً لاختيارك مزارع الأقصى! ✅",
         doneMsg: `تم استلام طلبك بنجاح وجاري تجهيزه بأعلى معايير النظافة والجودة.\n\nمدة التوصيل: خلال 24 إلى 48 ساعة في القاهرة الكبرى.\n\nلو حابب تتابع أي تفاصيل بخصوص طلبك، تقدر تتواصل معانا على واتساب عبر الرقم: ${WA_DISPLAY}`,
-        doneWa: `للمتابعة على واتساب: ${WA_DISPLAY}`,
+        doneWa: `إرسال تفاصيل الطلب على واتساب: ${WA_DISPLAY}`,
         doneHome: "العودة للرئيسية",
         add: "+ أضف للسلة", wa: "تواصل واتساب", byReq: "بالطلب",
         noImg: "بانتظار رفع صورة الصنف", errImg: "ارفع الصورة بنفس الاسم في جذر المستودع",
         cur: "ج.م", perKg: "ج.م/كجم", byWeight: "حسب الوزن",
-        alertEmpty: "أضف صنفاً أولاً", alertFields: "أكمل الاسم والموبايل والمنطقة والعنوان (كلهم أساسيين)",
-        waFollowUp: (id) => `أهلاً مزارع الأقصى، حابب أتابع طلبي رقم: ${id}`
+        alertEmpty: "أضف صنفاً أولاً", alertFields: "أكمل الاسم والموبايل والمنطقة والعنوان (كلهم أساسيين)"
       },
       en: {
         dir: "ltr", lang: "en", toggle: "عربي", homeBtn: "Home",
@@ -501,13 +500,12 @@
         send: "Confirm Order", sending: "Submitting your order...",
         doneTitle: "Thank you for ordering with Al Aqsa Farms! ✅",
         doneMsg: `Your order has been received successfully and is being prepared with care.\n\nDelivery Time: Within 24–48 hours across Greater Cairo.\n\nFor any follow-up on your order, feel free to contact us on WhatsApp: ${WA_DISPLAY}`,
-        doneWa: `Follow up on WhatsApp: ${WA_DISPLAY}`,
+        doneWa: `Send order details on WhatsApp: ${WA_DISPLAY}`,
         doneHome: "Back to Home",
         add: "+ Add to Cart", wa: "Order on WhatsApp", byReq: "By Request",
         noImg: "Product photo pending upload", errImg: "Upload matching file to repo root",
         cur: "EGP", perKg: "EGP/kg", byWeight: "By Weight",
-        alertEmpty: "Add at least one item first", alertFields: "Please enter name, phone, area, and address (all required)",
-        waFollowUp: (id) => `Hello Al Aqsa Farms, I'd like to follow up on my order: ${id}`
+        alertEmpty: "Add at least one item first", alertFields: "Please enter name, phone, area, and address (all required)"
       }
     };
 
@@ -790,9 +788,24 @@
           total: tot
         });
 
+        const navUrl = "https://www.google.com/maps/dir/?api=1&destination=" +
+          encodeURIComponent([ad, ar, "Egypt"].filter(Boolean).join(", ")) +
+          "&travelmode=driving";
+        const summaryText =
+          (lang === "ar" ? "طلب جديد — مزارع الأقصى\n" : "New Order — Al Aqsa Farms\n") +
+          `Order ID: ${orderId}\n` +
+          `Name: ${n}\n` +
+          `Phone: ${ph}\n` +
+          `Area: ${ar}\n` +
+          `Address: ${ad}\n` +
+          `Payment: Cash on Delivery\n` +
+          `${lines}\n` +
+          `Total: ${tot} ${t.cur}\n` +
+          `Maps: ${navUrl}`;
+
         doneOrderId.textContent = orderId;
         doneMsg.textContent = t.doneMsg;
-        doneWa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(t.waFollowUp(orderId));
+        doneWa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(summaryText);
 
         cart = [];
         saveSession();
