@@ -99,7 +99,7 @@
       cursor:zoom-in;
     }
     .hero-copy h1{margin:0 0 8px;color:var(--gold2);font-size:24px}
-    .hero-copy p{margin:0 0 12px;color:var(--muted);line-height:1.65;font-size:14px}
+    .hero-copy p{margin:0 0 12px;color:var(--muted);line-height:1.7;font-size:14px}
     .hero-pills{display:flex;flex-wrap:wrap;gap:8px}
     .pill{
       background:rgba(216,168,70,.12);
@@ -111,6 +111,21 @@
       font-weight:bold;
     }
 
+    .features{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:12px;
+      margin-bottom:20px;
+    }
+    .feat{
+      background:linear-gradient(180deg,#153022 0%,#0e2117 100%);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:13px 14px;
+    }
+    .feat strong{display:block;color:var(--gold2);font-size:14px;margin-bottom:4px}
+    .feat small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
+
     .page-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
     .page-title{margin:0;font-size:20px;color:var(--gold2)}
     .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
@@ -120,6 +135,7 @@
       border-radius:10px;
       background:#0e2217;
       color:var(--ink);
+      font-family:inherit;
     }
 
     .sections-menu{
@@ -223,20 +239,32 @@
     .body{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}
     .title{color:var(--ink);font-size:15px}
     .price{font-weight:bold;color:var(--gold2);font-size:16px;margin-top:auto}
-    button,a.btn{border:0;border-radius:10px;padding:10px 12px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
+    button,a.btn{border:0;border-radius:10px;padding:11px 13px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
     .add{background:var(--gold);color:#0b1a12}
     .wa{background:#128c7e;color:#fff;display:block}
+    .sub-btn{background:var(--gold);color:#0b1a12;width:100%;font-size:15px}
+    .sub-btn:disabled{opacity:.6;cursor:wait}
 
     .cart-page{
       background:var(--card);
       border:1px solid var(--gold);
       border-radius:16px;
       padding:20px;
-      max-width:620px;
+      max-width:640px;
     }
     .crow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
     .qty{display:inline-flex;align-items:center;gap:6px}
     .qty button{padding:4px 10px;background:#0d2217;color:var(--gold2);border:1px solid var(--line)}
+    .ok-box{
+      background:#0d2619;
+      border:1px solid var(--gold);
+      border-radius:14px;
+      padding:18px;
+      margin-top:10px;
+      text-align:center;
+    }
+    .ok-box h3{margin:0 0 8px;color:var(--gold2)}
+    .ok-box p{margin:0 0 12px;color:var(--muted);line-height:1.6;font-size:13.5px}
     .cart{
       position:fixed;bottom:16px;
       background:var(--gold);color:#0b1a12;border:2px solid var(--gold2);
@@ -279,6 +307,8 @@
         </div>
       </section>
 
+      <div class="features" id="featuresGrid"></div>
+
       <div class="page-bar">
         <h2 class="page-title" id="pageTitle"></h2>
       </div>
@@ -302,12 +332,21 @@
       </div>
       <div class="cart-page">
         <div id="clist"></div>
-        <hr style="margin:14px 0;border:0;border-top:1px solid var(--line)">
-        <input id="name" style="width:100%;margin-bottom:8px" />
-        <input id="phone" style="width:100%;margin-bottom:8px" />
-        <input id="addr" style="width:100%;margin-bottom:8px" />
-        <select id="pay" style="width:100%;margin-bottom:12px"></select>
-        <button class="wa" style="width:100%" onclick="sendOrder()" id="sendBtn"></button>
+        <div id="checkoutForm">
+          <hr style="margin:14px 0;border:0;border-top:1px solid var(--line)">
+          <input id="name" style="width:100%;margin-bottom:8px" />
+          <input id="phone" style="width:100%;margin-bottom:8px" />
+          <input id="area" style="width:100%;margin-bottom:8px" />
+          <input id="addr" style="width:100%;margin-bottom:8px" />
+          <select id="pay" style="width:100%;margin-bottom:12px"></select>
+          <button class="sub-btn" onclick="sendOrder()" id="sendBtn"></button>
+        </div>
+        <div id="orderDone" class="ok-box" style="display:none">
+          <h3 id="doneTitle"></h3>
+          <p id="doneMsg"></p>
+          <a id="doneWa" class="btn wa" target="_blank" href="#" style="margin-bottom:8px"></a>
+          <button class="home-btn" style="width:100%" onclick="goPage('home')" id="doneHome"></button>
+        </div>
       </div>
     </div>
   </div>
@@ -317,15 +356,16 @@
 
   <script>
     const WA = "201202152369";
-    const VER = "v4.9";
+    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec";
+    const VER = "v5.0";
     const TTL_MS = 15 * 60 * 1000;
     const HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
 
     const SECTIONS = [
-      { key: "نعام", slug: "ostrich", tagAr: "01", tagEn: "01", ar: "نعام", en: "Ostrich", descAr: "قطع نعام طازجة نيئة، كبدة، قوانص، دهن خام وبيض", descEn: "Fresh raw ostrich cuts, liver, gizzards, fat & eggs" },
-      { key: "مصنعات", slug: "processed", tagAr: "02", tagEn: "02", ar: "مصنعات", en: "Processed", descAr: "كفتة، برجر، سجق، سوسيس، حواوشي نعام", descEn: "Ostrich kofta, burger, sogoq, sausage & hawawshi" },
-      { key: "دواجن", slug: "poultry", tagAr: "03", tagEn: "03", ar: "دواجن", en: "Poultry", descAr: "متبل وسادة، دبابيس سادة ومتبلة، أجنحة وكامل", descEn: "Marinated & plain cuts, drumsticks, wings & whole" },
+      { key: "نعام", slug: "ostrich", tagAr: "01", tagEn: "01", ar: "نعام", en: "Ostrich", descAr: "قطع نعام أورجانيك نيئة ومجمدة، كبدة، قوانص، دهن خام وبيض", descEn: "Organic frozen raw ostrich cuts, liver, gizzards, fat & eggs" },
+      { key: "مصنعات", slug: "processed", tagAr: "02", tagEn: "02", ar: "مصنعات", en: "Processed", descAr: "كفتة، برجر، سجق، سوسيس، حواوشي نعام بتغليف محترم", descEn: "Ostrich kofta, burger, sogoq, sausage & hawawshi, hygienically packed" },
+      { key: "دواجن", slug: "poultry", tagAr: "03", tagEn: "03", ar: "دواجن", en: "Poultry", descAr: "تغذية طبيعية — متبل وسادة، دبابيس، أجنحة وكامل", descEn: "Naturally fed — marinated & plain cuts, drumsticks, wings & whole" },
       { key: "خيرات المزرعة", slug: "farm", tagAr: "04", tagEn: "04", ar: "زبدة وعسل وزيت", en: "Butter, Honey & Oil", descAr: "زبدة بلدي، زيت زيتون بكر، عسل سدر جبلي أصلي", descEn: "Baladi butter, olive oil & mountain sidr honey" },
       { key: "بالطلب", slug: "request", tagAr: "05", tagEn: "05", ar: "بالطلب (واتساب)", en: "By Request (WhatsApp)", descAr: "لحم غزال، خراف برقي، فخذة ودبوس نعام كامل", descEn: "Gazelle meat, Barki sheep, whole leg & drumstick" }
     ];
@@ -333,49 +373,73 @@
     const UI = {
       ar: {
         dir: "rtl", lang: "ar", toggle: "EN", homeBtn: "الرئيسية",
-        top: "منتجات طازجة نيئة ومتبلة (لا يوجد مطبوخ) • المريوطية هرم & طريق الإسماعيلية • 01202152369",
+        top: "أورجانيك 100% من تغذية طبيعية • تغليف محكم ومجمد • توصيل 24–48 ساعة في القاهرة الكبرى • المريوطية هرم • 01202152369",
         brand: "مزارع الأقصى — AL AQSA FARMS",
-        heroH: "مزارع الأقصى — جودة لا تُقارن",
-        heroSub: "تجهيزات طازجة يومياً من الدواجن والنعام والمصنعات وخيرات المزرعة. اختر القسم لفتح صفحته المستقلة.",
-        pills: ["100% طبيعي وطازج", "بدون مطبوخ", "طلب مباشر واتساب"],
+        heroH: "مزارع الأقصى — أورجانيك من المزرعة لبيتك",
+        heroSub: "كل منتجاتنا أورجانيك 100% من تغذية طبيعية، بنظافة فائقة وتغليف محترم وتوصلك مجمدة للحفاظ على الجودة. توصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى (التجمع، مدينتي، الشروق، العبور، وغيرها).",
+        pills: ["أورجانيك 100%", "تغذية طبيعية", "تغليف محترم ومجمد", "توصيل 24–48 ساعة"],
+        features: [
+          ["أورجانيك وتغذية طبيعية", "تربية وتغذية طبيعية 100% بدون هرمونات لمنتجات أنضف وأطعم."],
+          ["نظافة وتغليف محترم", "تجهيز وتنظيف كامل مع تغليف محكم يحفظ الجودة من المزرعة للبيت."],
+          ["شحن مجمد وآمن", "الطلبات بتوصلك مجمدة/مبردة عشان تحافظ على طعمها وقيمتها."],
+          ["توصيل 24–48 ساعة", "تغطية القاهرة الكبرى: التجمع، مدينتي، الشروق، العبور والمريوطية هرم."]
+        ],
         heroPh: "ارفع صورة اللوجو/البنر باسم al-aqsa-hero.jpg في جذر المستودع",
-        homeTitle: "أقسام المزرعة", cartTitle: "صفحة السلة",
+        homeTitle: "أقسام المزرعة", cartTitle: "إتمام الطلب (Checkout)",
         search: "ابحث داخل القسم...",
         sort: [["def","الترتيب الافتراضي"],["asc","الأقل سعراً"],["desc","الأعلى سعراً"]],
         sectionsCount: (n) => `${n} أقسام`, itemsCount: (n) => `${n} صنف`,
         openSection: "دخول القسم", cart: (n, t) => `السلة (${n}) — ${t} ج.م`,
         empty: "السلة فارغة", total: "الإجمالي",
-        namePh: "الاسم *", phonePh: "الموبايل *", addrPh: "العنوان بالتفصيل *",
-        pay: ["كاش عند الاستلام", "فودافون كاش"], send: "إرسال الطلب على واتساب",
+        namePh: "الاسم بالكامل *", phonePh: "رقم الموبايل *",
+        areaPh: "المنطقة (مثال: التجمع / مدينتي / الشروق / العبور) *",
+        addrPh: "العنوان بالتفصيل *",
+        pay: ["كاش عند الاستلام", "فودافون كاش"],
+        send: "تأكيد الطلب وتسجيله", sending: "جاري تسجيل الطلب...",
+        doneTitle: "تم تسجيل طلبك بنجاح ✅",
+        doneMsg: (id) => `رقم الطلب: ${id}\nسجلنا طلبك وهنتواصل معاك لتأكيد التوصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى.\nلو حابب تبعت نسخة من الطلب على واتساب بنفسك اضغط الزر تحت:`,
+        doneWa: "إرسال الطلب على واتساب (اختياري)", doneHome: "العودة للرئيسية",
         add: "+ أضف للسلة", wa: "تواصل واتساب", byReq: "بالطلب",
         noImg: "بانتظار رفع صورة الصنف", errImg: "ارفع الصورة بنفس الاسم في جذر المستودع",
         cur: "ج.م", perKg: "ج.م/كجم", byWeight: "حسب الوزن",
-        alertEmpty: "أضف صنفاً أولاً", alertFields: "أكمل الاسم والموبايل والعنوان",
-        waPrefix: (n, ph, ad, py, lines, tot) =>
-          `طلب جديد - مزارع الأقصى\nالاسم: ${n}\nالموبايل: ${ph}\nالعنوان: ${ad}\nالدفع: ${py}\n${lines}\nالإجمالي: ${tot} ج.م`
+        alertEmpty: "أضف صنفاً أولاً", alertFields: "أكمل الاسم والموبايل والمنطقة والعنوان",
+        waPrefix: (id, n, ph, ar, ad, py, lines, tot) =>
+          `طلب جديد - مزارع الأقصى\nرقم الطلب: ${id}\nالاسم: ${n}\nالموبايل: ${ph}\nالمنطقة: ${ar}\nالعنوان: ${ad}\nالدفع: ${py}\n${lines}\nالإجمالي: ${tot} ج.م`
       },
       en: {
         dir: "ltr", lang: "en", toggle: "عربي", homeBtn: "Home",
-        top: "Fresh Raw & Marinated Farm Produce (No Cooked Food) • Mariouteya Haram & Ismailia Rd • 01202152369",
+        top: "100% Organic & Naturally Fed • Sealed Frozen Packaging • 24–48h Delivery in Greater Cairo • Mariouteya Haram • 01202152369",
         brand: "AL AQSA FARMS — مزارع الأقصى",
-        heroH: "AL AQSA FARMS — Unmatched Quality",
-        heroSub: "Fresh daily farm cuts, marinated poultry, ostrich specialties, and natural goods. Pick a section to open its page.",
-        pills: ["100% Fresh & Raw", "No Cooked Food", "Direct WhatsApp Order"],
+        heroH: "AL AQSA FARMS — Organic From Farm to Home",
+        heroSub: "100% organic, naturally fed farm products, prepared cleanly with sealed packaging and delivered frozen. 24–48h delivery across Greater Cairo (New Cairo/Tagamoa, Madinaty, Shorouk, Obour & more).",
+        pills: ["100% Organic", "Naturally Fed", "Sealed & Frozen", "24–48h Delivery"],
+        features: [
+          ["Organic & Naturally Fed", "100% natural feeding for cleaner, healthier taste."],
+          ["Hygienic Sealed Packaging", "Clean preparation and neat packaging straight from farm to home."],
+          ["Delivered Frozen", "Kept frozen/chilled during delivery to preserve freshness and quality."],
+          ["24–48h Greater Cairo", "Covering Tagamoa, Madinaty, Shorouk, Obour & Mariouteya Haram."]
+        ],
         heroPh: "Upload al-aqsa-hero.jpg to repo root",
-        homeTitle: "Farm Sections", cartTitle: "Cart Page",
+        homeTitle: "Farm Sections", cartTitle: "Checkout",
         search: "Search in section...",
         sort: [["def","Default Sort"],["asc","Price: Low to High"],["desc","Price: High to Low"]],
         sectionsCount: (n) => `${n} sections`, itemsCount: (n) => `${n} items`,
         openSection: "Open Section", cart: (n, t) => `Cart (${n}) — ${t} EGP`,
         empty: "Cart is empty", total: "Total",
-        namePh: "Full Name *", phonePh: "Phone *", addrPh: "Detailed Address *",
-        pay: ["Cash on Delivery", "Vodafone Cash"], send: "Send Order on WhatsApp",
+        namePh: "Full Name *", phonePh: "Phone *",
+        areaPh: "Area (e.g. Tagamoa / Madinaty / Shorouk / Obour) *",
+        addrPh: "Detailed Address *",
+        pay: ["Cash on Delivery", "Vodafone Cash"],
+        send: "Confirm & Save Order", sending: "Saving order...",
+        doneTitle: "Order Confirmed ✅",
+        doneMsg: (id) => `Order ID: ${id}\nYour order has been logged. We will confirm delivery within 24–48 hours in Greater Cairo.\nIf you'd like to send a copy on WhatsApp, tap the button below:`,
+        doneWa: "Send Order on WhatsApp (Optional)", doneHome: "Back to Home",
         add: "+ Add to Cart", wa: "Order on WhatsApp", byReq: "By Request",
         noImg: "Product photo pending upload", errImg: "Upload matching file to repo root",
         cur: "EGP", perKg: "EGP/kg", byWeight: "By Weight",
-        alertEmpty: "Add at least one item first", alertFields: "Please enter name, phone, and address",
-        waPrefix: (n, ph, ad, py, lines, tot) =>
-          `New Order - Al Aqsa Farms\nName: ${n}\nPhone: ${ph}\nAddress: ${ad}\nPayment: ${py}\n${lines}\nTotal: ${tot} EGP`
+        alertEmpty: "Add at least one item first", alertFields: "Please enter name, phone, area, and address",
+        waPrefix: (id, n, ph, ar, ad, py, lines, tot) =>
+          `New Order - Al Aqsa Farms\nOrder ID: ${id}\nName: ${n}\nPhone: ${ph}\nArea: ${ar}\nAddress: ${ad}\nPayment: ${py}\n${lines}\nTotal: ${tot} EGP`
       }
     };
 
@@ -446,8 +510,11 @@
     }
     function goPage(target){
       if(target==="home"){ view="home"; activeCat=null; location.hash=""; }
-      else if(target==="cart"){ view="cart"; location.hash="cart"; }
-      else {
+      else if(target==="cart"){
+        view="cart"; location.hash="cart";
+        checkoutForm.style.display = "block";
+        orderDone.style.display = "none";
+      } else {
         const sec = SECTIONS.find(s=>s.key===target);
         view="cat"; activeCat=target; location.hash = sec ? sec.slug : "";
       }
@@ -477,6 +544,7 @@
         heroSub.textContent = t.heroSub;
         heroPh.textContent = t.heroPh;
         heroPills.innerHTML = t.pills.map(p=>`<span class="pill">${p}</span>`).join("");
+        featuresGrid.innerHTML = t.features.map(([h,d])=>`<div class="feat"><strong>${h}</strong><small>${d}</small></div>`).join("");
         pageTitle.textContent = t.homeTitle;
         count.textContent = t.sectionsCount(SECTIONS.length);
         sectionsGrid.innerHTML = SECTIONS.map(s=>{
@@ -504,11 +572,17 @@
       } else {
         cartTitle.textContent = t.cartTitle;
         count.textContent = "";
-        name.placeholder = t.namePh; phone.placeholder = t.phonePh; addr.placeholder = t.addrPh;
+        name.placeholder = t.namePh;
+        phone.placeholder = t.phonePh;
+        area.placeholder = t.areaPh;
+        addr.placeholder = t.addrPh;
         const curPay = pay.selectedIndex || 0;
         pay.innerHTML = t.pay.map((l,i)=>`<option value="${i}">${l}</option>`).join("");
         pay.selectedIndex = curPay;
         sendBtn.textContent = t.send;
+        doneTitle.textContent = t.doneTitle;
+        doneWa.textContent = t.doneWa;
+        doneHome.textContent = t.doneHome;
       }
       syncCart();
     }
@@ -570,15 +644,41 @@
           </div>`).join("") + `<div class="crow"><strong>${t.total}</strong><strong>${tot} ${t.cur}</strong></div>`
         : t.empty;
     }
-    function sendOrder(){
+    async function sendOrder(){
       const t = UI[lang];
       if(!cart.length) return alert(t.alertEmpty);
-      const n=name.value.trim(), ph=phone.value.trim(), ad=addr.value.trim(), py=t.pay[pay.selectedIndex||0];
-      if(!n||!ph||!ad) return alert(t.alertFields);
+      const n=name.value.trim(), ph=phone.value.trim(), ar=area.value.trim(), ad=addr.value.trim(), py=t.pay[pay.selectedIndex||0];
+      if(!n||!ph||!ar||!ad) return alert(t.alertFields);
+
       const tot = cart.reduce((s,x)=>s+x.p*x.q,0);
       const lines = cart.map(x=>`- ${lang==="en"?x.en:x.n} (${x.q})`).join("\n");
-      window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t.waPrefix(n,ph,ad,py,lines,tot)),"_blank");
-      cart=[]; saveSession(); goPage("home");
+      const orderId = "ORD-" + Date.now().toString().slice(-6);
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = t.sending;
+
+      if(SHEET_WEBHOOK_URL && !SHEET_WEBHOOK_URL.includes("YOUR_GOOGLE_SCRIPT")){
+        try{
+          await fetch(SHEET_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ orderId, name:n, phone:ph, area:ar, address:ad, payment:py, items:lines, total:tot })
+          });
+        }catch(e){}
+      }
+
+      const waText = t.waPrefix(orderId, n, ph, ar, ad, py, lines, tot);
+      doneMsg.textContent = t.doneMsg(orderId);
+      doneWa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waText);
+
+      cart = [];
+      saveSession();
+      syncCart();
+      checkoutForm.style.display = "none";
+      orderDone.style.display = "block";
+      sendBtn.disabled = false;
+      sendBtn.textContent = t.send;
     }
     window.addEventListener("hashchange", ()=>{ loadSession(); render(); });
     loadSession(); render();
