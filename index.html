@@ -96,7 +96,7 @@
     <div id="homeView">
       <section class="hero-banner">
         <div class="hero-img-box">
-          <img id="heroImg" src="" alt="AL AQSA FARMS" loading="eager" decoding="async" fetchpriority="high" onclick="zoom(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+          <img id="heroImg" src="" alt="AL AQSA FARMS" loading="eager" decoding="async" fetchpriority="high" onclick="zoom(this.src)" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block'" />
           <div class="ph" id="heroPh" style="display:none"></div>
         </div>
         <div class="hero-copy"><h1 id="heroHeading"></h1><p id="heroSub"></p><div class="hero-pills" id="heroPills"></div></div>
@@ -137,19 +137,21 @@
   <button class="cart" onclick="goPage('cart')" id="cartBtn">السلة (0) — 0 ج.م</button>
   <div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="" /></div>
   <script>
-    window.onerror = function(msg, src, line, col){
+    window.addEventListener("error", function(ev){
       var b = document.getElementById("errBanner");
-      if(b){ b.style.display = "block"; b.textContent = "JS Error: " + msg + " (" + line + ":" + col + ")"; }
-    };
+      if(b){ b.style.display = "block"; b.textContent = "Error: " + (ev.message || "") + " @ " + (ev.lineno || 0); }
+    });
 
     const WA = "201202152369", WA_DISPLAY = "01202152369";
     const SHEET_WEBHOOK_URLS = [
       "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec",
       "https://script.google.com/macros/s/BACKUP_EXEC_URL_HERE/exec"
     ];
-    const VER = "v5.13", TTL_MS = 15 * 60 * 1000, HERO_FILE = "al-aqsa-hero.jpg";
+    const VER = "v5.14", TTL_MS = 15 * 60 * 1000, HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
     function el(id){ return document.getElementById(id); }
+    function setText(id, val){ const n = el(id); if(n) n.textContent = val; }
+    function setHtml(id, val){ const n = el(id); if(n) n.innerHTML = val; }
 
     const SECTIONS = [
       {key:"نعام",slug:"ostrich",tagAr:"01",tagEn:"01",ar:"نعام",en:"Ostrich",descAr:"قطع نعام أورجانيك ومصنعات نعام وكبدة وقوانص وبيض",descEn:"Organic ostrich cuts, processed items, liver, gizzards & eggs",preview:[g("ostrich-steak.jpg"),g("ostrich-kofta-2.jpg"),g("ostrich-burger.jpg")]},
@@ -234,62 +236,67 @@
     function render(){
       const t = UI[lang] || UI.ar;
       document.documentElement.lang = t.lang; document.documentElement.dir = t.dir;
-      el("topBar").textContent = t.top; el("brandName").textContent = t.brand; el("langBtn").textContent = t.toggle;
-      el("homeBtn").textContent = t.homeBtn; el("homeBtn").classList.toggle("active", view==="home");
-      el("homeView").style.display = view==="home" ? "block" : "none";
-      el("catView").style.display = view==="cat" ? "block" : "none";
-      el("cartView").style.display = view==="cart" ? "block" : "none";
+      setText("topBar", t.top); setText("brandName", t.brand); setText("langBtn", t.toggle);
+      const hb = el("homeBtn"); if(hb){ hb.textContent = t.homeBtn; hb.classList.toggle("active", view==="home"); }
+      if(el("homeView")) el("homeView").style.display = view==="home" ? "block" : "none";
+      if(el("catView")) el("catView").style.display = view==="cat" ? "block" : "none";
+      if(el("cartView")) el("cartView").style.display = view==="cart" ? "block" : "none";
       if(view==="home"){
         const hi = el("heroImg"), hp = el("heroPh");
-        hi.style.display="block"; hp.style.display="none"; hi.src=g(HERO_FILE);
-        el("heroHeading").textContent=t.heroH; el("heroSub").textContent=t.heroSub; hp.textContent=t.heroPh;
-        el("heroPills").innerHTML=t.pills.map(p=>`<span class="pill">${p}</span>`).join("");
-        el("featuresGrid").innerHTML=t.features.map(([h,d])=>`<div class="feat"><strong>${h}</strong><small>${d}</small></div>`).join("");
-        el("pageTitle").textContent=t.homeTitle; el("count").textContent=t.sectionsCount(SECTIONS.length);
-        el("sectionsGrid").innerHTML=SECTIONS.map((s,idxSec)=>{
+        if(hi){ hi.style.display="block"; hi.src=g(HERO_FILE); }
+        if(hp){ hp.style.display="none"; hp.textContent=t.heroPh; }
+        setText("heroHeading", t.heroH); setText("heroSub", t.heroSub);
+        setHtml("heroPills", t.pills.map(p=>`<span class="pill">${p}</span>`).join(""));
+        setHtml("featuresGrid", t.features.map(([h,d])=>`<div class="feat"><strong>${h}</strong><small>${d}</small></div>`).join(""));
+        setText("pageTitle", t.homeTitle); setText("count", t.sectionsCount(SECTIONS.length));
+        setHtml("sectionsGrid", SECTIONS.map((s,idxSec)=>{
           const n=items.filter(x=>x.c===s.key).length;
           const loadAttr=idxSec===0?"eager":"lazy";
           const imgsHtml=(s.preview||[]).slice(0,3).map(src=>`<img src="${src}" alt="${s.ar}" loading="${loadAttr}" decoding="async" onerror="this.style.visibility='hidden'"/>`).join("");
           return `<div class="sec-card" onclick="goPage('${s.key}')"><div class="sec-gallery">${imgsHtml}</div><div class="sec-top"><div class="sec-name">${lang==="en"?s.en:s.ar}</div><span class="sec-badge">${t.itemsCount(n)}</span></div><div class="sec-desc">${lang==="en"?s.descEn:s.descAr}</div><div class="sec-cta"><span>${t.openSection}</span><span>${lang==="en"?s.tagEn:s.tagAr}</span></div></div>`;
-        }).join("");
+        }).join(""));
       } else if(view==="cat"){
         const sec=SECTIONS.find(s=>s.key===activeCat)||SECTIONS[0];
-        el("catTitle").textContent=lang==="en"?sec.en:sec.ar; el("q").placeholder=t.search;
-        const curSort=el("sort").value||"def";
-        el("sort").innerHTML=t.sort.map(([v,l])=>`<option value="${v}">${l}</option>`).join(""); el("sort").value=curSort;
+        setText("catTitle", lang==="en"?sec.en:sec.ar);
+        if(el("q")) el("q").placeholder=t.search;
+        const sortEl = el("sort");
+        if(sortEl){ const curSort=sortEl.value||"def"; sortEl.innerHTML=t.sort.map(([v,l])=>`<option value="${v}">${l}</option>`).join(""); sortEl.value=curSort; }
         drawCat();
       } else {
-        el("cartTitle").textContent=t.cartTitle; el("count").textContent="";
-        el("custName").placeholder=t.namePh; el("custPhone").placeholder=t.phonePh;
-        el("phoneErr").textContent=t.phoneErr; el("custArea").placeholder=t.areaPh; el("custAddr").placeholder=t.addrPh;
-        el("payTitle").textContent=t.payTitle; el("payDesc").textContent=t.payDesc;
-        el("sendBtn").textContent=t.send; el("doneTitle").textContent=t.doneTitle;
-        el("doneWa").textContent=t.doneWa; el("doneHome").textContent=t.doneHome;
+        setText("cartTitle", t.cartTitle); setText("count", "");
+        if(el("custName")) el("custName").placeholder=t.namePh;
+        if(el("custPhone")) el("custPhone").placeholder=t.phonePh;
+        setText("phoneErr", t.phoneErr);
+        if(el("custArea")) el("custArea").placeholder=t.areaPh;
+        if(el("custAddr")) el("custAddr").placeholder=t.addrPh;
+        setText("payTitle", t.payTitle); setText("payDesc", t.payDesc);
+        setText("sendBtn", t.send); setText("doneTitle", t.doneTitle);
+        setText("doneWa", t.doneWa); setText("doneHome", t.doneHome);
       }
       syncCart();
     }
 
     function drawCat(){
-      const t=UI[lang] || UI.ar, query=(el("q").value||"").trim().toLowerCase(), sVal=el("sort").value;
+      const t=UI[lang] || UI.ar, query=(el("q")&&el("q").value||"").trim().toLowerCase(), sVal=el("sort")?el("sort").value:"def";
       let list=items.filter(x=>x.c===activeCat && (!query||x.n.toLowerCase().includes(query)||x.en.toLowerCase().includes(query)));
       if(sVal==="asc") list.sort((a,b)=>(a.p||999999)-(b.p||999999));
       if(sVal==="desc") list.sort((a,b)=>(b.p||0)-(a.p||0));
-      el("count").textContent=t.itemsCount(list.length);
+      setText("count", t.itemsCount(list.length));
       const sec=SECTIONS.find(s=>s.key===activeCat)||SECTIONS[0];
-      el("grid").innerHTML=list.map((x,idxItem)=>{
+      setHtml("grid", list.map((x,idxItem)=>{
         const label=lang==="en"?x.en:x.n;
         const waMsg=encodeURIComponent(lang==="en"?`Al Aqsa Farms order: ${x.en}`:`طلب مزارع الأقصى: ${x.n}`);
         const loadAttr=idxItem<4?"eager":"lazy";
-        return `<div class="card"><div class="img-box">${x.img?`<img src="${x.img}" alt="${label}" loading="${loadAttr}" decoding="async" onclick="zoom(this.src)" onerror="if(this.dataset.fb){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.fb='1';this.src='${g("ostrich-kofta.jpg")}';}"/><div class="ph" style="display:none">${t.errImg}</div>`:`<div class="ph">${t.noImg}</div>`}<span class="tag ${x.s?"special":""}">${x.s?t.byReq:(lang==="en"?sec.en:sec.ar)}</span></div><div class="body"><strong class="title">${label}</strong><div class="price">${itemUnit(x)}</div>${x.s?`<a class="btn wa" target="_blank" href="https://wa.me/${WA}?text=${waMsg}">${t.wa}</a>`:`<button class="add" onclick="add(${x.id})">${t.add}</button>`}</div></div>`;
-      }).join("");
+        return `<div class="card"><div class="img-box">${x.img?`<img src="${x.img}" alt="${label}" loading="${loadAttr}" decoding="async" onclick="zoom(this.src)" onerror="if(this.dataset.fb){this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';}else{this.dataset.fb='1';this.src='${g("ostrich-kofta.jpg")}';}"/><div class="ph" style="display:none">${t.errImg}</div>`:`<div class="ph">${t.noImg}</div>`}<span class="tag ${x.s?"special":""}">${x.s?t.byReq:(lang==="en"?sec.en:sec.ar)}</span></div><div class="body"><strong class="title">${label}</strong><div class="price">${itemUnit(x)}</div>${x.s?`<a class="btn wa" target="_blank" href="https://wa.me/${WA}?text=${waMsg}">${t.wa}</a>`:`<button class="add" onclick="add(${x.id})">${t.add}</button>`}</div></div>`;
+      }).join(""));
     }
-    function zoom(src){ el("lb-img").src=src; el("lb").classList.add("open"); }
+    function zoom(src){ const li=el("lb-img"), lb=el("lb"); if(li) li.src=src; if(lb) lb.classList.add("open"); }
     function add(id){ const p=items.find(x=>x.id===id); if(!p) return; const f=cart.find(x=>x.id===id); if(f) f.q++; else cart.push({id:p.id,n:p.n,en:p.en,p:p.p,q:1}); saveSession(); syncCart(); }
     function chgQty(id,d){ const i=cart.findIndex(x=>x.id===id); if(i<0) return; cart[i].q+=d; if(cart[i].q<=0) cart.splice(i,1); saveSession(); syncCart(); }
     function syncCart(){
       const t=UI[lang] || UI.ar, n=cart.reduce((s,x)=>s+x.q,0), tot=cart.reduce((s,x)=>s+x.p*x.q,0);
-      el("cartBtn").textContent=t.cart(n,tot);
-      el("clist").innerHTML=cart.length ? cart.map(x=>`<div class="crow"><div><strong>${lang==="en"?x.en:x.n}</strong><div style="font-size:13px;color:var(--muted)">${x.p*x.q} ${t.cur}</div></div><div class="qty"><button onclick="chgQty(${x.id},-1)">-</button><span>${x.q}</span><button onclick="chgQty(${x.id},1)">+</button></div></div>`).join("")+`<div class="crow"><strong>${t.total}</strong><strong>${tot} ${t.cur}</strong></div>` : t.empty;
+      setText("cartBtn", t.cart(n,tot));
+      setHtml("clist", cart.length ? cart.map(x=>`<div class="crow"><div><strong>${lang==="en"?x.en:x.n}</strong><div style="font-size:13px;color:var(--muted)">${x.p*x.q} ${t.cur}</div></div><div class="qty"><button onclick="chgQty(${x.id},-1)">-</button><span>${x.q}</span><button onclick="chgQty(${x.id},1)">+</button></div></div>`).join("")+`<div class="crow"><strong>${t.total}</strong><strong>${tot} ${t.cur}</strong></div>` : t.empty);
     }
 
     async function logToSheet(payload){
@@ -308,23 +315,25 @@
     async function sendOrder(){
       const t=UI[lang] || UI.ar;
       if(!cart.length) return alert(t.alertEmpty);
-      const n=el("custName").value.trim(), phoneInput=el("custPhone");
-      const ph=normalizeEgPhone(phoneInput.value), ar=el("custArea").value.trim(), ad=el("custAddr").value.trim();
-      if(!n||!phoneInput.value.trim()||!ar||!ad) return alert(t.alertFields);
-      if(!isValidEgPhone(ph)){ el("phoneErr").textContent=t.phoneErr; el("phoneErr").style.display="block"; phoneInput.style.borderColor="#b42318"; phoneInput.focus(); return; }
+      const n=(el("custName")&&el("custName").value||"").trim(), phoneInput=el("custPhone");
+      const ph=normalizeEgPhone(phoneInput&&phoneInput.value||""), ar=(el("custArea")&&el("custArea").value||"").trim(), ad=(el("custAddr")&&el("custAddr").value||"").trim();
+      if(!n||!(phoneInput&&phoneInput.value.trim())||!ar||!ad) return alert(t.alertFields);
+      if(!isValidEgPhone(ph)){ if(el("phoneErr")){ el("phoneErr").textContent=t.phoneErr; el("phoneErr").style.display="block"; } if(phoneInput){ phoneInput.style.borderColor="#b42318"; phoneInput.focus(); } return; }
       clearPhoneErr();
       const tot=cart.reduce((s,x)=>s+x.p*x.q,0), lines=cart.map(x=>`- ${lang==="en"?x.en:x.n} (${x.q})`).join("\n"), orderId="ORD-"+Date.now().toString().slice(-6);
-      el("sendBtn").disabled=true; el("sendBtn").textContent=t.sending;
+      if(el("sendBtn")){ el("sendBtn").disabled=true; el("sendBtn").textContent=t.sending; }
       try{
         await logToSheet({orderId,name:n,phone:ph,area:ar,address:ad,payment:"Cash on Delivery",items:lines,total:tot});
         const summaryText=(lang==="ar"?"طلب جديد — مزارع الأقصى\n":"New Order — Al Aqsa Farms\n")+`Order ID: ${orderId}\nName: ${n}\nPhone: ${ph}\nArea: ${ar}\nAddress: ${ad}\nPayment: Cash on Delivery\n${lines}\nTotal: ${tot} ${t.cur}`;
-        el("doneOrderId").textContent=orderId; el("doneMsg").textContent=t.doneMsg;
-        el("doneWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(summaryText);
-        cart=[]; saveSession(); syncCart(); el("checkoutForm").style.display="none"; el("orderDone").style.display="block";
+        setText("doneOrderId", orderId); setText("doneMsg", t.doneMsg);
+        if(el("doneWa")) el("doneWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(summaryText);
+        cart=[]; saveSession(); syncCart();
+        if(el("checkoutForm")) el("checkoutForm").style.display="none";
+        if(el("orderDone")) el("orderDone").style.display="block";
       }catch(err){
         alert(lang==="ar"?"حصل خطأ أثناء تسجيل الطلب، جرّب تاني.":"Error saving order, please try again.");
       }finally{
-        el("sendBtn").disabled=false; el("sendBtn").textContent=t.send;
+        if(el("sendBtn")){ el("sendBtn").disabled=false; el("sendBtn").textContent=t.send; }
       }
     }
     window.addEventListener("hashchange",()=>{ loadSession(); render(); });
