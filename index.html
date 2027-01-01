@@ -245,6 +245,25 @@
     .sub-btn{background:var(--gold);color:#0b1a12;width:100%;font-size:15px}
     .sub-btn:disabled{opacity:.6;cursor:wait}
 
+    .choice-box{
+      background:#0e2217;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px;
+      margin-bottom:12px;
+    }
+    .choice-title{font-size:13px;color:var(--gold2);font-weight:bold;margin-bottom:8px}
+    .choice-opt{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 4px;
+      cursor:pointer;
+      font-size:13.5px;
+      color:var(--ink);
+    }
+    .choice-opt input{width:auto;margin:0}
+
     .cart-page{
       background:var(--card);
       border:1px solid var(--gold);
@@ -338,7 +357,20 @@
           <input id="phone" style="width:100%;margin-bottom:8px" />
           <input id="area" style="width:100%;margin-bottom:8px" />
           <input id="addr" style="width:100%;margin-bottom:8px" />
-          <select id="pay" style="width:100%;margin-bottom:12px"></select>
+          <select id="pay" style="width:100%;margin-bottom:10px"></select>
+
+          <div class="choice-box">
+            <div class="choice-title" id="channelTitle"></div>
+            <label class="choice-opt">
+              <input type="radio" name="orderChannel" value="sheet" checked />
+              <span id="optSheet"></span>
+            </label>
+            <label class="choice-opt">
+              <input type="radio" name="orderChannel" value="whatsapp" />
+              <span id="optWa"></span>
+            </label>
+          </div>
+
           <button class="sub-btn" onclick="sendOrder()" id="sendBtn"></button>
         </div>
         <div id="orderDone" class="ok-box" style="display:none">
@@ -357,17 +389,16 @@
   <script>
     const WA = "201202152369";
     const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec";
-    const VER = "v5.0";
+    const VER = "v5.1";
     const TTL_MS = 15 * 60 * 1000;
     const HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
 
     const SECTIONS = [
-      { key: "نعام", slug: "ostrich", tagAr: "01", tagEn: "01", ar: "نعام", en: "Ostrich", descAr: "قطع نعام أورجانيك نيئة ومجمدة، كبدة، قوانص، دهن خام وبيض", descEn: "Organic frozen raw ostrich cuts, liver, gizzards, fat & eggs" },
-      { key: "مصنعات", slug: "processed", tagAr: "02", tagEn: "02", ar: "مصنعات", en: "Processed", descAr: "كفتة، برجر، سجق، سوسيس، حواوشي نعام بتغليف محترم", descEn: "Ostrich kofta, burger, sogoq, sausage & hawawshi, hygienically packed" },
-      { key: "دواجن", slug: "poultry", tagAr: "03", tagEn: "03", ar: "دواجن", en: "Poultry", descAr: "تغذية طبيعية — متبل وسادة، دبابيس، أجنحة وكامل", descEn: "Naturally fed — marinated & plain cuts, drumsticks, wings & whole" },
-      { key: "خيرات المزرعة", slug: "farm", tagAr: "04", tagEn: "04", ar: "زبدة وعسل وزيت", en: "Butter, Honey & Oil", descAr: "زبدة بلدي، زيت زيتون بكر، عسل سدر جبلي أصلي", descEn: "Baladi butter, olive oil & mountain sidr honey" },
-      { key: "بالطلب", slug: "request", tagAr: "05", tagEn: "05", ar: "بالطلب (واتساب)", en: "By Request (WhatsApp)", descAr: "لحم غزال، خراف برقي، فخذة ودبوس نعام كامل", descEn: "Gazelle meat, Barki sheep, whole leg & drumstick" }
+      { key: "نعام", slug: "ostrich", tagAr: "01", tagEn: "01", ar: "نعام", en: "Ostrich", descAr: "قطع نعام أورجانيك نيئة ومجمدة، مصنعات نعام (كفتة، برجر، سجق، سوسيس، حواوشي)، كبدة، قوانص، دهن خام وبيض", descEn: "Organic frozen ostrich cuts, ostrich processed items (kofta, burger, sogoq, sausage, hawawshi), liver, gizzards, fat & eggs" },
+      { key: "دواجن", slug: "poultry", tagAr: "02", tagEn: "02", ar: "دواجن", en: "Poultry", descAr: "تغذية طبيعية — متبل وسادة، دبابيس، أجنحة وكامل", descEn: "Naturally fed — marinated & plain cuts, drumsticks, wings & whole" },
+      { key: "خيرات المزرعة", slug: "farm", tagAr: "03", tagEn: "03", ar: "زبدة وعسل وزيت", en: "Butter, Honey & Oil", descAr: "زبدة بلدي، زيت زيتون بكر، عسل سدر جبلي أصلي", descEn: "Baladi butter, olive oil & mountain sidr honey" },
+      { key: "بالطلب", slug: "request", tagAr: "04", tagEn: "04", ar: "بالطلب (واتساب)", en: "By Request (WhatsApp)", descAr: "لحم غزال، خراف برقي، فخذة ودبوس نعام كامل", descEn: "Gazelle meat, Barki sheep, whole leg & drumstick" }
     ];
 
     const UI = {
@@ -395,10 +426,13 @@
         areaPh: "المنطقة (مثال: التجمع / مدينتي / الشروق / العبور) *",
         addrPh: "العنوان بالتفصيل *",
         pay: ["كاش عند الاستلام", "فودافون كاش"],
-        send: "تأكيد الطلب وتسجيله", sending: "جاري تسجيل الطلب...",
+        channelTitle: "طريقة إرسال الطلب (في الحالتين يُسجل في الشيت):",
+        optSheet: "تسجيل الطلب في الشيت فقط",
+        optWa: "إرسال الطلب على واتساب + تسجيله في الشيت",
+        send: "تأكيد الطلب", sending: "جاري تسجيل الطلب...",
         doneTitle: "تم تسجيل طلبك بنجاح ✅",
-        doneMsg: (id) => `رقم الطلب: ${id}\nسجلنا طلبك وهنتواصل معاك لتأكيد التوصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى.\nلو حابب تبعت نسخة من الطلب على واتساب بنفسك اضغط الزر تحت:`,
-        doneWa: "إرسال الطلب على واتساب (اختياري)", doneHome: "العودة للرئيسية",
+        doneMsg: (id, openedWa) => `رقم الطلب: ${id}\nتم تسجيل الطلب في الشيت وهنتواصل معاك لتأكيد التوصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى.${openedWa ? "\nتم فتح واتساب بنسخة الطلب." : ""}`,
+        doneWa: "فتح واتساب بنسخة الطلب", doneHome: "العودة للرئيسية",
         add: "+ أضف للسلة", wa: "تواصل واتساب", byReq: "بالطلب",
         noImg: "بانتظار رفع صورة الصنف", errImg: "ارفع الصورة بنفس الاسم في جذر المستودع",
         cur: "ج.م", perKg: "ج.م/كجم", byWeight: "حسب الوزن",
@@ -430,10 +464,13 @@
         areaPh: "Area (e.g. Tagamoa / Madinaty / Shorouk / Obour) *",
         addrPh: "Detailed Address *",
         pay: ["Cash on Delivery", "Vodafone Cash"],
-        send: "Confirm & Save Order", sending: "Saving order...",
+        channelTitle: "Order Delivery Option (Both log to Sheet):",
+        optSheet: "Log order to Sheet only",
+        optWa: "Send via WhatsApp + Log to Sheet",
+        send: "Confirm Order", sending: "Saving order...",
         doneTitle: "Order Confirmed ✅",
-        doneMsg: (id) => `Order ID: ${id}\nYour order has been logged. We will confirm delivery within 24–48 hours in Greater Cairo.\nIf you'd like to send a copy on WhatsApp, tap the button below:`,
-        doneWa: "Send Order on WhatsApp (Optional)", doneHome: "Back to Home",
+        doneMsg: (id, openedWa) => `Order ID: ${id}\nYour order has been logged to the Sheet. We will confirm delivery within 24–48 hours in Greater Cairo.${openedWa ? "\nWhatsApp opened with your order summary." : ""}`,
+        doneWa: "Open WhatsApp Copy", doneHome: "Back to Home",
         add: "+ Add to Cart", wa: "Order on WhatsApp", byReq: "By Request",
         noImg: "Product photo pending upload", errImg: "Upload matching file to repo root",
         cur: "EGP", perKg: "EGP/kg", byWeight: "By Weight",
@@ -454,11 +491,11 @@
       {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",en:"Raw Ostrich Fat (250 ml)",p:200,u:"unit",imgs:[g("ostrich-fat.jpg")]},
       {id:9,c:"نعام",n:"بيضة النعام كاملة",en:"Whole Ostrich Egg",p:200,u:"unit",imgs:[g("ostrich-egg.jpg")]},
 
-      {id:10,c:"مصنعات",n:"كفتة نعام (1 كجم)",en:"Ostrich Kofta (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta-2.jpg"),g("ostrich-kofta-ready.jpg")]},
-      {id:11,c:"مصنعات",n:"برجر نعام (1 كجم)",en:"Ostrich Burger (1 kg)",p:350,u:"kg",imgs:[g("ostrich-burger.jpg"),g("ostrich-kofta.jpg")]},
-      {id:12,c:"مصنعات",n:"سجق نعام (1 كجم)",en:"Ostrich Sausage / Sogoq (1 kg)",p:350,u:"kg",imgs:[g("ostrich-sogoq.jpg")]},
-      {id:13,c:"مصنعات",n:"سوسيس نعام (1 كجم)",en:"Ostrich Frankfurters (1 kg)",p:350,u:"kg",imgs:[g("ostrich-sausage.jpg")]},
-      {id:14,c:"مصنعات",n:"حواوشي نعام (1 كجم)",en:"Ostrich Hawawshi Meat (1 kg)",p:350,u:"kg",imgs:[g("ostrich-hawawshi.jpg")]},
+      {id:10,c:"نعام",n:"كفتة نعام (1 كجم)",en:"Ostrich Kofta (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta-2.jpg"),g("ostrich-kofta-ready.jpg")]},
+      {id:11,c:"نعام",n:"برجر نعام (1 كجم)",en:"Ostrich Burger (1 kg)",p:350,u:"kg",imgs:[g("ostrich-burger.jpg"),g("ostrich-kofta.jpg")]},
+      {id:12,c:"نعام",n:"سجق نعام (1 كجم)",en:"Ostrich Sausage / Sogoq (1 kg)",p:350,u:"kg",imgs:[g("ostrich-sogoq.jpg")]},
+      {id:13,c:"نعام",n:"سوسيس نعام (1 كجم)",en:"Ostrich Frankfurters (1 kg)",p:350,u:"kg",imgs:[g("ostrich-sausage.jpg")]},
+      {id:14,c:"نعام",n:"حواوشي نعام (1 كجم)",en:"Ostrich Hawawshi Meat (1 kg)",p:350,u:"kg",imgs:[g("ostrich-hawawshi.jpg")]},
 
       {id:15,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",en:"Marinated Chicken Pane (1 kg)",p:220,u:"kg",imgs:[g("chicken-pane-marinated.jpg")]},
       {id:16,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",en:"Plain Chicken Pane (1 kg)",p:200,u:"kg",imgs:[g("chicken-pane.jpg")]},
@@ -579,6 +616,9 @@
         const curPay = pay.selectedIndex || 0;
         pay.innerHTML = t.pay.map((l,i)=>`<option value="${i}">${l}</option>`).join("");
         pay.selectedIndex = curPay;
+        channelTitle.textContent = t.channelTitle;
+        optSheet.textContent = t.optSheet;
+        optWa.textContent = t.optWa;
         sendBtn.textContent = t.send;
         doneTitle.textContent = t.doneTitle;
         doneWa.textContent = t.doneWa;
@@ -644,11 +684,37 @@
           </div>`).join("") + `<div class="crow"><strong>${t.total}</strong><strong>${tot} ${t.cur}</strong></div>`
         : t.empty;
     }
+
+    async function logToSheet(payload){
+      const bodyStr = JSON.stringify(payload);
+      if (navigator.sendBeacon) {
+        try {
+          const blob = new Blob([bodyStr], { type: "text/plain;charset=UTF-8" });
+          if (navigator.sendBeacon(SHEET_WEBHOOK_URL, blob)) return true;
+        } catch (e) {}
+      }
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: bodyStr
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     async function sendOrder(){
       const t = UI[lang];
       if(!cart.length) return alert(t.alertEmpty);
       const n=name.value.trim(), ph=phone.value.trim(), ar=area.value.trim(), ad=addr.value.trim(), py=t.pay[pay.selectedIndex||0];
       if(!n||!ph||!ar||!ad) return alert(t.alertFields);
+
+      const channelEl = document.querySelector('input[name="orderChannel"]:checked');
+      const channel = channelEl ? channelEl.value : "sheet";
 
       const tot = cart.reduce((s,x)=>s+x.p*x.q,0);
       const lines = cart.map(x=>`- ${lang==="en"?x.en:x.n} (${x.q})`).join("\n");
@@ -657,28 +723,43 @@
       sendBtn.disabled = true;
       sendBtn.textContent = t.sending;
 
-      if(SHEET_WEBHOOK_URL && !SHEET_WEBHOOK_URL.includes("YOUR_GOOGLE_SCRIPT")){
-        try{
-          await fetch(SHEET_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ orderId, name:n, phone:ph, area:ar, address:ad, payment:py, items:lines, total:tot })
-          });
-        }catch(e){}
+      try {
+        await logToSheet({
+          orderId,
+          name: n,
+          phone: ph,
+          area: ar,
+          address: ad,
+          payment: py + (channel === "whatsapp" ? " + WhatsApp" : " (Sheet)"),
+          items: lines,
+          total: tot
+        });
+
+        const waText = t.waPrefix(orderId, n, ph, ar, ad, py, lines, tot);
+        const waUrl = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waText);
+        doneWa.href = waUrl;
+
+        let openedWa = false;
+        if (channel === "whatsapp") {
+          const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+          openedWa = Boolean(win);
+          if (!win) {
+            window.location.href = waUrl;
+          }
+        }
+
+        doneMsg.textContent = t.doneMsg(orderId, openedWa);
+        cart = [];
+        saveSession();
+        syncCart();
+        checkoutForm.style.display = "none";
+        orderDone.style.display = "block";
+      } catch (err) {
+        alert(lang === "ar" ? "حصل خطأ أثناء تسجيل الطلب، جرّب تاني." : "Error saving order, please try again.");
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = t.send;
       }
-
-      const waText = t.waPrefix(orderId, n, ph, ar, ad, py, lines, tot);
-      doneMsg.textContent = t.doneMsg(orderId);
-      doneWa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waText);
-
-      cart = [];
-      saveSession();
-      syncCart();
-      checkoutForm.style.display = "none";
-      orderDone.style.display = "block";
-      sendBtn.disabled = false;
-      sendBtn.textContent = t.send;
     }
     window.addEventListener("hashchange", ()=>{ loadSession(); render(); });
     loadSession(); render();
