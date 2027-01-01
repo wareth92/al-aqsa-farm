@@ -298,6 +298,7 @@
       direction:ltr;
     }
     .ok-box p{margin:0 0 14px;color:var(--muted);line-height:1.7;font-size:14px;white-space:pre-line}
+    .err-msg{color:#b42318;font-size:13px;margin:-4px 0 10px;display:none}
     .cart{
       position:fixed;bottom:16px;
       background:var(--forest);color:#fff;border:2px solid var(--gold);
@@ -368,7 +369,8 @@
         <div id="checkoutForm">
           <hr style="margin:14px 0;border:0;border-top:1px solid var(--line)">
           <input id="custName" required style="width:100%;margin-bottom:8px" />
-          <input id="custPhone" required type="tel" style="width:100%;margin-bottom:8px" />
+          <input id="custPhone" required type="tel" inputmode="numeric" maxlength="15" oninput="clearPhoneErr()" style="width:100%;margin-bottom:8px" />
+          <div class="err-msg" id="phoneErr"></div>
           <input id="custArea" required style="width:100%;margin-bottom:8px" />
           <input id="custAddr" required style="width:100%;margin-bottom:10px" />
 
@@ -400,7 +402,7 @@
       "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec",
       "https://script.google.com/macros/s/BACKUP_EXEC_URL_HERE/exec"
     ];
-    const VER = "v5.7";
+    const VER = "v5.8";
     const TTL_MS = 15 * 60 * 1000;
     const HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
@@ -453,7 +455,8 @@
         sectionsCount: (n) => `${n} أقسام`, itemsCount: (n) => `${n} صنف`,
         openSection: "دخول القسم", cart: (n, t) => `السلة (${n}) — ${t} ج.م`,
         empty: "السلة فارغة", total: "الإجمالي",
-        namePh: "الاسم بالكامل *", phonePh: "رقم الموبايل *",
+        namePh: "الاسم بالكامل *", phonePh: "رقم الموبايل (مثال: 01012345678) *",
+        phoneErr: "اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015)",
         areaPh: "المنطقة (مثال: التجمع / مدينتي / الشروق / العبور) *",
         addrPh: "العنوان بالتفصيل *",
         payTitle: "طريقة الدفع: الدفع عند الاستلام (Cash on Delivery)",
@@ -489,7 +492,8 @@
         sectionsCount: (n) => `${n} sections`, itemsCount: (n) => `${n} items`,
         openSection: "Open Section", cart: (n, t) => `Cart (${n}) — ${t} EGP`,
         empty: "Cart is empty", total: "Total",
-        namePh: "Full Name *", phonePh: "Phone *",
+        namePh: "Full Name *", phonePh: "Phone (e.g. 01012345678) *",
+        phoneErr: "Enter a valid Egyptian mobile number (11 digits starting with 010, 011, 012, or 015)",
         areaPh: "Area (e.g. Tagamoa / Madinaty / Shorouk / Obour) *",
         addrPh: "Detailed Address *",
         payTitle: "Payment Method: Cash on Delivery",
@@ -549,6 +553,24 @@
     let lang="ar", view="home", activeCat=null, cart=[];
     const lbImg = document.getElementById("lb-img");
     const heroImg = document.getElementById("heroImg");
+    const phoneErr = document.getElementById("phoneErr");
+
+    function normalizeEgPhone(raw){
+      const arabicMap = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
+      let digits = String(raw || "")
+        .replace(/[٠-٩]/g, ch => arabicMap[ch])
+        .replace(/\D/g, "");
+      if (digits.startsWith("0020")) digits = digits.slice(4);
+      else if (digits.startsWith("20") && digits.length === 12) digits = "0" + digits.slice(2);
+      return digits;
+    }
+    function isValidEgPhone(digits){
+      return /^01[0125]\d{8}$/.test(digits);
+    }
+    function clearPhoneErr(){
+      phoneErr.style.display = "none";
+      document.getElementById("custPhone").style.borderColor = "";
+    }
 
     function loadSession(){
       try{
@@ -577,6 +599,7 @@
         view="cart"; location.hash="cart";
         checkoutForm.style.display = "block";
         orderDone.style.display = "none";
+        clearPhoneErr();
       } else {
         const sec = SECTIONS.find(s=>s.key===target);
         view="cat"; activeCat=target; location.hash = sec ? sec.slug : "";
@@ -640,6 +663,7 @@
         count.textContent = "";
         document.getElementById("custName").placeholder = t.namePh;
         document.getElementById("custPhone").placeholder = t.phonePh;
+        phoneErr.textContent = t.phoneErr;
         document.getElementById("custArea").placeholder = t.areaPh;
         document.getElementById("custAddr").placeholder = t.addrPh;
         payTitle.textContent = t.payTitle;
@@ -732,10 +756,20 @@
       const t = UI[lang];
       if(!cart.length) return alert(t.alertEmpty);
       const n = document.getElementById("custName").value.trim();
-      const ph = document.getElementById("custPhone").value.trim();
+      const phoneInput = document.getElementById("custPhone");
+      const ph = normalizeEgPhone(phoneInput.value);
       const ar = document.getElementById("custArea").value.trim();
       const ad = document.getElementById("custAddr").value.trim();
-      if(!n||!ph||!ar||!ad) return alert(t.alertFields);
+      if(!n||!phoneInput.value.trim()||!ar||!ad) return alert(t.alertFields);
+
+      if(!isValidEgPhone(ph)){
+        phoneErr.textContent = t.phoneErr;
+        phoneErr.style.display = "block";
+        phoneInput.style.borderColor = "#b42318";
+        phoneInput.focus();
+        return;
+      }
+      clearPhoneErr();
 
       const tot = cart.reduce((s,x)=>s+x.p*x.q,0);
       const lines = cart.map(x=>`- ${lang==="en"?x.en:x.n} (${x.q})`).join("\n");
