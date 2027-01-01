@@ -234,31 +234,7 @@
       display:block;
       cursor:zoom-in;
     }
-    .thumbs{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:6px;
-      padding:0 10px;
-    }
-    .thumbs img{
-      width:100%;
-      height:52px;
-      object-fit:cover;
-      border-radius:7px;
-      border:1px solid var(--line);
-      cursor:pointer;
-      opacity:.82;
-    }
-    .thumbs img.active{border-color:var(--gold);opacity:1}
     .ph{font-size:12px;color:var(--muted);padding:12px;text-align:center}
-    .nav{
-      position:absolute;top:50%;transform:translateY(-50%);
-      background:rgba(255,255,255,.92);color:var(--forest);
-      border:1px solid var(--line);width:30px;height:30px;border-radius:50%;
-      cursor:pointer;font-weight:bold;
-    }
-    html[dir="rtl"] .prev{right:8px} html[dir="rtl"] .next{left:8px}
-    html[dir="ltr"] .prev{left:8px}  html[dir="ltr"] .next{right:8px}
     .tag{
       position:absolute;top:8px;font-size:11px;
       background:#fff;color:var(--forest);border:1px solid var(--line);
@@ -424,7 +400,7 @@
       "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec",
       "https://script.google.com/macros/s/BACKUP_EXEC_URL_HERE/exec"
     ];
-    const VER = "v5.5";
+    const VER = "v5.6";
     const TTL_MS = 15 * 60 * 1000;
     const HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
@@ -532,45 +508,45 @@
     };
 
     const items = [
-      {id:1,c:"نعام",n:"كباب حلة نعام (1 كجم)",en:"Ostrich Kabab Halla (1 kg)",p:480,u:"kg",imgs:[g("ostrich-kabab-halla.jpg"),g("ostrich-steak.jpg"),g("ostrich-moza.jpg")]},
-      {id:2,c:"نعام",n:"موزة نعام (1 كجم)",en:"Ostrich Shank / Moza (1 kg)",p:480,u:"kg",imgs:[g("ostrich-moza.jpg"),g("ostrich-steak.jpg"),g("ostrich-kabab-halla.jpg")]},
-      {id:3,c:"نعام",n:"ستيك نعام (1 كجم)",en:"Ostrich Steak (1 kg)",p:520,u:"kg",imgs:[g("ostrich-steak.jpg"),g("ostrich-moza.jpg"),g("ostrich-kabab-halla.jpg")]},
-      {id:4,c:"نعام",n:"شيش طاووق نعام (1 كجم)",en:"Ostrich Shish Tawook (1 kg)",p:450,u:"kg",imgs:[g("ostrich-shish.jpg"),g("ostrich-steak.jpg"),g("ostrich-kofta-2.jpg")]},
-      {id:5,c:"نعام",n:"كبدة نعام (1 كجم)",en:"Ostrich Liver (1 kg)",p:450,u:"kg",imgs:[g("ostrich-liver.jpg"),g("ostrich-gizzards.jpg"),g("ostrich-steak.jpg")]},
-      {id:6,c:"نعام",n:"عكاوي نعام (1 كجم)",en:"Ostrich Neck / Akawi (1 kg)",p:350,u:"kg",imgs:[g("ostrich-akawi.jpg"),g("ostrich-moza.jpg"),g("ostrich-fat.jpg")]},
-      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",en:"Ostrich Gizzards (1 kg)",p:350,u:"kg",imgs:[g("ostrich-gizzards.jpg"),g("ostrich-liver.jpg"),g("ostrich-steak.jpg")]},
-      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",en:"Raw Ostrich Fat (250 ml)",p:200,u:"unit",imgs:[g("ostrich-fat.jpg"),g("ostrich-egg.jpg"),g("ostrich-steak.jpg")]},
-      {id:9,c:"نعام",n:"بيضة النعام كاملة",en:"Whole Ostrich Egg",p:200,u:"unit",imgs:[g("ostrich-egg.jpg"),g("ostrich-fat.jpg"),g("ostrich-steak.jpg")]},
-      {id:10,c:"نعام",n:"كفتة نعام (1 كجم)",en:"Ostrich Kofta (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta-2.jpg"),g("ostrich-kofta-ready.jpg"),g("ostrich-kofta.jpg")]},
-      {id:11,c:"نعام",n:"برجر نعام (1 كجم)",en:"Ostrich Burger (1 kg)",p:350,u:"kg",imgs:[g("ostrich-burger.jpg"),g("ostrich-kofta.jpg"),g("ostrich-sogoq.jpg")]},
-      {id:12,c:"نعام",n:"سجق نعام (1 كجم)",en:"Ostrich Sausage / Sogoq (1 kg)",p:350,u:"kg",imgs:[g("ostrich-sogoq.jpg"),g("ostrich-sausage.jpg"),g("ostrich-burger.jpg")]},
-      {id:13,c:"نعام",n:"سوسيس نعام (1 كجم)",en:"Ostrich Frankfurters (1 kg)",p:350,u:"kg",imgs:[g("ostrich-sausage.jpg"),g("ostrich-sogoq.jpg"),g("ostrich-hawawshi.jpg")]},
-      {id:14,c:"نعام",n:"حواوشي نعام (1 كجم)",en:"Ostrich Hawawshi Meat (1 kg)",p:350,u:"kg",imgs:[g("ostrich-hawawshi.jpg"),g("ostrich-burger.jpg"),g("ostrich-kofta-2.jpg")]},
+      {id:1,c:"نعام",n:"كباب حلة نعام (1 كجم)",en:"Ostrich Kabab Halla (1 kg)",p:480,u:"kg",img:g("ostrich-kabab-halla.jpg")},
+      {id:2,c:"نعام",n:"موزة نعام (1 كجم)",en:"Ostrich Shank / Moza (1 kg)",p:480,u:"kg",img:g("ostrich-moza.jpg")},
+      {id:3,c:"نعام",n:"ستيك نعام (1 كجم)",en:"Ostrich Steak (1 kg)",p:520,u:"kg",img:g("ostrich-steak.jpg")},
+      {id:4,c:"نعام",n:"شيش طاووق نعام (1 كجم)",en:"Ostrich Shish Tawook (1 kg)",p:450,u:"kg",img:g("ostrich-shish.jpg")},
+      {id:5,c:"نعام",n:"كبدة نعام (1 كجم)",en:"Ostrich Liver (1 kg)",p:450,u:"kg",img:g("ostrich-liver.jpg")},
+      {id:6,c:"نعام",n:"عكاوي نعام (1 كجم)",en:"Ostrich Neck / Akawi (1 kg)",p:350,u:"kg",img:g("ostrich-akawi.jpg")},
+      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",en:"Ostrich Gizzards (1 kg)",p:350,u:"kg",img:g("ostrich-gizzards.jpg")},
+      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",en:"Raw Ostrich Fat (250 ml)",p:200,u:"unit",img:g("ostrich-fat.jpg")},
+      {id:9,c:"نعام",n:"بيضة النعام كاملة",en:"Whole Ostrich Egg",p:200,u:"unit",img:g("ostrich-egg.jpg")},
+      {id:10,c:"نعام",n:"كفتة نعام (1 كجم)",en:"Ostrich Kofta (1 kg)",p:350,u:"kg",img:g("ostrich-kofta-2.jpg")},
+      {id:11,c:"نعام",n:"برجر نعام (1 كجم)",en:"Ostrich Burger (1 kg)",p:350,u:"kg",img:g("ostrich-burger.jpg")},
+      {id:12,c:"نعام",n:"سجق نعام (1 كجم)",en:"Ostrich Sausage / Sogoq (1 kg)",p:350,u:"kg",img:g("ostrich-sogoq.jpg")},
+      {id:13,c:"نعام",n:"سوسيس نعام (1 كجم)",en:"Ostrich Frankfurters (1 kg)",p:350,u:"kg",img:g("ostrich-sausage.jpg")},
+      {id:14,c:"نعام",n:"حواوشي نعام (1 كجم)",en:"Ostrich Hawawshi Meat (1 kg)",p:350,u:"kg",img:g("ostrich-hawawshi.jpg")},
 
-      {id:15,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",en:"Marinated Chicken Pane (1 kg)",p:220,u:"kg",imgs:[g("chicken-pane-marinated.jpg"),g("chicken-pane.jpg"),g("chicken-strips-spicy.jpg")]},
-      {id:16,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",en:"Plain Chicken Pane (1 kg)",p:200,u:"kg",imgs:[g("chicken-pane.jpg"),g("chicken-pane-marinated.jpg"),g("chicken-strips-plain.jpg")]},
-      {id:17,c:"دواجن",n:"ستربس دجاج متبل (1 كجم)",en:"Marinated Chicken Strips (1 kg)",p:220,u:"kg",imgs:[g("chicken-strips-spicy.jpg"),g("chicken-strips-plain.jpg"),g("chicken-shish.jpg")]},
-      {id:18,c:"دواجن",n:"ستربس دجاج سادة (1 كجم)",en:"Plain Chicken Strips (1 kg)",p:200,u:"kg",imgs:[g("chicken-strips-plain.jpg"),g("chicken-strips-spicy.jpg"),g("chicken-pane.jpg")]},
-      {id:19,c:"دواجن",n:"شيش طاووق دجاج متبل (1 كجم)",en:"Marinated Chicken Shish (1 kg)",p:210,u:"kg",imgs:[g("chicken-shish.jpg"),g("chicken-drumsticks.jpg"),g("chicken-wings.jpg")]},
-      {id:20,c:"دواجن",n:"دبابيس دجاج متبلة (1 كجم)",en:"Marinated Drumsticks (1 kg)",p:120,u:"kg",imgs:[g("chicken-drumsticks.jpg"),g("chicken-drumsticks-plain.jpg"),g("chicken-wings.jpg")]},
-      {id:33,c:"دواجن",n:"دبابيس دجاج سادة (1 كجم)",en:"Plain Drumsticks (1 kg)",p:110,u:"kg",imgs:[g("chicken-drumsticks-plain.jpg"),g("chicken-drumsticks.jpg"),g("chicken-thighs-plain.jpg")]},
-      {id:21,c:"دواجن",n:"تشيكن وينجز / أجنحة (1 كجم)",en:"Chicken Wings (1 kg)",p:100,u:"kg",imgs:[g("chicken-wings.jpg"),g("chicken-wings-2.jpg"),g("chicken-drumsticks.jpg")]},
-      {id:22,c:"دواجن",n:"فراخ جاهزة للشوي متبلة",en:"Marinated Whole Grill Chicken",p:150,u:"unit",imgs:[g("chicken-grill-marinated.jpg"),g("chicken-whole.jpg"),g("chicken-shish.jpg")]},
-      {id:23,c:"دواجن",n:"فرخة كاملة صافي",en:"Whole Cleaned Chicken",p:140,u:"unit",imgs:[g("chicken-whole.jpg"),g("chicken-grill-marinated.jpg"),g("chicken-thighs-plain.jpg")]},
-      {id:24,c:"دواجن",n:"أوراك دجاج سادة (1 كجم)",en:"Plain Chicken Thighs (1 kg)",p:110,u:"kg",imgs:[g("chicken-thighs-plain.jpg"),g("chicken-drumsticks-plain.jpg"),g("chicken-whole.jpg")]},
-      {id:25,c:"دواجن",n:"كبد وقوانص فراخ (1 كجم)",en:"Chicken Liver & Gizzards (1 kg)",p:100,u:"kg",imgs:[g("chicken-liver-gizzard.jpg"),g("chicken-whole.jpg"),g("chicken-pane.jpg")]},
+      {id:15,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",en:"Marinated Chicken Pane (1 kg)",p:220,u:"kg",img:g("chicken-pane-marinated.jpg")},
+      {id:16,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",en:"Plain Chicken Pane (1 kg)",p:200,u:"kg",img:g("chicken-pane.jpg")},
+      {id:17,c:"دواجن",n:"ستربس دجاج متبل (1 كجم)",en:"Marinated Chicken Strips (1 kg)",p:220,u:"kg",img:g("chicken-strips-spicy.jpg")},
+      {id:18,c:"دواجن",n:"ستربس دجاج سادة (1 كجم)",en:"Plain Chicken Strips (1 kg)",p:200,u:"kg",img:g("chicken-strips-plain.jpg")},
+      {id:19,c:"دواجن",n:"شيش طاووق دجاج متبل (1 كجم)",en:"Marinated Chicken Shish (1 kg)",p:210,u:"kg",img:g("chicken-shish.jpg")},
+      {id:20,c:"دواجن",n:"دبابيس دجاج متبلة (1 كجم)",en:"Marinated Drumsticks (1 kg)",p:120,u:"kg",img:g("chicken-drumsticks.jpg")},
+      {id:33,c:"دواجن",n:"دبابيس دجاج سادة (1 كجم)",en:"Plain Drumsticks (1 kg)",p:110,u:"kg",img:g("chicken-drumsticks-plain.jpg")},
+      {id:21,c:"دواجن",n:"تشيكن وينجز / أجنحة (1 كجم)",en:"Chicken Wings (1 kg)",p:100,u:"kg",img:g("chicken-wings.jpg")},
+      {id:22,c:"دواجن",n:"فراخ جاهزة للشوي متبلة",en:"Marinated Whole Grill Chicken",p:150,u:"unit",img:g("chicken-grill-marinated.jpg")},
+      {id:23,c:"دواجن",n:"فرخة كاملة صافي",en:"Whole Cleaned Chicken",p:140,u:"unit",img:g("chicken-whole.jpg")},
+      {id:24,c:"دواجن",n:"أوراك دجاج سادة (1 كجم)",en:"Plain Chicken Thighs (1 kg)",p:110,u:"kg",img:g("chicken-thighs-plain.jpg")},
+      {id:25,c:"دواجن",n:"كبد وقوانص فراخ (1 كجم)",en:"Chicken Liver & Gizzards (1 kg)",p:100,u:"kg",img:g("chicken-liver-gizzard.jpg")},
 
-      {id:26,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",en:"Baladi Farm Butter (1 kg)",p:450,u:"kg",imgs:[g("baladi-butter.jpg"),g("olive-oil.jpg"),g("sidr-honey.jpg")]},
-      {id:27,c:"خيرات المزرعة",n:"زيت زيتون (500 مل)",en:"Olive Oil (500 ml)",p:300,u:"unit",imgs:[g("olive-oil.jpg"),g("baladi-butter.jpg"),g("sidr-honey.jpg")]},
-      {id:28,c:"خيرات المزرعة",n:"عسل سدر جبلي أصلي (1 كجم)",en:"Mountain Sidr Honey (1 kg)",p:1000,u:"kg",imgs:[g("sidr-honey.jpg"),g("baladi-butter.jpg"),g("olive-oil.jpg")]},
+      {id:26,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",en:"Baladi Farm Butter (1 kg)",p:450,u:"kg",img:g("baladi-butter.jpg")},
+      {id:27,c:"خيرات المزرعة",n:"زيت زيتون (500 مل)",en:"Olive Oil (500 ml)",p:300,u:"unit",img:g("olive-oil.jpg")},
+      {id:28,c:"خيرات المزرعة",n:"عسل سدر جبلي أصلي (1 كجم)",en:"Mountain Sidr Honey (1 kg)",p:1000,u:"kg",img:g("sidr-honey.jpg")},
 
-      {id:29,c:"بالطلب",n:"لحم غزال (بالطلب)",en:"Gazelle Meat (By Request)",p:1800,u:"kg",s:1,imgs:[g("venison-meat.jpg"),g("barki-sheep.jpg"),g("ostrich-leg.jpg")]},
-      {id:30,c:"بالطلب",n:"خراف برقي كاملة (صاحي/مدبوح)",en:"Whole Barki Sheep (Live/Slaughtered)",p:0,u:"weight",s:1,imgs:[g("barki-sheep.jpg"),g("venison-meat.jpg"),g("ostrich-drumstick.jpg")]},
-      {id:31,c:"بالطلب",n:"فخذة نعامة كاملة (15-25 كجم)",en:"Whole Ostrich Leg (15-25 kg)",p:450,u:"kg",s:1,imgs:[g("ostrich-leg.jpg"),g("ostrich-drumstick.jpg"),g("barki-sheep.jpg")]},
-      {id:32,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",en:"Whole Ostrich Drumstick (4-7 kg)",p:450,u:"kg",s:1,imgs:[g("ostrich-drumstick.jpg"),g("ostrich-leg.jpg"),g("venison-meat.jpg")]}
+      {id:29,c:"بالطلب",n:"لحم غزال (بالطلب)",en:"Gazelle Meat (By Request)",p:1800,u:"kg",s:1,img:g("venison-meat.jpg")},
+      {id:30,c:"بالطلب",n:"خراف برقي كاملة (صاحي/مدبوح)",en:"Whole Barki Sheep (Live/Slaughtered)",p:0,u:"weight",s:1,img:g("barki-sheep.jpg")},
+      {id:31,c:"بالطلب",n:"فخذة نعامة كاملة (15-25 كجم)",en:"Whole Ostrich Leg (15-25 kg)",p:450,u:"kg",s:1,img:g("ostrich-leg.jpg")},
+      {id:32,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",en:"Whole Ostrich Drumstick (4-7 kg)",p:450,u:"kg",s:1,img:g("ostrich-drumstick.jpg")}
     ];
 
-    let lang="ar", view="home", activeCat=null, cart=[], idx={};
+    let lang="ar", view="home", activeCat=null, cart=[];
     const lbImg = document.getElementById("lb-img");
     const heroImg = document.getElementById("heroImg");
 
@@ -684,20 +660,14 @@
       count.textContent = t.itemsCount(list.length);
       const sec = SECTIONS.find(s=>s.key===activeCat);
       grid.innerHTML = list.map(x=>{
-        const curIdx = idx[x.id]||0;
-        const imgs = (x.imgs||[]).slice(0,3);
-        const src = imgs.length ? imgs[curIdx%imgs.length] : "";
         const label = lang==="en"?x.en:x.n;
         const waMsg = encodeURIComponent(lang==="en"?`Al Aqsa Farms order: ${x.en}`:`طلب مزارع الأقصى: ${x.n}`);
-        const thumbsHtml = imgs.length ? `<div class="thumbs">${imgs.map((u,k)=>`<img src="${u}" class="${k===curIdx%imgs.length?'active':''}" onclick="setSlide(${x.id},${k})" onerror="this.style.visibility='hidden'"/>`).join("")}</div>` : "";
         return `<div class="card">
           <div class="img-box">
-            ${imgs.length ? `<img id="im-${x.id}" src="${src}" alt="${label}" onclick="zoom(this.src)" onerror="if(this.dataset.fb){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.fb='1';this.src='${g("ostrich-kofta.jpg")}';}"/><div class="ph" style="display:none">${t.errImg}</div>`
-                 : `<div class="ph">${t.noImg}</div>`}
+            ${x.img ? `<img src="${x.img}" alt="${label}" onclick="zoom(this.src)" onerror="if(this.dataset.fb){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.fb='1';this.src='${g("ostrich-kofta.jpg")}';}"/><div class="ph" style="display:none">${t.errImg}</div>`
+                   : `<div class="ph">${t.noImg}</div>`}
             <span class="tag ${x.s?"special":""}">${x.s?t.byReq:(lang==="en"?sec.en:sec.ar)}</span>
-            ${imgs.length>1 ? `<button class="nav prev" onclick="slide(${x.id},-1)">‹</button><button class="nav next" onclick="slide(${x.id},1)">›</button>` : ""}
           </div>
-          ${thumbsHtml}
           <div class="body">
             <strong class="title">${label}</strong>
             <div class="price">${itemUnit(x)}</div>
@@ -706,12 +676,6 @@
           </div>
         </div>`;
       }).join("");
-    }
-    function setSlide(id,k){ idx[id]=k; drawCat(); }
-    function slide(id,d){
-      const x = items.find(o=>o.id===id); if(!x||!x.imgs.length) return;
-      idx[id] = ((idx[id]||0)+d+x.imgs.length)%x.imgs.length;
-      drawCat();
     }
     function zoom(src){ lbImg.src=src; lb.classList.add("open"); }
     function add(id){
