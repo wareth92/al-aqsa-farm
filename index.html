@@ -147,7 +147,7 @@
       "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec",
       "https://script.google.com/macros/s/BACKUP_EXEC_URL_HERE/exec"
     ];
-    const VER = "v5.15", TTL_MS = 15 * 60 * 1000, HERO_FILE = "al-aqsa-hero.jpg";
+    const VER = "v5.16", TTL_MS = 15 * 60 * 1000, HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
     function el(id){ return document.getElementById(id); }
     function setText(id, val){ const n = el(id); if(n) n.textContent = val; }
@@ -159,10 +159,12 @@
       {key:"خيرات المزرعة",slug:"farm",tagAr:"03",tagEn:"03",ar:"زبدة وعسل وزيت",en:"Butter, Honey & Oil",descAr:"زبدة بلدي، زيت زيتون بكر، عسل سدر جبلي أصلي",descEn:"Baladi butter, olive oil & mountain sidr honey",preview:[g("baladi-butter.jpg"),g("olive-oil.jpg"),g("sidr-honey.jpg")]},
       {key:"بالطلب",slug:"request",tagAr:"04",tagEn:"04",ar:"بالطلب (واتساب)",en:"By Request (WhatsApp)",descAr:"لحم غزال، خراف برقي، فخذة ودبوس نعام كامل",descEn:"Gazelle meat, Barki sheep, whole leg & drumstick",preview:[g("venison-meat.jpg"),g("barki-sheep.jpg"),g("ostrich-leg.jpg")]}
     ];
+
     const UI = {
       ar:{dir:"rtl",lang:"ar",toggle:"EN",homeBtn:"الرئيسية",top:"أورجانيك 100% • توصيل 24–48 ساعة في القاهرة الكبرى • 01202152369",brand:"مزارع الأقصى — AL AQSA FARMS",heroH:"مزارع الأقصى — أورجانيك من المزرعة لبيتك",heroSub:"منتجات أورجانيك مجمدة بتغليف محكم وتوصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى.",pills:["أورجانيك 100%","تغذية طبيعية","تغليف مجمد","توصيل 24–48 ساعة"],features:[["أورجانيك","تغذية طبيعية 100%."],["نظافة","تغليف محكم."],["شحن مجمد","حفظ الجودة."],["توصيل سريع","القاهرة الكبرى."]],heroPh:"ارفع al-aqsa-hero.jpg",homeTitle:"أقسام المزرعة",cartTitle:"إتمام الطلب",search:"ابحث داخل القسم...",sort:[["def","الترتيب الافتراضي"],["asc","الأقل سعراً"],["desc","الأعلى سعراً"]],sectionsCount:(n)=>`${n} أقسام`,itemsCount:(n)=>`${n} صنف`,openSection:"دخول القسم",cart:(n,t)=>`السلة (${n}) — ${t} ج.م`,empty:"السلة فارغة",total:"الإجمالي",namePh:"الاسم بالكامل *",phonePh:"رقم الموبايل (010/011/012/015) *",phoneErr:"اكتب رقم موبايل مصري صحيح (11 رقم)",areaPh:"المنطقة *",addrPh:"العنوان بالتفصيل *",payTitle:"طريقة الدفع: الدفع عند الاستلام",payDesc:"يتم تسجيل الطلب فوراً في الشيت وإرسال إشعار للإدارة.",send:"تأكيد الطلب",sending:"جاري تسجيل طلبك...",doneTitle:"شكراً لاختيارك مزارع الأقصى! ✅",doneMsg:`تم استلام طلبك بنجاح وجاري تجهيزه.\nمدة التوصيل: 24 إلى 48 ساعة في القاهرة الكبرى.\nللمتابعة: ${WA_DISPLAY}`,doneWa:`إرسال الملخص على واتساب: ${WA_DISPLAY}`,doneHome:"العودة للرئيسية",add:"+ أضف للسلة",wa:"تواصل واتساب",byReq:"بالطلب",noImg:"بانتظار الصورة",errImg:"ارفع الصورة في جذر المستودع",cur:"ج.م",perKg:"ج.م/كجم",byWeight:"حسب الوزن",alertEmpty:"أضف صنفاً أولاً",alertFields:"أكمل جميع البيانات الأساسية"},
       en:{dir:"ltr",lang:"en",toggle:"عربي",homeBtn:"Home",top:"100% Organic • 24–48h Greater Cairo Delivery • 01202152369",brand:"AL AQSA FARMS — مزارع الأقصى",heroH:"AL AQSA FARMS — Organic From Farm to Home",heroSub:"Sealed frozen organic products delivered within 24–48 hours in Greater Cairo.",pills:["100% Organic","Naturally Fed","Frozen","24–48h Delivery"],features:[["Organic","100% natural feeding."],["Hygienic","Sealed packs."],["Frozen","Freshness kept."],["Fast","Greater Cairo."]],heroPh:"Upload al-aqsa-hero.jpg",homeTitle:"Farm Sections",cartTitle:"Checkout",search:"Search in section...",sort:[["def","Default Sort"],["asc","Price: Low to High"],["desc","Price: High to Low"]],sectionsCount:(n)=>`${n} sections`,itemsCount:(n)=>`${n} items`,openSection:"Open Section",cart:(n,t)=>`Cart (${n}) — ${t} EGP`,empty:"Cart is empty",total:"Total",namePh:"Full Name *",phonePh:"Phone (010/011/012/015) *",phoneErr:"Enter a valid 11-digit Egyptian number",areaPh:"Area *",addrPh:"Detailed Address *",payTitle:"Payment: Cash on Delivery",payDesc:"Order is logged to the sheet immediately and notifies admin.",send:"Confirm Order",sending:"Submitting...",doneTitle:"Thank you for ordering! ✅",doneMsg:`Order received.\nDelivery: 24–48 hours in Greater Cairo.\nFollow up: ${WA_DISPLAY}`,doneWa:`Send summary on WhatsApp: ${WA_DISPLAY}`,doneHome:"Back to Home",add:"+ Add to Cart",wa:"Order on WhatsApp",byReq:"By Request",noImg:"Pending photo",errImg:"Upload to repo root",cur:"EGP",perKg:"EGP/kg",byWeight:"By Weight",alertEmpty:"Add an item first",alertFields:"Complete all required fields"}
-    ];
+    };
+
     const items = [
       {id:1,c:"نعام",n:"كباب حلة نعام (1 كجم)",en:"Ostrich Kabab Halla (1 kg)",p:480,u:"kg",img:g("ostrich-kabab-halla.jpg")},
       {id:2,c:"نعام",n:"موزة نعام (1 كجم)",en:"Ostrich Shank / Moza (1 kg)",p:480,u:"kg",img:g("ostrich-moza.jpg")},
@@ -198,6 +200,7 @@
       {id:31,c:"بالطلب",n:"فخذة نعامة كاملة (15-25 كجم)",en:"Whole Ostrich Leg (15-25 kg)",p:450,u:"kg",s:1,img:g("ostrich-leg.jpg")},
       {id:32,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",en:"Whole Ostrich Drumstick (4-7 kg)",p:450,u:"kg",s:1,img:g("ostrich-drumstick.jpg")}
     ];
+
     let lang="ar", view="home", activeCat=null, cart=[];
 
     function normalizeEgPhone(raw){
