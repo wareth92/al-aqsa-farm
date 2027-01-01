@@ -7,34 +7,36 @@
   <title>مزارع الأقصى | AL AQSA FARMS</title>
   <style>
     :root{
-      --bg:#0b1a12;
-      --bg2:#10251a;
-      --panel:#132b1e;
-      --card:#163122;
-      --gold:#d8a846;
-      --gold2:#f1d38b;
-      --ink:#f4efe2;
-      --muted:#c7bea6;
-      --line:rgba(216,168,70,.34);
+      --bg:#f5f1e6;
+      --bg2:#ebe5d5;
+      --panel:#ffffff;
+      --card:#fcfaf5;
+      --forest:#1b4332;
+      --forest2:#2d6a4f;
+      --gold:#b8862d;
+      --gold-soft:#f3e7c9;
+      --ink:#17251e;
+      --muted:#586b61;
+      --line:rgba(27,67,50,.16);
     }
     *{box-sizing:border-box}
     body{
       margin:0;
       font-family:Tahoma,Arial,sans-serif;
-      background:radial-gradient(circle at top,#173726 0%,var(--bg) 62%);
+      background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
       color:var(--ink);
       min-height:100vh;
     }
     .top{
-      background:#07120c;
-      color:var(--gold2);
+      background:var(--forest);
+      color:#f7f2e6;
       text-align:center;
       padding:9px 12px;
       font-size:12.5px;
-      border-bottom:1px solid var(--line);
+      border-bottom:2px solid var(--gold);
     }
     header{
-      background:rgba(13,31,21,.95);
+      background:rgba(252,250,245,.96);
       border-bottom:1px solid var(--line);
       padding:12px 18px;
       display:flex;
@@ -47,39 +49,39 @@
       z-index:40;
       backdrop-filter:blur(8px);
     }
-    .brand{font-weight:bold;color:var(--gold2);font-size:18px;cursor:pointer;letter-spacing:.3px}
+    .brand{font-weight:bold;color:var(--forest);font-size:18px;cursor:pointer;letter-spacing:.2px}
     .hdr-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .home-btn,.lang-btn{
-      background:transparent;
-      color:var(--gold2);
-      border:1px solid var(--line);
+      background:#fff;
+      color:var(--forest);
+      border:1px solid var(--forest);
       border-radius:9px;
       padding:6px 12px;
       font-weight:bold;
       cursor:pointer;
     }
     .home-btn.active,.home-btn:hover,.lang-btn:hover{
-      background:var(--gold);
-      color:#0b1a12;
-      border-color:var(--gold);
+      background:var(--forest);
+      color:#fff;
     }
     #count{color:var(--muted);font-size:13px;padding:0 4px}
-    .wrap{max-width:1240px;margin:18px auto 92px;padding:0 16px}
+    .wrap{max-width:1240px;margin:18px auto 96px;padding:0 16px}
 
     .hero-banner{
       display:grid;
-      grid-template-columns:minmax(240px,360px) 1fr;
+      grid-template-columns:minmax(240px,350px) 1fr;
       gap:18px;
       align-items:center;
-      background:linear-gradient(135deg,#132c1f 0%,#0c1d14 100%);
-      border:1px solid var(--gold);
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-top:4px solid var(--gold);
       border-radius:18px;
-      padding:16px;
+      padding:18px;
       margin-bottom:20px;
-      box-shadow:0 12px 28px rgba(0,0,0,.35);
+      box-shadow:0 10px 26px rgba(27,67,50,.08);
     }
     .hero-img-box{
-      background:#07120c;
+      background:#f0ece0;
       border:1px solid var(--line);
       border-radius:14px;
       padding:8px;
@@ -98,13 +100,13 @@
       display:block;
       cursor:zoom-in;
     }
-    .hero-copy h1{margin:0 0 8px;color:var(--gold2);font-size:24px}
+    .hero-copy h1{margin:0 0 8px;color:var(--forest);font-size:24px}
     .hero-copy p{margin:0 0 12px;color:var(--muted);line-height:1.7;font-size:14px}
     .hero-pills{display:flex;flex-wrap:wrap;gap:8px}
     .pill{
-      background:rgba(216,168,70,.12);
-      border:1px solid var(--line);
-      color:var(--gold2);
+      background:var(--gold-soft);
+      border:1px solid rgba(184,134,45,.38);
+      color:var(--forest);
       padding:5px 11px;
       border-radius:999px;
       font-size:12px;
@@ -118,64 +120,73 @@
       margin-bottom:20px;
     }
     .feat{
-      background:linear-gradient(180deg,#153022 0%,#0e2117 100%);
+      background:var(--panel);
       border:1px solid var(--line);
       border-radius:14px;
       padding:13px 14px;
+      box-shadow:0 4px 14px rgba(27,67,50,.05);
     }
-    .feat strong{display:block;color:var(--gold2);font-size:14px;margin-bottom:4px}
+    .feat strong{display:block;color:var(--forest);font-size:14px;margin-bottom:4px}
     .feat small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
 
     .page-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-    .page-title{margin:0;font-size:20px;color:var(--gold2)}
+    .page-title{margin:0;font-size:20px;color:var(--forest)}
     .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
     input,select{
       padding:11px 12px;
-      border:1px solid var(--line);
+      border:1px solid rgba(27,67,50,.28);
       border-radius:10px;
-      background:#0e2217;
+      background:#fff;
       color:var(--ink);
       font-family:inherit;
       font-size:14px;
     }
-    input::placeholder{color:#9aa396}
-    select option{background:#0e2217;color:var(--ink)}
+    input::placeholder{color:#7c8b83}
 
     .sections-menu{
       display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
-      gap:14px;
+      grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+      gap:16px;
     }
     .sec-card{
       position:relative;
-      background:linear-gradient(180deg,#183626 0%,#10251a 100%);
+      background:var(--panel);
       border:1px solid var(--line);
       border-radius:16px;
-      padding:18px;
+      padding:14px;
       display:flex;
       flex-direction:column;
       gap:10px;
       cursor:pointer;
       transition:transform .16s,border-color .16s,box-shadow .16s;
       overflow:hidden;
-    }
-    .sec-card::before{
-      content:"";
-      position:absolute;
-      top:0;inset-inline:0;height:3px;
-      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+      box-shadow:0 6px 18px rgba(27,67,50,.06);
     }
     .sec-card:hover{
       transform:translateY(-3px);
       border-color:var(--gold);
-      box-shadow:0 10px 24px rgba(0,0,0,.35);
+      box-shadow:0 12px 26px rgba(27,67,50,.12);
+    }
+    .sec-gallery{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:6px;
+    }
+    .sec-gallery img{
+      width:100%;
+      aspect-ratio:4/3;
+      object-fit:cover;
+      border-radius:9px;
+      background:#ece7d9;
+      border:1px solid var(--line);
+      display:block;
     }
     .sec-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .sec-name{font-size:18px;font-weight:bold;color:var(--gold2)}
+    .sec-name{font-size:18px;font-weight:bold;color:var(--forest)}
     .sec-badge{
-      background:rgba(216,168,70,.16);
-      color:var(--gold2);
-      border:1px solid var(--line);
+      background:var(--gold-soft);
+      color:var(--forest);
+      border:1px solid rgba(184,134,45,.35);
       border-radius:999px;
       padding:3px 10px;
       font-size:12px;
@@ -197,18 +208,18 @@
 
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
     .card{
-      background:var(--card);
+      background:var(--panel);
       border:1px solid var(--line);
       border-radius:16px;
       overflow:hidden;
       display:flex;
       flex-direction:column;
-      box-shadow:0 6px 18px rgba(0,0,0,.25);
+      box-shadow:0 6px 18px rgba(27,67,50,.07);
     }
     .img-box{
       position:relative;
       aspect-ratio:4/3;
-      background:#09160f;
+      background:#f2eee3;
       display:flex;
       align-items:center;
       justify-content:center;
@@ -223,10 +234,26 @@
       display:block;
       cursor:zoom-in;
     }
+    .thumbs{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:6px;
+      padding:0 10px;
+    }
+    .thumbs img{
+      width:100%;
+      height:52px;
+      object-fit:cover;
+      border-radius:7px;
+      border:1px solid var(--line);
+      cursor:pointer;
+      opacity:.82;
+    }
+    .thumbs img.active{border-color:var(--gold);opacity:1}
     .ph{font-size:12px;color:var(--muted);padding:12px;text-align:center}
     .nav{
       position:absolute;top:50%;transform:translateY(-50%);
-      background:rgba(7,18,12,.78);color:var(--gold2);
+      background:rgba(255,255,255,.92);color:var(--forest);
       border:1px solid var(--line);width:30px;height:30px;border-radius:50%;
       cursor:pointer;font-weight:bold;
     }
@@ -234,78 +261,64 @@
     html[dir="ltr"] .prev{left:8px}  html[dir="ltr"] .next{right:8px}
     .tag{
       position:absolute;top:8px;font-size:11px;
-      background:#0d2217;color:var(--gold2);border:1px solid var(--line);
+      background:#fff;color:var(--forest);border:1px solid var(--line);
       padding:4px 10px;border-radius:999px;font-weight:bold;
     }
     html[dir="rtl"] .tag{right:8px} html[dir="ltr"] .tag{left:8px}
-    .special{background:var(--gold);color:#0b1a12;border-color:var(--gold)}
+    .special{background:var(--gold);color:#fff;border-color:var(--gold)}
     .body{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}
     .title{color:var(--ink);font-size:15px}
-    .price{font-weight:bold;color:var(--gold2);font-size:16px;margin-top:auto}
+    .price{font-weight:bold;color:var(--forest2);font-size:16px;margin-top:auto}
     button,a.btn{border:0;border-radius:10px;padding:11px 13px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
-    .add{background:var(--gold);color:#0b1a12}
+    .add{background:var(--forest);color:#fff}
+    .add:hover{background:var(--forest2)}
     .wa{background:#128c7e;color:#fff;display:block}
-    .sub-btn{background:var(--gold);color:#0b1a12;width:100%;font-size:15px}
+    .sub-btn{background:var(--forest);color:#fff;width:100%;font-size:15px}
+    .sub-btn:hover{background:var(--forest2)}
     .sub-btn:disabled{opacity:.6;cursor:wait}
 
-    .choice-box,.pay-box{
-      background:#0e2217;
-      border:1px solid var(--line);
+    .pay-box{
+      background:#f7f4eb;
+      border:1px solid rgba(184,134,45,.42);
       border-radius:12px;
       padding:12px;
       margin-bottom:12px;
     }
-    .pay-box strong{color:var(--gold2);font-size:14px;display:block;margin-bottom:5px}
-    .pay-box small{color:var(--muted);font-size:12.5px;line-height:1.6;display:block}
-    .copy-row{
-      display:flex;justify-content:space-between;align-items:center;gap:8px;
-      margin-top:8px;background:#07120c;border:1px dashed var(--gold);border-radius:8px;padding:8px 10px;
-    }
-    .copy-row span{color:var(--gold2);font-weight:bold;font-size:14px;direction:ltr}
-    .copy-btn{background:var(--gold);color:#0b1a12;padding:5px 10px;border-radius:6px;font-size:12px}
-
-    .choice-title{font-size:13px;color:var(--gold2);font-weight:bold;margin-bottom:8px}
-    .choice-opt{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      padding:7px 4px;
-      cursor:pointer;
-      font-size:13.5px;
-      color:var(--ink);
-    }
-    .choice-opt input{width:auto;margin:0}
+    .pay-box strong{color:var(--forest);font-size:14px;display:block;margin-bottom:4px}
+    .pay-box small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
 
     .cart-page{
-      background:var(--card);
-      border:1px solid var(--gold);
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-top:4px solid var(--gold);
       border-radius:16px;
       padding:20px;
       max-width:640px;
+      box-shadow:0 8px 24px rgba(27,67,50,.08);
     }
     .crow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
     .qty{display:inline-flex;align-items:center;gap:6px}
-    .qty button{padding:4px 10px;background:#0d2217;color:var(--gold2);border:1px solid var(--line)}
+    .qty button{padding:4px 10px;background:var(--gold-soft);color:var(--forest);border:1px solid var(--line)}
     .ok-box{
-      background:#0d2619;
-      border:1px solid var(--gold);
+      background:#f2f8f4;
+      border:1px solid var(--forest2);
       border-radius:14px;
       padding:18px;
       margin-top:10px;
       text-align:center;
     }
-    .ok-box h3{margin:0 0 8px;color:var(--gold2)}
+    .ok-box h3{margin:0 0 8px;color:var(--forest)}
     .ok-box p{margin:0 0 12px;color:var(--muted);line-height:1.6;font-size:13.5px;white-space:pre-line}
     .cart{
       position:fixed;bottom:16px;
-      background:var(--gold);color:#0b1a12;border:2px solid var(--gold2);
+      background:var(--forest);color:#fff;border:2px solid var(--gold);
       padding:12px 18px;border-radius:999px;z-index:50;cursor:pointer;
-      font-weight:bold;box-shadow:0 8px 22px rgba(0,0,0,.45);
+      font-weight:bold;box-shadow:0 8px 22px rgba(27,67,50,.28);
     }
     html[dir="rtl"] .cart{left:16px} html[dir="ltr"] .cart{right:16px}
-    .lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:16px;z-index:99}
+    .lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:16px;z-index:99}
     .lb.open{display:flex}
-    .lb img{max-width:94vw;max-height:86vh;object-fit:contain;border-radius:12px;border:2px solid var(--gold)}
+    .lb img{max-width:94vw;max-height:86vh;object-fit:contain;border-radius:12px;border:3px solid var(--gold)}
 
     @media (max-width:720px){
       .hero-banner{grid-template-columns:1fr}
@@ -373,22 +386,6 @@
           <div class="pay-box">
             <strong id="payTitle"></strong>
             <small id="payDesc"></small>
-            <div class="copy-row">
-              <span id="instaHandle"></span>
-              <button type="button" class="copy-btn" onclick="copyInsta()" id="copyInstaBtn"></button>
-            </div>
-          </div>
-
-          <div class="choice-box">
-            <div class="choice-title" id="channelTitle"></div>
-            <label class="choice-opt">
-              <input type="radio" name="orderChannel" value="whatsapp" checked />
-              <span id="optWa"></span>
-            </label>
-            <label class="choice-opt">
-              <input type="radio" name="orderChannel" value="sheet" />
-              <span id="optSheet"></span>
-            </label>
           </div>
 
           <button class="sub-btn" onclick="sendOrder()" id="sendBtn"></button>
@@ -408,18 +405,37 @@
 
   <script>
     const WA = "201202152369";
-    const INSTAPAY_HANDLE = "01202152369"; // غيّر ده لرقم/عنوان InstaPay بتاعك لو مختلف
     const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec";
-    const VER = "v5.2";
+    const VER = "v5.3";
     const TTL_MS = 15 * 60 * 1000;
     const HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
 
     const SECTIONS = [
-      { key: "نعام", slug: "ostrich", tagAr: "01", tagEn: "01", ar: "نعام", en: "Ostrich", descAr: "قطع نعام أورجانيك نيئة ومجمدة، مصنعات نعام (كفتة، برجر، سجق، سوسيس، حواوشي)، كبدة، قوانص، دهن خام وبيض", descEn: "Organic frozen ostrich cuts, ostrich processed items (kofta, burger, sogoq, sausage, hawawshi), liver, gizzards, fat & eggs" },
-      { key: "دواجن", slug: "poultry", tagAr: "02", tagEn: "02", ar: "دواجن", en: "Poultry", descAr: "تغذية طبيعية — متبل وسادة، دبابيس، أجنحة وكامل", descEn: "Naturally fed — marinated & plain cuts, drumsticks, wings & whole" },
-      { key: "خيرات المزرعة", slug: "farm", tagAr: "03", tagEn: "03", ar: "زبدة وعسل وزيت", en: "Butter, Honey & Oil", descAr: "زبدة بلدي، زيت زيتون بكر، عسل سدر جبلي أصلي", descEn: "Baladi butter, olive oil & mountain sidr honey" },
-      { key: "بالطلب", slug: "request", tagAr: "04", tagEn: "04", ar: "بالطلب (واتساب)", en: "By Request (WhatsApp)", descAr: "لحم غزال، خراف برقي، فخذة ودبوس نعام كامل", descEn: "Gazelle meat, Barki sheep, whole leg & drumstick" }
+      {
+        key: "نعام", slug: "ostrich", tagAr: "01", tagEn: "01", ar: "نعام", en: "Ostrich",
+        descAr: "قطع نعام أورجانيك نيئة ومجمدة، مصنعات نعام (كفتة، برجر، سجق، سوسيس، حواوشي)، كبدة، قوانص، دهن خام وبيض",
+        descEn: "Organic frozen ostrich cuts, ostrich processed items (kofta, burger, sogoq, sausage, hawawshi), liver, gizzards, fat & eggs",
+        preview: [g("ostrich-steak.jpg"), g("ostrich-kofta-2.jpg"), g("ostrich-burger.jpg")]
+      },
+      {
+        key: "دواجن", slug: "poultry", tagAr: "02", tagEn: "02", ar: "دواجن", en: "Poultry",
+        descAr: "تغذية طبيعية — متبل وسادة، دبابيس، أجنحة وكامل",
+        descEn: "Naturally fed — marinated & plain cuts, drumsticks, wings & whole",
+        preview: [g("chicken-pane-marinated.jpg"), g("chicken-drumsticks.jpg"), g("chicken-whole.jpg")]
+      },
+      {
+        key: "خيرات المزرعة", slug: "farm", tagAr: "03", tagEn: "03", ar: "زبدة وعسل وزيت", en: "Butter, Honey & Oil",
+        descAr: "زبدة بلدي، زيت زيتون بكر، عسل سدر جبلي أصلي",
+        descEn: "Baladi butter, olive oil & mountain sidr honey",
+        preview: [g("baladi-butter.jpg"), g("olive-oil.jpg"), g("sidr-honey.jpg")]
+      },
+      {
+        key: "بالطلب", slug: "request", tagAr: "04", tagEn: "04", ar: "بالطلب (واتساب)", en: "By Request (WhatsApp)",
+        descAr: "لحم غزال، خراف برقي، فخذة ودبوس نعام كامل",
+        descEn: "Gazelle meat, Barki sheep, whole leg & drumstick",
+        preview: [g("venison-meat.jpg"), g("barki-sheep.jpg"), g("ostrich-leg.jpg")]
+      }
     ];
 
     const UI = {
@@ -446,22 +462,18 @@
         namePh: "الاسم بالكامل *", phonePh: "رقم الموبايل *",
         areaPh: "المنطقة (مثال: التجمع / مدينتي / الشروق / العبور) *",
         addrPh: "العنوان بالتفصيل *",
-        payTitle: "طريقة الدفع: InstaPay (إنستاباي)",
-        payDesc: "حوّل إجمالي الطلب عبر InstaPay على الرقم/العنوان التالي، وبعدها ابعت سكرين شوت التحويل على واتساب مع رقم الطلب لتأكيد الشحن فوراً:",
-        copy: "نسخ", copied: "تم النسخ ✓",
-        channelTitle: "طريقة إرسال الطلب (في الحالتين يُسجل في الشيت):",
-        optWa: "تسجيل في الشيت + فتح واتساب بالرسالة جاهزة (تقدر تعدّل فيها)",
-        optSheet: "تسجيل الطلب في الشيت فقط",
-        send: "تأكيد الطلب", sending: "جاري تسجيل الطلب...",
+        payTitle: "طريقة الدفع: الدفع عند الاستلام (Cash on Delivery)",
+        payDesc: "عند تأكيد الطلب يتم تسجيله في الشيت وفتح واتساب تلقائياً لإرسال الطلب وتأكيد التوصيل.",
+        send: "تأكيد الطلب", sending: "جاري تسجيل الطلب وفتح واتساب...",
         doneTitle: "تم تسجيل طلبك بنجاح ✅",
-        doneMsg: (id, openedWa) => `رقم الطلب: ${id}\nتم تسجيل الطلب في الشيت وهنتواصل معاك لتأكيد التوصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى.\nمن فضلك أرسل صورة تحويل InstaPay على واتساب لتأكيد التجهيز.${openedWa ? "\nتم فتح واتساب بنسخة الطلب." : ""}`,
-        doneWa: "فتح واتساب لإرسال الطلب / صورة التحويل", doneHome: "العودة للرئيسية",
+        doneMsg: (id) => `رقم الطلب: ${id}\nتم تسجيل الطلب في الشيت وفتح واتساب لإرسال الطلب تلقائياً. التوصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى.`,
+        doneWa: "فتح واتساب مرة أخرى", doneHome: "العودة للرئيسية",
         add: "+ أضف للسلة", wa: "تواصل واتساب", byReq: "بالطلب",
         noImg: "بانتظار رفع صورة الصنف", errImg: "ارفع الصورة بنفس الاسم في جذر المستودع",
         cur: "ج.م", perKg: "ج.م/كجم", byWeight: "حسب الوزن",
         alertEmpty: "أضف صنفاً أولاً", alertFields: "أكمل الاسم والموبايل والمنطقة والعنوان (كلهم أساسيين)",
         waPrefix: (id, n, ph, ar, ad, lines, tot) =>
-          `طلب جديد - مزارع الأقصى\nرقم الطلب: ${id}\nالاسم: ${n}\nالموبايل: ${ph}\nالمنطقة: ${ar}\nالعنوان: ${ad}\nالدفع: InstaPay\n${lines}\nالإجمالي: ${tot} ج.م\n(سأرسل صورة تحويل InstaPay الآن)`
+          `طلب جديد - مزارع الأقصى\nرقم الطلب: ${id}\nالاسم: ${n}\nالموبايل: ${ph}\nالمنطقة: ${ar}\nالعنوان: ${ad}\nالدفع: عند الاستلام\n${lines}\nالإجمالي: ${tot} ج.م`
       },
       en: {
         dir: "ltr", lang: "en", toggle: "عربي", homeBtn: "Home",
@@ -486,63 +498,58 @@
         namePh: "Full Name *", phonePh: "Phone *",
         areaPh: "Area (e.g. Tagamoa / Madinaty / Shorouk / Obour) *",
         addrPh: "Detailed Address *",
-        payTitle: "Payment Method: InstaPay",
-        payDesc: "Transfer the order total via InstaPay to the number/address below, then send the transfer screenshot on WhatsApp with your Order ID:",
-        copy: "Copy", copied: "Copied ✓",
-        channelTitle: "Order Delivery Option (Both log to Sheet):",
-        optWa: "Log to Sheet + Open WhatsApp with ready message (editable)",
-        optSheet: "Log order to Sheet only",
-        send: "Confirm Order", sending: "Saving order...",
+        payTitle: "Payment Method: Cash on Delivery",
+        payDesc: "Confirming logs your order to the Sheet and opens WhatsApp automatically to send it.",
+        send: "Confirm Order", sending: "Saving & opening WhatsApp...",
         doneTitle: "Order Confirmed ✅",
-        doneMsg: (id, openedWa) => `Order ID: ${id}\nYour order has been logged to the Sheet. We will confirm delivery within 24–48 hours in Greater Cairo.\nPlease send your InstaPay screenshot on WhatsApp to confirm processing.${openedWa ? "\nWhatsApp opened with your order summary." : ""}`,
-        doneWa: "Open WhatsApp Copy / Payment Proof", doneHome: "Back to Home",
+        doneMsg: (id) => `Order ID: ${id}\nYour order has been logged to the Sheet and WhatsApp opened automatically. Delivery in 24–48h across Greater Cairo.`,
+        doneWa: "Open WhatsApp Again", doneHome: "Back to Home",
         add: "+ Add to Cart", wa: "Order on WhatsApp", byReq: "By Request",
         noImg: "Product photo pending upload", errImg: "Upload matching file to repo root",
         cur: "EGP", perKg: "EGP/kg", byWeight: "By Weight",
         alertEmpty: "Add at least one item first", alertFields: "Please enter name, phone, area, and address (all required)",
         waPrefix: (id, n, ph, ar, ad, lines, tot) =>
-          `New Order - Al Aqsa Farms\nOrder ID: ${id}\nName: ${n}\nPhone: ${ph}\nArea: ${ar}\nAddress: ${ad}\nPayment: InstaPay\n${lines}\nTotal: ${tot} EGP\n(I will send the InstaPay screenshot now)`
+          `New Order - Al Aqsa Farms\nOrder ID: ${id}\nName: ${n}\nPhone: ${ph}\nArea: ${ar}\nAddress: ${ad}\nPayment: Cash on Delivery\n${lines}\nTotal: ${tot} EGP`
       }
     };
 
     const items = [
-      {id:1,c:"نعام",n:"كباب حلة نعام (1 كجم)",en:"Ostrich Kabab Halla (1 kg)",p:480,u:"kg",imgs:[g("ostrich-kabab-halla.jpg")]},
-      {id:2,c:"نعام",n:"موزة نعام (1 كجم)",en:"Ostrich Shank / Moza (1 kg)",p:480,u:"kg",imgs:[g("ostrich-moza.jpg")]},
-      {id:3,c:"نعام",n:"ستيك نعام (1 كجم)",en:"Ostrich Steak (1 kg)",p:520,u:"kg",imgs:[g("ostrich-steak.jpg")]},
-      {id:4,c:"نعام",n:"شيش طاووق نعام (1 كجم)",en:"Ostrich Shish Tawook (1 kg)",p:450,u:"kg",imgs:[g("ostrich-shish.jpg")]},
-      {id:5,c:"نعام",n:"كبدة نعام (1 كجم)",en:"Ostrich Liver (1 kg)",p:450,u:"kg",imgs:[g("ostrich-liver.jpg")]},
-      {id:6,c:"نعام",n:"عكاوي نعام (1 كجم)",en:"Ostrich Neck / Akawi (1 kg)",p:350,u:"kg",imgs:[g("ostrich-akawi.jpg")]},
-      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",en:"Ostrich Gizzards (1 kg)",p:350,u:"kg",imgs:[g("ostrich-gizzards.jpg")]},
-      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",en:"Raw Ostrich Fat (250 ml)",p:200,u:"unit",imgs:[g("ostrich-fat.jpg")]},
-      {id:9,c:"نعام",n:"بيضة النعام كاملة",en:"Whole Ostrich Egg",p:200,u:"unit",imgs:[g("ostrich-egg.jpg")]},
+      {id:1,c:"نعام",n:"كباب حلة نعام (1 كجم)",en:"Ostrich Kabab Halla (1 kg)",p:480,u:"kg",imgs:[g("ostrich-kabab-halla.jpg"),g("ostrich-steak.jpg"),g("ostrich-moza.jpg")]},
+      {id:2,c:"نعام",n:"موزة نعام (1 كجم)",en:"Ostrich Shank / Moza (1 kg)",p:480,u:"kg",imgs:[g("ostrich-moza.jpg"),g("ostrich-steak.jpg"),g("ostrich-kabab-halla.jpg")]},
+      {id:3,c:"نعام",n:"ستيك نعام (1 كجم)",en:"Ostrich Steak (1 kg)",p:520,u:"kg",imgs:[g("ostrich-steak.jpg"),g("ostrich-moza.jpg"),g("ostrich-kabab-halla.jpg")]},
+      {id:4,c:"نعام",n:"شيش طاووق نعام (1 كجم)",en:"Ostrich Shish Tawook (1 kg)",p:450,u:"kg",imgs:[g("ostrich-shish.jpg"),g("ostrich-steak.jpg"),g("ostrich-kofta-2.jpg")]},
+      {id:5,c:"نعام",n:"كبدة نعام (1 كجم)",en:"Ostrich Liver (1 kg)",p:450,u:"kg",imgs:[g("ostrich-liver.jpg"),g("ostrich-gizzards.jpg"),g("ostrich-steak.jpg")]},
+      {id:6,c:"نعام",n:"عكاوي نعام (1 كجم)",en:"Ostrich Neck / Akawi (1 kg)",p:350,u:"kg",imgs:[g("ostrich-akawi.jpg"),g("ostrich-moza.jpg"),g("ostrich-fat.jpg")]},
+      {id:7,c:"نعام",n:"قوانص نعام (1 كجم)",en:"Ostrich Gizzards (1 kg)",p:350,u:"kg",imgs:[g("ostrich-gizzards.jpg"),g("ostrich-liver.jpg"),g("ostrich-steak.jpg")]},
+      {id:8,c:"نعام",n:"دهن نعام خام (250 مل)",en:"Raw Ostrich Fat (250 ml)",p:200,u:"unit",imgs:[g("ostrich-fat.jpg"),g("ostrich-egg.jpg"),g("ostrich-steak.jpg")]},
+      {id:9,c:"نعام",n:"بيضة النعام كاملة",en:"Whole Ostrich Egg",p:200,u:"unit",imgs:[g("ostrich-egg.jpg"),g("ostrich-fat.jpg"),g("ostrich-steak.jpg")]},
+      {id:10,c:"نعام",n:"كفتة نعام (1 كجم)",en:"Ostrich Kofta (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta-2.jpg"),g("ostrich-kofta-ready.jpg"),g("ostrich-kofta.jpg")]},
+      {id:11,c:"نعام",n:"برجر نعام (1 كجم)",en:"Ostrich Burger (1 kg)",p:350,u:"kg",imgs:[g("ostrich-burger.jpg"),g("ostrich-kofta.jpg"),g("ostrich-sogoq.jpg")]},
+      {id:12,c:"نعام",n:"سجق نعام (1 كجم)",en:"Ostrich Sausage / Sogoq (1 kg)",p:350,u:"kg",imgs:[g("ostrich-sogoq.jpg"),g("ostrich-sausage.jpg"),g("ostrich-burger.jpg")]},
+      {id:13,c:"نعام",n:"سوسيس نعام (1 كجم)",en:"Ostrich Frankfurters (1 kg)",p:350,u:"kg",imgs:[g("ostrich-sausage.jpg"),g("ostrich-sogoq.jpg"),g("ostrich-hawawshi.jpg")]},
+      {id:14,c:"نعام",n:"حواوشي نعام (1 كجم)",en:"Ostrich Hawawshi Meat (1 kg)",p:350,u:"kg",imgs:[g("ostrich-hawawshi.jpg"),g("ostrich-burger.jpg"),g("ostrich-kofta-2.jpg")]},
 
-      {id:10,c:"نعام",n:"كفتة نعام (1 كجم)",en:"Ostrich Kofta (1 kg)",p:350,u:"kg",imgs:[g("ostrich-kofta-2.jpg"),g("ostrich-kofta-ready.jpg")]},
-      {id:11,c:"نعام",n:"برجر نعام (1 كجم)",en:"Ostrich Burger (1 kg)",p:350,u:"kg",imgs:[g("ostrich-burger.jpg"),g("ostrich-kofta.jpg")]},
-      {id:12,c:"نعام",n:"سجق نعام (1 كجم)",en:"Ostrich Sausage / Sogoq (1 kg)",p:350,u:"kg",imgs:[g("ostrich-sogoq.jpg")]},
-      {id:13,c:"نعام",n:"سوسيس نعام (1 كجم)",en:"Ostrich Frankfurters (1 kg)",p:350,u:"kg",imgs:[g("ostrich-sausage.jpg")]},
-      {id:14,c:"نعام",n:"حواوشي نعام (1 كجم)",en:"Ostrich Hawawshi Meat (1 kg)",p:350,u:"kg",imgs:[g("ostrich-hawawshi.jpg")]},
+      {id:15,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",en:"Marinated Chicken Pane (1 kg)",p:220,u:"kg",imgs:[g("chicken-pane-marinated.jpg"),g("chicken-pane.jpg"),g("chicken-strips-spicy.jpg")]},
+      {id:16,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",en:"Plain Chicken Pane (1 kg)",p:200,u:"kg",imgs:[g("chicken-pane.jpg"),g("chicken-pane-marinated.jpg"),g("chicken-strips-plain.jpg")]},
+      {id:17,c:"دواجن",n:"ستربس دجاج متبل (1 كجم)",en:"Marinated Chicken Strips (1 kg)",p:220,u:"kg",imgs:[g("chicken-strips-spicy.jpg"),g("chicken-strips-plain.jpg"),g("chicken-shish.jpg")]},
+      {id:18,c:"دواجن",n:"ستربس دجاج سادة (1 كجم)",en:"Plain Chicken Strips (1 kg)",p:200,u:"kg",imgs:[g("chicken-strips-plain.jpg"),g("chicken-strips-spicy.jpg"),g("chicken-pane.jpg")]},
+      {id:19,c:"دواجن",n:"شيش طاووق دجاج متبل (1 كجم)",en:"Marinated Chicken Shish (1 kg)",p:210,u:"kg",imgs:[g("chicken-shish.jpg"),g("chicken-drumsticks.jpg"),g("chicken-wings.jpg")]},
+      {id:20,c:"دواجن",n:"دبابيس دجاج متبلة (1 كجم)",en:"Marinated Drumsticks (1 kg)",p:120,u:"kg",imgs:[g("chicken-drumsticks.jpg"),g("chicken-drumsticks-plain.jpg"),g("chicken-wings.jpg")]},
+      {id:33,c:"دواجن",n:"دبابيس دجاج سادة (1 كجم)",en:"Plain Drumsticks (1 kg)",p:110,u:"kg",imgs:[g("chicken-drumsticks-plain.jpg"),g("chicken-drumsticks.jpg"),g("chicken-thighs-plain.jpg")]},
+      {id:21,c:"دواجن",n:"تشيكن وينجز / أجنحة (1 كجم)",en:"Chicken Wings (1 kg)",p:100,u:"kg",imgs:[g("chicken-wings.jpg"),g("chicken-wings-2.jpg"),g("chicken-drumsticks.jpg")]},
+      {id:22,c:"دواجن",n:"فراخ جاهزة للشوي متبلة",en:"Marinated Whole Grill Chicken",p:150,u:"unit",imgs:[g("chicken-grill-marinated.jpg"),g("chicken-whole.jpg"),g("chicken-shish.jpg")]},
+      {id:23,c:"دواجن",n:"فرخة كاملة صافي",en:"Whole Cleaned Chicken",p:140,u:"unit",imgs:[g("chicken-whole.jpg"),g("chicken-grill-marinated.jpg"),g("chicken-thighs-plain.jpg")]},
+      {id:24,c:"دواجن",n:"أوراك دجاج سادة (1 كجم)",en:"Plain Chicken Thighs (1 kg)",p:110,u:"kg",imgs:[g("chicken-thighs-plain.jpg"),g("chicken-drumsticks-plain.jpg"),g("chicken-whole.jpg")]},
+      {id:25,c:"دواجن",n:"كبد وقوانص فراخ (1 كجم)",en:"Chicken Liver & Gizzards (1 kg)",p:100,u:"kg",imgs:[g("chicken-liver-gizzard.jpg"),g("chicken-whole.jpg"),g("chicken-pane.jpg")]},
 
-      {id:15,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",en:"Marinated Chicken Pane (1 kg)",p:220,u:"kg",imgs:[g("chicken-pane-marinated.jpg")]},
-      {id:16,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",en:"Plain Chicken Pane (1 kg)",p:200,u:"kg",imgs:[g("chicken-pane.jpg")]},
-      {id:17,c:"دواجن",n:"ستربس دجاج متبل (1 كجم)",en:"Marinated Chicken Strips (1 kg)",p:220,u:"kg",imgs:[g("chicken-strips-spicy.jpg")]},
-      {id:18,c:"دواجن",n:"ستربس دجاج سادة (1 كجم)",en:"Plain Chicken Strips (1 kg)",p:200,u:"kg",imgs:[g("chicken-strips-plain.jpg")]},
-      {id:19,c:"دواجن",n:"شيش طاووق دجاج متبل (1 كجم)",en:"Marinated Chicken Shish (1 kg)",p:210,u:"kg",imgs:[g("chicken-shish.jpg")]},
-      {id:20,c:"دواجن",n:"دبابيس دجاج متبلة (1 كجم)",en:"Marinated Drumsticks (1 kg)",p:120,u:"kg",imgs:[g("chicken-drumsticks.jpg")]},
-      {id:33,c:"دواجن",n:"دبابيس دجاج سادة (1 كجم)",en:"Plain Drumsticks (1 kg)",p:110,u:"kg",imgs:[g("chicken-drumsticks-plain.jpg")]},
-      {id:21,c:"دواجن",n:"تشيكن وينجز / أجنحة (1 كجم)",en:"Chicken Wings (1 kg)",p:100,u:"kg",imgs:[g("chicken-wings.jpg"),g("chicken-wings-2.jpg")]},
-      {id:22,c:"دواجن",n:"فراخ جاهزة للشوي متبلة",en:"Marinated Whole Grill Chicken",p:150,u:"unit",imgs:[g("chicken-grill-marinated.jpg")]},
-      {id:23,c:"دواجن",n:"فرخة كاملة صافي",en:"Whole Cleaned Chicken",p:140,u:"unit",imgs:[g("chicken-whole.jpg")]},
-      {id:24,c:"دواجن",n:"أوراك دجاج سادة (1 كجم)",en:"Plain Chicken Thighs (1 kg)",p:110,u:"kg",imgs:[g("chicken-thighs-plain.jpg")]},
-      {id:25,c:"دواجن",n:"كبد وقوانص فراخ (1 كجم)",en:"Chicken Liver & Gizzards (1 kg)",p:100,u:"kg",imgs:[g("chicken-liver-gizzard.jpg")]},
+      {id:26,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",en:"Baladi Farm Butter (1 kg)",p:450,u:"kg",imgs:[g("baladi-butter.jpg"),g("olive-oil.jpg"),g("sidr-honey.jpg")]},
+      {id:27,c:"خيرات المزرعة",n:"زيت زيتون (500 مل)",en:"Olive Oil (500 ml)",p:300,u:"unit",imgs:[g("olive-oil.jpg"),g("baladi-butter.jpg"),g("sidr-honey.jpg")]},
+      {id:28,c:"خيرات المزرعة",n:"عسل سدر جبلي أصلي (1 كجم)",en:"Mountain Sidr Honey (1 kg)",p:1000,u:"kg",imgs:[g("sidr-honey.jpg"),g("baladi-butter.jpg"),g("olive-oil.jpg")]},
 
-      {id:26,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",en:"Baladi Farm Butter (1 kg)",p:450,u:"kg",imgs:[g("baladi-butter.jpg")]},
-      {id:27,c:"خيرات المزرعة",n:"زيت زيتون (500 مل)",en:"Olive Oil (500 ml)",p:300,u:"unit",imgs:[g("olive-oil.jpg")]},
-      {id:28,c:"خيرات المزرعة",n:"عسل سدر جبلي أصلي (1 كجم)",en:"Mountain Sidr Honey (1 kg)",p:1000,u:"kg",imgs:[g("sidr-honey.jpg")]},
-
-      {id:29,c:"بالطلب",n:"لحم غزال (بالطلب)",en:"Gazelle Meat (By Request)",p:1800,u:"kg",s:1,imgs:[g("venison-meat.jpg")]},
-      {id:30,c:"بالطلب",n:"خراف برقي كاملة (صاحي/مدبوح)",en:"Whole Barki Sheep (Live/Slaughtered)",p:0,u:"weight",s:1,imgs:[g("barki-sheep.jpg")]},
-      {id:31,c:"بالطلب",n:"فخذة نعامة كاملة (15-25 كجم)",en:"Whole Ostrich Leg (15-25 kg)",p:450,u:"kg",s:1,imgs:[g("ostrich-leg.jpg")]},
-      {id:32,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",en:"Whole Ostrich Drumstick (4-7 kg)",p:450,u:"kg",s:1,imgs:[g("ostrich-drumstick.jpg")]}
+      {id:29,c:"بالطلب",n:"لحم غزال (بالطلب)",en:"Gazelle Meat (By Request)",p:1800,u:"kg",s:1,imgs:[g("venison-meat.jpg"),g("barki-sheep.jpg"),g("ostrich-leg.jpg")]},
+      {id:30,c:"بالطلب",n:"خراف برقي كاملة (صاحي/مدبوح)",en:"Whole Barki Sheep (Live/Slaughtered)",p:0,u:"weight",s:1,imgs:[g("barki-sheep.jpg"),g("venison-meat.jpg"),g("ostrich-drumstick.jpg")]},
+      {id:31,c:"بالطلب",n:"فخذة نعامة كاملة (15-25 كجم)",en:"Whole Ostrich Leg (15-25 kg)",p:450,u:"kg",s:1,imgs:[g("ostrich-leg.jpg"),g("ostrich-drumstick.jpg"),g("barki-sheep.jpg")]},
+      {id:32,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",en:"Whole Ostrich Drumstick (4-7 kg)",p:450,u:"kg",s:1,imgs:[g("ostrich-drumstick.jpg"),g("ostrich-leg.jpg"),g("venison-meat.jpg")]}
     ];
 
     let lang="ar", view="home", activeCat=null, cart=[], idx={};
@@ -584,12 +591,6 @@
       window.scrollTo({top:0,behavior:"smooth"});
     }
     function toggleLang(){ lang = lang==="ar"?"en":"ar"; saveSession(); render(); }
-    function copyInsta(){
-      const t = UI[lang];
-      navigator.clipboard?.writeText(INSTAPAY_HANDLE).catch(()=>{});
-      copyInstaBtn.textContent = t.copied;
-      setTimeout(()=>{ copyInstaBtn.textContent = t.copy; }, 1600);
-    }
     function itemUnit(x){
       const t = UI[lang];
       if(x.u==="weight") return t.byWeight;
@@ -617,7 +618,9 @@
         count.textContent = t.sectionsCount(SECTIONS.length);
         sectionsGrid.innerHTML = SECTIONS.map(s=>{
           const n = items.filter(x=>x.c===s.key).length;
+          const imgsHtml = (s.preview||[]).slice(0,3).map(src=>`<img src="${src}" alt="${s.ar}" onerror="this.style.visibility='hidden'"/>`).join("");
           return `<div class="sec-card" onclick="goPage('${s.key}')">
+            <div class="sec-gallery">${imgsHtml}</div>
             <div class="sec-top">
               <div class="sec-name">${lang==="en"?s.en:s.ar}</div>
               <span class="sec-badge">${t.itemsCount(n)}</span>
@@ -646,11 +649,6 @@
         document.getElementById("custAddr").placeholder = t.addrPh;
         payTitle.textContent = t.payTitle;
         payDesc.textContent = t.payDesc;
-        instaHandle.textContent = INSTAPAY_HANDLE;
-        copyInstaBtn.textContent = t.copy;
-        channelTitle.textContent = t.channelTitle;
-        optWa.textContent = t.optWa;
-        optSheet.textContent = t.optSheet;
         sendBtn.textContent = t.send;
         doneTitle.textContent = t.doneTitle;
         doneWa.textContent = t.doneWa;
@@ -668,17 +666,20 @@
       count.textContent = t.itemsCount(list.length);
       const sec = SECTIONS.find(s=>s.key===activeCat);
       grid.innerHTML = list.map(x=>{
-        const i = idx[x.id]||0, has = x.imgs && x.imgs.length;
-        const src = has ? x.imgs[i%x.imgs.length] : "";
+        const curIdx = idx[x.id]||0;
+        const imgs = (x.imgs||[]).slice(0,3);
+        const src = imgs.length ? imgs[curIdx%imgs.length] : "";
         const label = lang==="en"?x.en:x.n;
         const waMsg = encodeURIComponent(lang==="en"?`Al Aqsa Farms order: ${x.en}`:`طلب مزارع الأقصى: ${x.n}`);
+        const thumbsHtml = imgs.length ? `<div class="thumbs">${imgs.map((u,k)=>`<img src="${u}" class="${k===curIdx%imgs.length?'active':''}" onclick="setSlide(${x.id},${k})" onerror="this.style.visibility='hidden'"/>`).join("")}</div>` : "";
         return `<div class="card">
           <div class="img-box">
-            ${has ? `<img id="im-${x.id}" src="${src}" alt="${label}" onclick="zoom(this.src)" onerror="if(this.dataset.fb){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.fb='1';this.src='${g("ostrich-kofta.jpg")}';}"/><div class="ph" style="display:none">${t.errImg}</div>`
+            ${imgs.length ? `<img id="im-${x.id}" src="${src}" alt="${label}" onclick="zoom(this.src)" onerror="if(this.dataset.fb){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.fb='1';this.src='${g("ostrich-kofta.jpg")}';}"/><div class="ph" style="display:none">${t.errImg}</div>`
                  : `<div class="ph">${t.noImg}</div>`}
             <span class="tag ${x.s?"special":""}">${x.s?t.byReq:(lang==="en"?sec.en:sec.ar)}</span>
-            ${has && x.imgs.length>1 ? `<button class="nav prev" onclick="slide(${x.id},-1)">‹</button><button class="nav next" onclick="slide(${x.id},1)">›</button>` : ""}
+            ${imgs.length>1 ? `<button class="nav prev" onclick="slide(${x.id},-1)">‹</button><button class="nav next" onclick="slide(${x.id},1)">›</button>` : ""}
           </div>
+          ${thumbsHtml}
           <div class="body">
             <strong class="title">${label}</strong>
             <div class="price">${itemUnit(x)}</div>
@@ -688,10 +689,11 @@
         </div>`;
       }).join("");
     }
+    function setSlide(id,k){ idx[id]=k; drawCat(); }
     function slide(id,d){
       const x = items.find(o=>o.id===id); if(!x||!x.imgs.length) return;
       idx[id] = ((idx[id]||0)+d+x.imgs.length)%x.imgs.length;
-      const im = document.getElementById("im-"+id); if(im){im.style.display="block";im.src=x.imgs[idx[id]];}
+      drawCat();
     }
     function zoom(src){ lbImg.src=src; lb.classList.add("open"); }
     function add(id){
@@ -748,9 +750,6 @@
       const ad = document.getElementById("custAddr").value.trim();
       if(!n||!ph||!ar||!ad) return alert(t.alertFields);
 
-      const channelEl = document.querySelector('input[name="orderChannel"]:checked');
-      const channel = channelEl ? channelEl.value : "whatsapp";
-
       const tot = cart.reduce((s,x)=>s+x.p*x.q,0);
       const lines = cart.map(x=>`- ${lang==="en"?x.en:x.n} (${x.q})`).join("\n");
       const orderId = "ORD-" + Date.now().toString().slice(-6);
@@ -765,7 +764,7 @@
           phone: ph,
           area: ar,
           address: ad,
-          payment: "InstaPay" + (channel === "whatsapp" ? " + WhatsApp" : " (Sheet)"),
+          payment: "Cash on Delivery + WhatsApp",
           items: lines,
           total: tot
         });
@@ -773,22 +772,18 @@
         const waText = t.waPrefix(orderId, n, ph, ar, ad, lines, tot);
         const waUrl = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waText);
         doneWa.href = waUrl;
+        doneMsg.textContent = t.doneMsg(orderId);
 
-        let openedWa = false;
-        if (channel === "whatsapp") {
-          const win = window.open(waUrl, "_blank", "noopener,noreferrer");
-          openedWa = Boolean(win);
-          if (!win) {
-            window.location.href = waUrl;
-          }
-        }
-
-        doneMsg.textContent = t.doneMsg(orderId, openedWa);
         cart = [];
         saveSession();
         syncCart();
         checkoutForm.style.display = "none";
         orderDone.style.display = "block";
+
+        const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+        if (!win) {
+          window.location.href = waUrl;
+        }
       } catch (err) {
         alert(lang === "ar" ? "حصل خطأ أثناء تسجيل الطلب، جرّب تاني." : "Error saving order, please try again.");
       } finally {
