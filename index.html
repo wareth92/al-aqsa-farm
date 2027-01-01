@@ -273,6 +273,7 @@
     .add{background:var(--forest);color:#fff}
     .add:hover{background:var(--forest2)}
     .wa{background:#128c7e;color:#fff;display:block}
+    .wa:hover{background:#0f766a}
     .sub-btn{background:var(--forest);color:#fff;width:100%;font-size:15px}
     .sub-btn:hover{background:var(--forest2)}
     .sub-btn:disabled{opacity:.6;cursor:wait}
@@ -302,13 +303,25 @@
     .ok-box{
       background:#f2f8f4;
       border:1px solid var(--forest2);
-      border-radius:14px;
-      padding:18px;
+      border-radius:16px;
+      padding:22px 18px;
       margin-top:10px;
       text-align:center;
     }
-    .ok-box h3{margin:0 0 8px;color:var(--forest)}
-    .ok-box p{margin:0 0 12px;color:var(--muted);line-height:1.6;font-size:13.5px;white-space:pre-line}
+    .ok-box h3{margin:0 0 8px;color:var(--forest);font-size:20px}
+    .order-id-badge{
+      display:inline-block;
+      background:var(--gold-soft);
+      color:var(--forest);
+      border:1px dashed var(--gold);
+      border-radius:10px;
+      padding:7px 16px;
+      font-weight:bold;
+      font-size:16px;
+      margin:8px 0 12px;
+      direction:ltr;
+    }
+    .ok-box p{margin:0 0 14px;color:var(--muted);line-height:1.7;font-size:14px;white-space:pre-line}
     .cart{
       position:fixed;bottom:16px;
       background:var(--forest);color:#fff;border:2px solid var(--gold);
@@ -392,8 +405,9 @@
         </div>
         <div id="orderDone" class="ok-box" style="display:none">
           <h3 id="doneTitle"></h3>
+          <div class="order-id-badge" id="doneOrderId"></div>
           <p id="doneMsg"></p>
-          <a id="doneWa" class="btn wa" target="_blank" href="#" style="margin-bottom:8px"></a>
+          <a id="doneWa" class="btn wa" target="_blank" href="#" style="margin-bottom:10px"></a>
           <button class="home-btn" style="width:100%" onclick="goPage('home')" id="doneHome"></button>
         </div>
       </div>
@@ -405,8 +419,9 @@
 
   <script>
     const WA = "201202152369";
+    const WA_DISPLAY = "01202152369";
     const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec";
-    const VER = "v5.3";
+    const VER = "v5.4";
     const TTL_MS = 15 * 60 * 1000;
     const HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
@@ -463,17 +478,17 @@
         areaPh: "المنطقة (مثال: التجمع / مدينتي / الشروق / العبور) *",
         addrPh: "العنوان بالتفصيل *",
         payTitle: "طريقة الدفع: الدفع عند الاستلام (Cash on Delivery)",
-        payDesc: "عند تأكيد الطلب يتم تسجيله في الشيت وفتح واتساب تلقائياً لإرسال الطلب وتأكيد التوصيل.",
-        send: "تأكيد الطلب", sending: "جاري تسجيل الطلب وفتح واتساب...",
-        doneTitle: "تم تسجيل طلبك بنجاح ✅",
-        doneMsg: (id) => `رقم الطلب: ${id}\nتم تسجيل الطلب في الشيت وفتح واتساب لإرسال الطلب تلقائياً. التوصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى.`,
-        doneWa: "فتح واتساب مرة أخرى", doneHome: "العودة للرئيسية",
+        payDesc: "أول ما تضغط تأكيد الطلب، هيتم تسجيله فوراً وهنتواصل معاك لتأكيد التوصيل خلال 24 إلى 48 ساعة.",
+        send: "تأكيد الطلب", sending: "جاري تسجيل طلبك...",
+        doneTitle: "شكراً لاختيارك مزارع الأقصى! ✅",
+        doneMsg: `تم استلام طلبك بنجاح وجاري تجهيزه بأعلى معايير النظافة والجودة.\n\nمدة التوصيل: خلال 24 إلى 48 ساعة في القاهرة الكبرى.\n\nلو حابب تتابع أي تفاصيل بخصوص طلبك، تقدر تتواصل معانا على واتساب عبر الرقم: ${WA_DISPLAY}`,
+        doneWa: `للمتابعة على واتساب: ${WA_DISPLAY}`,
+        doneHome: "العودة للرئيسية",
         add: "+ أضف للسلة", wa: "تواصل واتساب", byReq: "بالطلب",
         noImg: "بانتظار رفع صورة الصنف", errImg: "ارفع الصورة بنفس الاسم في جذر المستودع",
         cur: "ج.م", perKg: "ج.م/كجم", byWeight: "حسب الوزن",
         alertEmpty: "أضف صنفاً أولاً", alertFields: "أكمل الاسم والموبايل والمنطقة والعنوان (كلهم أساسيين)",
-        waPrefix: (id, n, ph, ar, ad, lines, tot) =>
-          `طلب جديد - مزارع الأقصى\nرقم الطلب: ${id}\nالاسم: ${n}\nالموبايل: ${ph}\nالمنطقة: ${ar}\nالعنوان: ${ad}\nالدفع: عند الاستلام\n${lines}\nالإجمالي: ${tot} ج.م`
+        waFollowUp: (id) => `أهلاً مزارع الأقصى، حابب أتابع طلبي رقم: ${id}`
       },
       en: {
         dir: "ltr", lang: "en", toggle: "عربي", homeBtn: "Home",
@@ -499,17 +514,17 @@
         areaPh: "Area (e.g. Tagamoa / Madinaty / Shorouk / Obour) *",
         addrPh: "Detailed Address *",
         payTitle: "Payment Method: Cash on Delivery",
-        payDesc: "Confirming logs your order to the Sheet and opens WhatsApp automatically to send it.",
-        send: "Confirm Order", sending: "Saving & opening WhatsApp...",
-        doneTitle: "Order Confirmed ✅",
-        doneMsg: (id) => `Order ID: ${id}\nYour order has been logged to the Sheet and WhatsApp opened automatically. Delivery in 24–48h across Greater Cairo.`,
-        doneWa: "Open WhatsApp Again", doneHome: "Back to Home",
+        payDesc: "Once you confirm, your order is logged immediately and we will contact you for delivery within 24–48 hours.",
+        send: "Confirm Order", sending: "Submitting your order...",
+        doneTitle: "Thank you for ordering with Al Aqsa Farms! ✅",
+        doneMsg: `Your order has been received successfully and is being prepared with care.\n\nDelivery Time: Within 24–48 hours across Greater Cairo.\n\nFor any follow-up on your order, feel free to contact us on WhatsApp: ${WA_DISPLAY}`,
+        doneWa: `Follow up on WhatsApp: ${WA_DISPLAY}`,
+        doneHome: "Back to Home",
         add: "+ Add to Cart", wa: "Order on WhatsApp", byReq: "By Request",
         noImg: "Product photo pending upload", errImg: "Upload matching file to repo root",
         cur: "EGP", perKg: "EGP/kg", byWeight: "By Weight",
         alertEmpty: "Add at least one item first", alertFields: "Please enter name, phone, area, and address (all required)",
-        waPrefix: (id, n, ph, ar, ad, lines, tot) =>
-          `New Order - Al Aqsa Farms\nOrder ID: ${id}\nName: ${n}\nPhone: ${ph}\nArea: ${ar}\nAddress: ${ad}\nPayment: Cash on Delivery\n${lines}\nTotal: ${tot} EGP`
+        waFollowUp: (id) => `Hello Al Aqsa Farms, I'd like to follow up on my order: ${id}`
       }
     };
 
@@ -764,26 +779,20 @@
           phone: ph,
           area: ar,
           address: ad,
-          payment: "Cash on Delivery + WhatsApp",
+          payment: "Cash on Delivery",
           items: lines,
           total: tot
         });
 
-        const waText = t.waPrefix(orderId, n, ph, ar, ad, lines, tot);
-        const waUrl = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waText);
-        doneWa.href = waUrl;
-        doneMsg.textContent = t.doneMsg(orderId);
+        doneOrderId.textContent = orderId;
+        doneMsg.textContent = t.doneMsg;
+        doneWa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(t.waFollowUp(orderId));
 
         cart = [];
         saveSession();
         syncCart();
         checkoutForm.style.display = "none";
         orderDone.style.display = "block";
-
-        const win = window.open(waUrl, "_blank", "noopener,noreferrer");
-        if (!win) {
-          window.location.href = waUrl;
-        }
       } catch (err) {
         alert(lang === "ar" ? "حصل خطأ أثناء تسجيل الطلب، جرّب تاني." : "Error saving order, please try again.");
       } finally {
