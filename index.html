@@ -330,7 +330,7 @@
     <div id="homeView">
       <section class="hero-banner">
         <div class="hero-img-box">
-          <img id="heroImg" src="" alt="AL AQSA FARMS" onclick="zoom(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+          <img id="heroImg" src="" alt="AL AQSA FARMS" loading="eager" decoding="async" fetchpriority="high" onclick="zoom(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
           <div class="ph" id="heroPh" style="display:none"></div>
         </div>
         <div class="hero-copy">
@@ -400,7 +400,7 @@
       "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec",
       "https://script.google.com/macros/s/BACKUP_EXEC_URL_HERE/exec"
     ];
-    const VER = "v5.6";
+    const VER = "v5.7";
     const TTL_MS = 15 * 60 * 1000;
     const HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
@@ -610,9 +610,10 @@
         featuresGrid.innerHTML = t.features.map(([h,d])=>`<div class="feat"><strong>${h}</strong><small>${d}</small></div>`).join("");
         pageTitle.textContent = t.homeTitle;
         count.textContent = t.sectionsCount(SECTIONS.length);
-        sectionsGrid.innerHTML = SECTIONS.map(s=>{
+        sectionsGrid.innerHTML = SECTIONS.map((s, idxSec)=>{
           const n = items.filter(x=>x.c===s.key).length;
-          const imgsHtml = (s.preview||[]).slice(0,3).map(src=>`<img src="${src}" alt="${s.ar}" onerror="this.style.visibility='hidden'"/>`).join("");
+          const loadAttr = idxSec === 0 ? "eager" : "lazy";
+          const imgsHtml = (s.preview||[]).slice(0,3).map(src=>`<img src="${src}" alt="${s.ar}" loading="${loadAttr}" decoding="async" onerror="this.style.visibility='hidden'"/>`).join("");
           return `<div class="sec-card" onclick="goPage('${s.key}')">
             <div class="sec-gallery">${imgsHtml}</div>
             <div class="sec-top">
@@ -659,12 +660,13 @@
       if(sVal==="desc") list.sort((a,b)=>(b.p||0)-(a.p||0));
       count.textContent = t.itemsCount(list.length);
       const sec = SECTIONS.find(s=>s.key===activeCat);
-      grid.innerHTML = list.map(x=>{
+      grid.innerHTML = list.map((x, idxItem)=>{
         const label = lang==="en"?x.en:x.n;
         const waMsg = encodeURIComponent(lang==="en"?`Al Aqsa Farms order: ${x.en}`:`طلب مزارع الأقصى: ${x.n}`);
+        const loadAttr = idxItem < 4 ? "eager" : "lazy";
         return `<div class="card">
           <div class="img-box">
-            ${x.img ? `<img src="${x.img}" alt="${label}" onclick="zoom(this.src)" onerror="if(this.dataset.fb){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.fb='1';this.src='${g("ostrich-kofta.jpg")}';}"/><div class="ph" style="display:none">${t.errImg}</div>`
+            ${x.img ? `<img src="${x.img}" alt="${label}" loading="${loadAttr}" decoding="async" onclick="zoom(this.src)" onerror="if(this.dataset.fb){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.fb='1';this.src='${g("ostrich-kofta.jpg")}';}"/><div class="ph" style="display:none">${t.errImg}</div>`
                    : `<div class="ph">${t.noImg}</div>`}
             <span class="tag ${x.s?"special":""}">${x.s?t.byReq:(lang==="en"?sec.en:sec.ar)}</span>
           </div>
