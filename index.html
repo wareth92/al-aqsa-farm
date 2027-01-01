@@ -7,239 +7,49 @@
   <title>مزارع الأقصى | AL AQSA FARMS</title>
   <style>
     :root{
-      --bg:#f5f1e6;
-      --bg2:#ebe5d5;
-      --panel:#ffffff;
-      --card:#fcfaf5;
-      --forest:#1b4332;
-      --forest2:#2d6a4f;
-      --gold:#b8862d;
-      --gold-soft:#f3e7c9;
-      --ink:#17251e;
-      --muted:#586b61;
-      --line:rgba(27,67,50,.16);
+      --bg:#f5f1e6;--bg2:#ebe5d5;--panel:#ffffff;--forest:#1b4332;--forest2:#2d6a4f;
+      --gold:#b8862d;--gold-soft:#f3e7c9;--ink:#17251e;--muted:#586b61;--line:rgba(27,67,50,.16);
     }
     *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:Tahoma,Arial,sans-serif;
-      background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
-      color:var(--ink);
-      min-height:100vh;
-    }
-    .top{
-      background:var(--forest);
-      color:#f7f2e6;
-      text-align:center;
-      padding:9px 12px;
-      font-size:12.5px;
-      border-bottom:2px solid var(--gold);
-    }
-    header{
-      background:rgba(252,250,245,.96);
-      border-bottom:1px solid var(--line);
-      padding:12px 18px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:10px;
-      position:sticky;
-      top:0;
-      z-index:40;
-      backdrop-filter:blur(8px);
-    }
-    .brand{font-weight:bold;color:var(--forest);font-size:18px;cursor:pointer;letter-spacing:.2px}
+    body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);min-height:100vh}
+    .top{background:var(--forest);color:#f7f2e6;text-align:center;padding:9px 12px;font-size:12.5px;border-bottom:2px solid var(--gold)}
+    header{background:rgba(252,250,245,.96);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:40;backdrop-filter:blur(8px)}
+    .brand{font-weight:bold;color:var(--forest);font-size:18px;cursor:pointer}
     .hdr-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .home-btn,.lang-btn{
-      background:#fff;
-      color:var(--forest);
-      border:1px solid var(--forest);
-      border-radius:9px;
-      padding:6px 12px;
-      font-weight:bold;
-      cursor:pointer;
-    }
-    .home-btn.active,.home-btn:hover,.lang-btn:hover{
-      background:var(--forest);
-      color:#fff;
-    }
+    .home-btn,.lang-btn{background:#fff;color:var(--forest);border:1px solid var(--forest);border-radius:9px;padding:6px 12px;font-weight:bold;cursor:pointer}
+    .home-btn.active,.home-btn:hover,.lang-btn:hover{background:var(--forest);color:#fff}
     #count{color:var(--muted);font-size:13px;padding:0 4px}
     .wrap{max-width:1240px;margin:18px auto 96px;padding:0 16px}
-
-    .hero-banner{
-      display:grid;
-      grid-template-columns:minmax(240px,350px) 1fr;
-      gap:18px;
-      align-items:center;
-      background:var(--panel);
-      border:1px solid var(--line);
-      border-top:4px solid var(--gold);
-      border-radius:18px;
-      padding:18px;
-      margin-bottom:20px;
-      box-shadow:0 10px 26px rgba(27,67,50,.08);
-    }
-    .hero-img-box{
-      background:#f0ece0;
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:8px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      min-height:210px;
-    }
-    .hero-img-box img{
-      max-width:100%;
-      max-height:260px;
-      width:auto;
-      height:auto;
-      object-fit:contain;
-      border-radius:10px;
-      display:block;
-      cursor:zoom-in;
-    }
+    .hero-banner{display:grid;grid-template-columns:minmax(240px,350px) 1fr;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;padding:18px;margin-bottom:20px;box-shadow:0 10px 26px rgba(27,67,50,.08)}
+    .hero-img-box{background:#f0ece0;border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;align-items:center;justify-content:center;min-height:210px}
+    .hero-img-box img{max-width:100%;max-height:260px;object-fit:contain;border-radius:10px;cursor:zoom-in}
     .hero-copy h1{margin:0 0 8px;color:var(--forest);font-size:24px}
     .hero-copy p{margin:0 0 12px;color:var(--muted);line-height:1.7;font-size:14px}
     .hero-pills{display:flex;flex-wrap:wrap;gap:8px}
-    .pill{
-      background:var(--gold-soft);
-      border:1px solid rgba(184,134,45,.38);
-      color:var(--forest);
-      padding:5px 11px;
-      border-radius:999px;
-      font-size:12px;
-      font-weight:bold;
-    }
-
-    .features{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-      gap:12px;
-      margin-bottom:20px;
-    }
-    .feat{
-      background:var(--panel);
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:13px 14px;
-      box-shadow:0 4px 14px rgba(27,67,50,.05);
-    }
+    .pill{background:var(--gold-soft);border:1px solid rgba(184,134,45,.38);color:var(--forest);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:bold}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:20px}
+    .feat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
     .feat strong{display:block;color:var(--forest);font-size:14px;margin-bottom:4px}
     .feat small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
-
     .page-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
     .page-title{margin:0;font-size:20px;color:var(--forest)}
     .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-    input,select{
-      padding:11px 12px;
-      border:1px solid rgba(27,67,50,.28);
-      border-radius:10px;
-      background:#fff;
-      color:var(--ink);
-      font-family:inherit;
-      font-size:14px;
-    }
-    input::placeholder{color:#7c8b83}
-
-    .sections-menu{
-      display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-      gap:16px;
-    }
-    .sec-card{
-      position:relative;
-      background:var(--panel);
-      border:1px solid var(--line);
-      border-radius:16px;
-      padding:14px;
-      display:flex;
-      flex-direction:column;
-      gap:10px;
-      cursor:pointer;
-      transition:transform .16s,border-color .16s,box-shadow .16s;
-      overflow:hidden;
-      box-shadow:0 6px 18px rgba(27,67,50,.06);
-    }
-    .sec-card:hover{
-      transform:translateY(-3px);
-      border-color:var(--gold);
-      box-shadow:0 12px 26px rgba(27,67,50,.12);
-    }
-    .sec-gallery{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:6px;
-    }
-    .sec-gallery img{
-      width:100%;
-      aspect-ratio:4/3;
-      object-fit:cover;
-      border-radius:9px;
-      background:#ece7d9;
-      border:1px solid var(--line);
-      display:block;
-    }
+    input,select{padding:11px 12px;border:1px solid rgba(27,67,50,.28);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-size:14px}
+    .sections-menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+    .sec-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;cursor:pointer}
+    .sec-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .sec-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;background:#ece7d9;border:1px solid var(--line)}
     .sec-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
     .sec-name{font-size:18px;font-weight:bold;color:var(--forest)}
-    .sec-badge{
-      background:var(--gold-soft);
-      color:var(--forest);
-      border:1px solid rgba(184,134,45,.35);
-      border-radius:999px;
-      padding:3px 10px;
-      font-size:12px;
-      font-weight:bold;
-      white-space:nowrap;
-    }
+    .sec-badge{background:var(--gold-soft);color:var(--forest);border:1px solid rgba(184,134,45,.35);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:bold}
     .sec-desc{color:var(--muted);font-size:13.5px;line-height:1.55}
-    .sec-cta{
-      margin-top:auto;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding-top:10px;
-      border-top:1px dashed var(--line);
-      color:var(--gold);
-      font-weight:bold;
-      font-size:13.5px;
-    }
-
+    .sec-cta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--line);color:var(--gold);font-weight:bold;font-size:13.5px}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
-    .card{
-      background:var(--panel);
-      border:1px solid var(--line);
-      border-radius:16px;
-      overflow:hidden;
-      display:flex;
-      flex-direction:column;
-      box-shadow:0 6px 18px rgba(27,67,50,.07);
-    }
-    .img-box{
-      position:relative;
-      aspect-ratio:4/3;
-      background:#f2eee3;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      overflow:hidden;
-      padding:6px;
-    }
-    .img-box img{
-      width:100%;
-      height:100%;
-      object-fit:contain;
-      border-radius:10px;
-      display:block;
-      cursor:zoom-in;
-    }
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .img-box{position:relative;aspect-ratio:4/3;background:#f2eee3;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px}
+    .img-box img{width:100%;height:100%;object-fit:contain;border-radius:10px;cursor:zoom-in}
     .ph{font-size:12px;color:var(--muted);padding:12px;text-align:center}
-    .tag{
-      position:absolute;top:8px;font-size:11px;
-      background:#fff;color:var(--forest);border:1px solid var(--line);
-      padding:4px 10px;border-radius:999px;font-weight:bold;
-    }
+    .tag{position:absolute;top:8px;font-size:11px;background:#fff;color:var(--forest);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-weight:bold}
     html[dir="rtl"] .tag{right:8px} html[dir="ltr"] .tag{left:8px}
     .special{background:var(--gold);color:#fff;border-color:var(--gold)}
     .body{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -247,73 +57,27 @@
     .price{font-weight:bold;color:var(--forest2);font-size:16px;margin-top:auto}
     button,a.btn{border:0;border-radius:10px;padding:11px 13px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
     .add{background:var(--forest);color:#fff}
-    .add:hover{background:var(--forest2)}
     .wa{background:#128c7e;color:#fff;display:block}
-    .wa:hover{background:#0f766a}
     .sub-btn{background:var(--forest);color:#fff;width:100%;font-size:15px}
-    .sub-btn:hover{background:var(--forest2)}
     .sub-btn:disabled{opacity:.6;cursor:wait}
-
-    .pay-box{
-      background:#f7f4eb;
-      border:1px solid rgba(184,134,45,.42);
-      border-radius:12px;
-      padding:12px;
-      margin-bottom:12px;
-    }
+    .pay-box{background:#f7f4eb;border:1px solid rgba(184,134,45,.42);border-radius:12px;padding:12px;margin-bottom:12px}
     .pay-box strong{color:var(--forest);font-size:14px;display:block;margin-bottom:4px}
     .pay-box small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
-
-    .cart-page{
-      background:var(--panel);
-      border:1px solid var(--line);
-      border-top:4px solid var(--gold);
-      border-radius:16px;
-      padding:20px;
-      max-width:640px;
-      box-shadow:0 8px 24px rgba(27,67,50,.08);
-    }
+    .cart-page{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:20px;max-width:640px}
     .crow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
     .qty{display:inline-flex;align-items:center;gap:6px}
     .qty button{padding:4px 10px;background:var(--gold-soft);color:var(--forest);border:1px solid var(--line)}
-    .ok-box{
-      background:#f2f8f4;
-      border:1px solid var(--forest2);
-      border-radius:16px;
-      padding:22px 18px;
-      margin-top:10px;
-      text-align:center;
-    }
+    .ok-box{background:#f2f8f4;border:1px solid var(--forest2);border-radius:16px;padding:22px 18px;margin-top:10px;text-align:center}
     .ok-box h3{margin:0 0 8px;color:var(--forest);font-size:20px}
-    .order-id-badge{
-      display:inline-block;
-      background:var(--gold-soft);
-      color:var(--forest);
-      border:1px dashed var(--gold);
-      border-radius:10px;
-      padding:7px 16px;
-      font-weight:bold;
-      font-size:16px;
-      margin:8px 0 12px;
-      direction:ltr;
-    }
+    .order-id-badge{display:inline-block;background:var(--gold-soft);color:var(--forest);border:1px dashed var(--gold);border-radius:10px;padding:7px 16px;font-weight:bold;font-size:16px;margin:8px 0 12px;direction:ltr}
     .ok-box p{margin:0 0 14px;color:var(--muted);line-height:1.7;font-size:14px;white-space:pre-line}
     .err-msg{color:#b42318;font-size:13px;margin:-4px 0 10px;display:none}
-    .cart{
-      position:fixed;bottom:16px;
-      background:var(--forest);color:#fff;border:2px solid var(--gold);
-      padding:12px 18px;border-radius:999px;z-index:50;cursor:pointer;
-      font-weight:bold;box-shadow:0 8px 22px rgba(27,67,50,.28);
-    }
+    .cart{position:fixed;bottom:16px;background:var(--forest);color:#fff;border:2px solid var(--gold);padding:12px 18px;border-radius:999px;z-index:50;cursor:pointer;font-weight:bold}
     html[dir="rtl"] .cart{left:16px} html[dir="ltr"] .cart{right:16px}
     .lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:16px;z-index:99}
     .lb.open{display:flex}
     .lb img{max-width:94vw;max-height:86vh;object-fit:contain;border-radius:12px;border:3px solid var(--gold)}
-
-    @media (max-width:720px){
-      .hero-banner{grid-template-columns:1fr}
-      .sections-menu{grid-template-columns:1fr}
-    }
+    @media (max-width:720px){.hero-banner,.sections-menu{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -326,7 +90,6 @@
       <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
     </div>
   </header>
-
   <div class="wrap">
     <div id="homeView">
       <section class="hero-banner">
@@ -334,36 +97,19 @@
           <img id="heroImg" src="" alt="AL AQSA FARMS" loading="eager" decoding="async" fetchpriority="high" onclick="zoom(this.src)" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
           <div class="ph" id="heroPh" style="display:none"></div>
         </div>
-        <div class="hero-copy">
-          <h1 id="heroHeading"></h1>
-          <p id="heroSub"></p>
-          <div class="hero-pills" id="heroPills"></div>
-        </div>
+        <div class="hero-copy"><h1 id="heroHeading"></h1><p id="heroSub"></p><div class="hero-pills" id="heroPills"></div></div>
       </section>
-
       <div class="features" id="featuresGrid"></div>
-
-      <div class="page-bar">
-        <h2 class="page-title" id="pageTitle"></h2>
-      </div>
+      <div class="page-bar"><h2 class="page-title" id="pageTitle"></h2></div>
       <div class="sections-menu" id="sectionsGrid"></div>
     </div>
-
     <div id="catView" style="display:none">
-      <div class="page-bar">
-        <h2 class="page-title" id="catTitle"></h2>
-      </div>
-      <div class="bar">
-        <input id="q" oninput="drawCat()" />
-        <select id="sort" onchange="drawCat()"></select>
-      </div>
+      <div class="page-bar"><h2 class="page-title" id="catTitle"></h2></div>
+      <div class="bar"><input id="q" oninput="drawCat()" /><select id="sort" onchange="drawCat()"></select></div>
       <div class="grid" id="grid"></div>
     </div>
-
     <div id="cartView" style="display:none">
-      <div class="page-bar">
-        <h2 class="page-title" id="cartTitle"></h2>
-      </div>
+      <div class="page-bar"><h2 class="page-title" id="cartTitle"></h2></div>
       <div class="cart-page">
         <div id="clist"></div>
         <div id="checkoutForm">
@@ -373,12 +119,7 @@
           <div class="err-msg" id="phoneErr"></div>
           <input id="custArea" required style="width:100%;margin-bottom:8px" />
           <input id="custAddr" required style="width:100%;margin-bottom:10px" />
-
-          <div class="pay-box">
-            <strong id="payTitle"></strong>
-            <small id="payDesc"></small>
-          </div>
-
+          <div class="pay-box"><strong id="payTitle"></strong><small id="payDesc"></small></div>
           <button class="sub-btn" onclick="sendOrder()" id="sendBtn"></button>
         </div>
         <div id="orderDone" class="ok-box" style="display:none">
@@ -391,124 +132,26 @@
       </div>
     </div>
   </div>
-
   <button class="cart" onclick="goPage('cart')" id="cartBtn"></button>
   <div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="" /></div>
-
   <script>
-    const WA = "201202152369";
-    const WA_DISPLAY = "01202152369";
+    const WA = "201202152369", WA_DISPLAY = "01202152369";
     const SHEET_WEBHOOK_URLS = [
       "https://script.google.com/macros/s/AKfycbwty4gMBUtgX6fRCW1OIrzyGywL8xh8YDgiFeaYKA0QefP4XCxpDIt2pD-F0TocIFBk/exec",
       "https://script.google.com/macros/s/BACKUP_EXEC_URL_HERE/exec"
     ];
-    const VER = "v5.9";
-    const TTL_MS = 15 * 60 * 1000;
-    const HERO_FILE = "al-aqsa-hero.jpg";
+    const VER = "v5.10", TTL_MS = 15 * 60 * 1000, HERO_FILE = "al-aqsa-hero.jpg";
     const g = (f) => encodeURIComponent(f);
-
     const SECTIONS = [
-      {
-        key: "نعام", slug: "ostrich", tagAr: "01", tagEn: "01", ar: "نعام", en: "Ostrich",
-        descAr: "قطع نعام أورجانيك نيئة ومجمدة، مصنعات نعام (كفتة، برجر، سجق، سوسيس، حواوشي)، كبدة، قوانص، دهن خام وبيض",
-        descEn: "Organic frozen ostrich cuts, ostrich processed items (kofta, burger, sogoq, sausage, hawawshi), liver, gizzards, fat & eggs",
-        preview: [g("ostrich-steak.jpg"), g("ostrich-kofta-2.jpg"), g("ostrich-burger.jpg")]
-      },
-      {
-        key: "دواجن", slug: "poultry", tagAr: "02", tagEn: "02", ar: "دواجن", en: "Poultry",
-        descAr: "تغذية طبيعية — متبل وسادة، دبابيس، أجنحة وكامل",
-        descEn: "Naturally fed — marinated & plain cuts, drumsticks, wings & whole",
-        preview: [g("chicken-pane-marinated.jpg"), g("chicken-drumsticks.jpg"), g("chicken-whole.jpg")]
-      },
-      {
-        key: "خيرات المزرعة", slug: "farm", tagAr: "03", tagEn: "03", ar: "زبدة وعسل وزيت", en: "Butter, Honey & Oil",
-        descAr: "زبدة بلدي، زيت زيتون بكر، عسل سدر جبلي أصلي",
-        descEn: "Baladi butter, olive oil & mountain sidr honey",
-        preview: [g("baladi-butter.jpg"), g("olive-oil.jpg"), g("sidr-honey.jpg")]
-      },
-      {
-        key: "بالطلب", slug: "request", tagAr: "04", tagEn: "04", ar: "بالطلب (واتساب)", en: "By Request (WhatsApp)",
-        descAr: "لحم غزال، خراف برقي، فخذة ودبوس نعام كامل",
-        descEn: "Gazelle meat, Barki sheep, whole leg & drumstick",
-        preview: [g("venison-meat.jpg"), g("barki-sheep.jpg"), g("ostrich-leg.jpg")]
-      }
+      {key:"نعام",slug:"ostrich",tagAr:"01",tagEn:"01",ar:"نعام",en:"Ostrich",descAr:"قطع نعام أورجانيك ومصنعات نعام وكبدة وقوانص وبيض",descEn:"Organic ostrich cuts, processed items, liver, gizzards & eggs",preview:[g("ostrich-steak.jpg"),g("ostrich-kofta-2.jpg"),g("ostrich-burger.jpg")]},
+      {key:"دواجن",slug:"poultry",tagAr:"02",tagEn:"02",ar:"دواجن",en:"Poultry",descAr:"تغذية طبيعية — متبل وسادة، دبابيس، أجنحة وكامل",descEn:"Naturally fed — marinated & plain cuts, drumsticks, wings & whole",preview:[g("chicken-pane-marinated.jpg"),g("chicken-drumsticks.jpg"),g("chicken-whole.jpg")]},
+      {key:"خيرات المزرعة",slug:"farm",tagAr:"03",tagEn:"03",ar:"زبدة وعسل وزيت",en:"Butter, Honey & Oil",descAr:"زبدة بلدي، زيت زيتون بكر، عسل سدر جبلي أصلي",descEn:"Baladi butter, olive oil & mountain sidr honey",preview:[g("baladi-butter.jpg"),g("olive-oil.jpg"),g("sidr-honey.jpg")]},
+      {key:"بالطلب",slug:"request",tagAr:"04",tagEn:"04",ar:"بالطلب (واتساب)",en:"By Request (WhatsApp)",descAr:"لحم غزال، خراف برقي، فخذة ودبوس نعام كامل",descEn:"Gazelle meat, Barki sheep, whole leg & drumstick",preview:[g("venison-meat.jpg"),g("barki-sheep.jpg"),g("ostrich-leg.jpg")]}
     ];
-
     const UI = {
-      ar: {
-        dir: "rtl", lang: "ar", toggle: "EN", homeBtn: "الرئيسية",
-        top: "أورجانيك 100% من تغذية طبيعية • تغليف محكم ومجمد • توصيل 24–48 ساعة في القاهرة الكبرى • المريوطية هرم • 01202152369",
-        brand: "مزارع الأقصى — AL AQSA FARMS",
-        heroH: "مزارع الأقصى — أورجانيك من المزرعة لبيتك",
-        heroSub: "كل منتجاتنا أورجانيك 100% من تغذية طبيعية، بنظافة فائقة وتغليف محترم وتوصلك مجمدة للحفاظ على الجودة. توصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى (التجمع، مدينتي، الشروق، العبور، وغيرها).",
-        pills: ["أورجانيك 100%", "تغذية طبيعية", "تغليف محترم ومجمد", "توصيل 24–48 ساعة"],
-        features: [
-          ["أورجانيك وتغذية طبيعية", "تربية وتغذية طبيعية 100% بدون هرمونات لمنتجات أنضف وأطعم."],
-          ["نظافة وتغليف محترم", "تجهيز وتنظيف كامل مع تغليف محكم يحفظ الجودة من المزرعة للبيت."],
-          ["شحن مجمد وآمن", "الطلبات بتوصلك مجمدة/مبردة عشان تحافظ على طعمها وقيمتها."],
-          ["توصيل 24–48 ساعة", "تغطية القاهرة الكبرى: التجمع، مدينتي، الشروق، العبور والمريوطية هرم."]
-        ],
-        heroPh: "ارفع صورة اللوجو/البنر باسم al-aqsa-hero.jpg في جذر المستودع",
-        homeTitle: "أقسام المزرعة", cartTitle: "إتمام الطلب (Checkout)",
-        search: "ابحث داخل القسم...",
-        sort: [["def","الترتيب الافتراضي"],["asc","الأقل سعراً"],["desc","الأعلى سعراً"]],
-        sectionsCount: (n) => `${n} أقسام`, itemsCount: (n) => `${n} صنف`,
-        openSection: "دخول القسم", cart: (n, t) => `السلة (${n}) — ${t} ج.م`,
-        empty: "السلة فارغة", total: "الإجمالي",
-        namePh: "الاسم بالكامل *", phonePh: "رقم الموبايل (مثال: 01012345678) *",
-        phoneErr: "اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015)",
-        areaPh: "المنطقة (مثال: التجمع / مدينتي / الشروق / العبور) *",
-        addrPh: "العنوان بالتفصيل *",
-        payTitle: "طريقة الدفع: الدفع عند الاستلام (Cash on Delivery)",
-        payDesc: "أول ما تضغط تأكيد الطلب، هيتم تسجيله فوراً وهنتواصل معاك لتأكيد التوصيل خلال 24 إلى 48 ساعة.",
-        send: "تأكيد الطلب", sending: "جاري تسجيل طلبك...",
-        doneTitle: "شكراً لاختيارك مزارع الأقصى! ✅",
-        doneMsg: `تم استلام طلبك بنجاح وجاري تجهيزه بأعلى معايير النظافة والجودة.\n\nمدة التوصيل: خلال 24 إلى 48 ساعة في القاهرة الكبرى.\n\nلو حابب تتابع أي تفاصيل بخصوص طلبك، تقدر تتواصل معانا على واتساب عبر الرقم: ${WA_DISPLAY}`,
-        doneWa: `إرسال تفاصيل الطلب على واتساب: ${WA_DISPLAY}`,
-        doneHome: "العودة للرئيسية",
-        add: "+ أضف للسلة", wa: "تواصل واتساب", byReq: "بالطلب",
-        noImg: "بانتظار رفع صورة الصنف", errImg: "ارفع الصورة بنفس الاسم في جذر المستودع",
-        cur: "ج.م", perKg: "ج.م/كجم", byWeight: "حسب الوزن",
-        alertEmpty: "أضف صنفاً أولاً", alertFields: "أكمل الاسم والموبايل والمنطقة والعنوان (كلهم أساسيين)"
-      },
-      en: {
-        dir: "ltr", lang: "en", toggle: "عربي", homeBtn: "Home",
-        top: "100% Organic & Naturally Fed • Sealed Frozen Packaging • 24–48h Delivery in Greater Cairo • Mariouteya Haram • 01202152369",
-        brand: "AL AQSA FARMS — مزارع الأقصى",
-        heroH: "AL AQSA FARMS — Organic From Farm to Home",
-        heroSub: "100% organic, naturally fed farm products, prepared cleanly with sealed packaging and delivered frozen. 24–48h delivery across Greater Cairo (New Cairo/Tagamoa, Madinaty, Shorouk, Obour & more).",
-        pills: ["100% Organic", "Naturally Fed", "Sealed & Frozen", "24–48h Delivery"],
-        features: [
-          ["Organic & Naturally Fed", "100% natural feeding for cleaner, healthier taste."],
-          ["Hygienic Sealed Packaging", "Clean preparation and neat packaging straight from farm to home."],
-          ["Delivered Frozen", "Kept frozen/chilled during delivery to preserve freshness and quality."],
-          ["24–48h Greater Cairo", "Covering Tagamoa, Madinaty, Shorouk, Obour & Mariouteya Haram."]
-        ],
-        heroPh: "Upload al-aqsa-hero.jpg to repo root",
-        homeTitle: "Farm Sections", cartTitle: "Checkout",
-        search: "Search in section...",
-        sort: [["def","Default Sort"],["asc","Price: Low to High"],["desc","Price: High to Low"]],
-        sectionsCount: (n) => `${n} sections`, itemsCount: (n) => `${n} items`,
-        openSection: "Open Section", cart: (n, t) => `Cart (${n}) — ${t} EGP`,
-        empty: "Cart is empty", total: "Total",
-        namePh: "Full Name *", phonePh: "Phone (e.g. 01012345678) *",
-        phoneErr: "Enter a valid Egyptian mobile number (11 digits starting with 010, 011, 012, or 015)",
-        areaPh: "Area (e.g. Tagamoa / Madinaty / Shorouk / Obour) *",
-        addrPh: "Detailed Address *",
-        payTitle: "Payment Method: Cash on Delivery",
-        payDesc: "Once you confirm, your order is logged immediately and we will contact you for delivery within 24–48 hours.",
-        send: "Confirm Order", sending: "Submitting your order...",
-        doneTitle: "Thank you for ordering with Al Aqsa Farms! ✅",
-        doneMsg: `Your order has been received successfully and is being prepared with care.\n\nDelivery Time: Within 24–48 hours across Greater Cairo.\n\nFor any follow-up on your order, feel free to contact us on WhatsApp: ${WA_DISPLAY}`,
-        doneWa: `Send order details on WhatsApp: ${WA_DISPLAY}`,
-        doneHome: "Back to Home",
-        add: "+ Add to Cart", wa: "Order on WhatsApp", byReq: "By Request",
-        noImg: "Product photo pending upload", errImg: "Upload matching file to repo root",
-        cur: "EGP", perKg: "EGP/kg", byWeight: "By Weight",
-        alertEmpty: "Add at least one item first", alertFields: "Please enter name, phone, area, and address (all required)"
-      }
-    };
-
+      ar:{dir:"rtl",lang:"ar",toggle:"EN",homeBtn:"الرئيسية",top:"أورجانيك 100% • توصيل 24–48 ساعة في القاهرة الكبرى • 01202152369",brand:"مزارع الأقصى — AL AQSA FARMS",heroH:"مزارع الأقصى — أورجانيك من المزرعة لبيتك",heroSub:"منتجات أورجانيك مجمدة بتغليف محكم وتوصيل خلال 24 إلى 48 ساعة في القاهرة الكبرى.",pills:["أورجانيك 100%","تغذية طبيعية","تغليف مجمد","توصيل 24–48 ساعة"],features:[["أورجانيك","تغذية طبيعية 100%."],["نظافة","تغليف محكم."],["شحن مجمد","حفظ الجودة."],["توصيل سريع","القاهرة الكبرى."]],heroPh:"ارفع al-aqsa-hero.jpg",homeTitle:"أقسام المزرعة",cartTitle:"إتمام الطلب",search:"ابحث داخل القسم...",sort:[["def","الترتيب الافتراضي"],["asc","الأقل سعراً"],["desc","الأعلى سعراً"]],sectionsCount:(n)=>`${n} أقسام`,itemsCount:(n)=>`${n} صنف`,openSection:"دخول القسم",cart:(n,t)=>`السلة (${n}) — ${t} ج.م`,empty:"السلة فارغة",total:"الإجمالي",namePh:"الاسم بالكامل *",phonePh:"رقم الموبايل (010/011/012/015) *",phoneErr:"اكتب رقم موبايل مصري صحيح (11 رقم)",areaPh:"المنطقة *",addrPh:"العنوان بالتفصيل *",payTitle:"طريقة الدفع: الدفع عند الاستلام",payDesc:"يتم تسجيل الطلب فوراً في الشيت وإرسال إشعار للإدارة.",send:"تأكيد الطلب",sending:"جاري تسجيل طلبك...",doneTitle:"شكراً لاختيارك مزارع الأقصى! ✅",doneMsg:`تم استلام طلبك بنجاح وجاري تجهيزه.\nمدة التوصيل: 24 إلى 48 ساعة في القاهرة الكبرى.\nللمتابعة: ${WA_DISPLAY}`,doneWa:`إرسال الملخص على واتساب: ${WA_DISPLAY}`,doneHome:"العودة للرئيسية",add:"+ أضف للسلة",wa:"تواصل واتساب",byReq:"بالطلب",noImg:"بانتظار الصورة",errImg:"ارفع الصورة في جذر المستودع",cur:"ج.م",perKg:"ج.م/كجم",byWeight:"حسب الوزن",alertEmpty:"أضف صنفاً أولاً",alertFields:"أكمل جميع البيانات الأساسية"},
+      en:{dir:"ltr",lang:"en",toggle:"عربي",homeBtn:"Home",top:"100% Organic • 24–48h Greater Cairo Delivery • 01202152369",brand:"AL AQSA FARMS — مزارع الأقصى",heroH:"AL AQSA FARMS — Organic From Farm to Home",heroSub:"Sealed frozen organic products delivered within 24–48 hours in Greater Cairo.",pills:["100% Organic","Naturally Fed","Frozen","24–48h Delivery"],features:[["Organic","100% natural feeding."],["Hygienic","Sealed packs."],["Frozen","Freshness kept."],["Fast","Greater Cairo."]],heroPh:"Upload al-aqsa-hero.jpg",homeTitle:"Farm Sections",cartTitle:"Checkout",search:"Search in section...",sort:[["def","Default Sort"],["asc","Price: Low to High"],["desc","Price: High to Low"]],sectionsCount:(n)=>`${n} sections`,itemsCount:(n)=>`${n} items`,openSection:"Open Section",cart:(n,t)=>`Cart (${n}) — ${t} EGP`,empty:"Cart is empty",total:"Total",namePh:"Full Name *",phonePh:"Phone (010/011/012/015) *",phoneErr:"Enter a valid 11-digit Egyptian number",areaPh:"Area *",addrPh:"Detailed Address *",payTitle:"Payment: Cash on Delivery",payDesc:"Order is logged to the sheet immediately and notifies admin.",send:"Confirm Order",sending:"Submitting...",doneTitle:"Thank you for ordering! ✅",doneMsg:`Order received.\nDelivery: 24–48 hours in Greater Cairo.\nFollow up: ${WA_DISPLAY}`,doneWa:`Send summary on WhatsApp: ${WA_DISPLAY}`,doneHome:"Back to Home",add:"+ Add to Cart",wa:"Order on WhatsApp",byReq:"By Request",noImg:"Pending photo",errImg:"Upload to repo root",cur:"EGP",perKg:"EGP/kg",byWeight:"By Weight",alertEmpty:"Add an item first",alertFields:"Complete all required fields"}
+    ];
     const items = [
       {id:1,c:"نعام",n:"كباب حلة نعام (1 كجم)",en:"Ostrich Kabab Halla (1 kg)",p:480,u:"kg",img:g("ostrich-kabab-halla.jpg")},
       {id:2,c:"نعام",n:"موزة نعام (1 كجم)",en:"Ostrich Shank / Moza (1 kg)",p:480,u:"kg",img:g("ostrich-moza.jpg")},
@@ -524,7 +167,6 @@
       {id:12,c:"نعام",n:"سجق نعام (1 كجم)",en:"Ostrich Sausage / Sogoq (1 kg)",p:350,u:"kg",img:g("ostrich-sogoq.jpg")},
       {id:13,c:"نعام",n:"سوسيس نعام (1 كجم)",en:"Ostrich Frankfurters (1 kg)",p:350,u:"kg",img:g("ostrich-sausage.jpg")},
       {id:14,c:"نعام",n:"حواوشي نعام (1 كجم)",en:"Ostrich Hawawshi Meat (1 kg)",p:350,u:"kg",img:g("ostrich-hawawshi.jpg")},
-
       {id:15,c:"دواجن",n:"بانيه دجاج متبل (1 كجم)",en:"Marinated Chicken Pane (1 kg)",p:220,u:"kg",img:g("chicken-pane-marinated.jpg")},
       {id:16,c:"دواجن",n:"بانيه دجاج سادة (1 كجم)",en:"Plain Chicken Pane (1 kg)",p:200,u:"kg",img:g("chicken-pane.jpg")},
       {id:17,c:"دواجن",n:"ستربس دجاج متبل (1 كجم)",en:"Marinated Chicken Strips (1 kg)",p:220,u:"kg",img:g("chicken-strips-spicy.jpg")},
@@ -537,39 +179,25 @@
       {id:23,c:"دواجن",n:"فرخة كاملة صافي",en:"Whole Cleaned Chicken",p:140,u:"unit",img:g("chicken-whole.jpg")},
       {id:24,c:"دواجن",n:"أوراك دجاج سادة (1 كجم)",en:"Plain Chicken Thighs (1 kg)",p:110,u:"kg",img:g("chicken-thighs-plain.jpg")},
       {id:25,c:"دواجن",n:"كبد وقوانص فراخ (1 كجم)",en:"Chicken Liver & Gizzards (1 kg)",p:100,u:"kg",img:g("chicken-liver-gizzard.jpg")},
-
       {id:26,c:"خيرات المزرعة",n:"زبدة بلدي (1 كجم)",en:"Baladi Farm Butter (1 kg)",p:450,u:"kg",img:g("baladi-butter.jpg")},
       {id:27,c:"خيرات المزرعة",n:"زيت زيتون (500 مل)",en:"Olive Oil (500 ml)",p:300,u:"unit",img:g("olive-oil.jpg")},
       {id:28,c:"خيرات المزرعة",n:"عسل سدر جبلي أصلي (1 كجم)",en:"Mountain Sidr Honey (1 kg)",p:1000,u:"kg",img:g("sidr-honey.jpg")},
-
       {id:29,c:"بالطلب",n:"لحم غزال (بالطلب)",en:"Gazelle Meat (By Request)",p:1800,u:"kg",s:1,img:g("venison-meat.jpg")},
       {id:30,c:"بالطلب",n:"خراف برقي كاملة (صاحي/مدبوح)",en:"Whole Barki Sheep (Live/Slaughtered)",p:0,u:"weight",s:1,img:g("barki-sheep.jpg")},
       {id:31,c:"بالطلب",n:"فخذة نعامة كاملة (15-25 كجم)",en:"Whole Ostrich Leg (15-25 kg)",p:450,u:"kg",s:1,img:g("ostrich-leg.jpg")},
       {id:32,c:"بالطلب",n:"دبوس نعامة كامل (4-7 كجم)",en:"Whole Ostrich Drumstick (4-7 kg)",p:450,u:"kg",s:1,img:g("ostrich-drumstick.jpg")}
     ];
-
     let lang="ar", view="home", activeCat=null, cart=[];
-    const lbImg = document.getElementById("lb-img");
-    const heroImg = document.getElementById("heroImg");
-    const phoneErr = document.getElementById("phoneErr");
-
+    const lbImg = document.getElementById("lb-img"), heroImg = document.getElementById("heroImg"), phoneErr = document.getElementById("phoneErr");
     function normalizeEgPhone(raw){
       const arabicMap = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
-      let digits = String(raw || "")
-        .replace(/[٠-٩]/g, ch => arabicMap[ch])
-        .replace(/\D/g, "");
+      let digits = String(raw || "").replace(/[٠-٩]/g, ch => arabicMap[ch]).replace(/\D/g, "");
       if (digits.startsWith("0020")) digits = digits.slice(4);
       else if (digits.startsWith("20") && digits.length === 12) digits = "0" + digits.slice(2);
       return digits;
     }
-    function isValidEgPhone(digits){
-      return /^01[0125]\d{8}$/.test(digits);
-    }
-    function clearPhoneErr(){
-      phoneErr.style.display = "none";
-      document.getElementById("custPhone").style.borderColor = "";
-    }
-
+    function isValidEgPhone(digits){ return /^01[0125]\d{8}$/.test(digits); }
+    function clearPhoneErr(){ phoneErr.style.display = "none"; document.getElementById("custPhone").style.borderColor = ""; }
     function loadSession(){
       try{
         if(localStorage.getItem("aqsa_v")!==VER){ localStorage.clear(); localStorage.setItem("aqsa_v",VER); }
@@ -580,37 +208,17 @@
       }catch(e){}
       const h = (location.hash||"").replace(/^#/, "");
       if(h==="cart") view="cart";
-      else {
-        const sec = SECTIONS.find(s=>s.slug===h);
-        if(sec){ view="cat"; activeCat=sec.key; }
-      }
+      else { const sec = SECTIONS.find(s=>s.slug===h); if(sec){ view="cat"; activeCat=sec.key; } }
     }
-    function saveSession(){
-      try{
-        localStorage.setItem("aqsa_cart",JSON.stringify({items:cart,exp:Date.now()+TTL_MS}));
-        localStorage.setItem("aqsa_lang",lang);
-      }catch(e){}
-    }
+    function saveSession(){ try{ localStorage.setItem("aqsa_cart",JSON.stringify({items:cart,exp:Date.now()+TTL_MS})); localStorage.setItem("aqsa_lang",lang); }catch(e){} }
     function goPage(target){
       if(target==="home"){ view="home"; activeCat=null; location.hash=""; }
-      else if(target==="cart"){
-        view="cart"; location.hash="cart";
-        checkoutForm.style.display = "block";
-        orderDone.style.display = "none";
-        clearPhoneErr();
-      } else {
-        const sec = SECTIONS.find(s=>s.key===target);
-        view="cat"; activeCat=target; location.hash = sec ? sec.slug : "";
-      }
-      render();
-      window.scrollTo({top:0,behavior:"smooth"});
+      else if(target==="cart"){ view="cart"; location.hash="cart"; checkoutForm.style.display="block"; orderDone.style.display="none"; clearPhoneErr(); }
+      else { const sec = SECTIONS.find(s=>s.key===target); view="cat"; activeCat=target; location.hash = sec ? sec.slug : ""; }
+      render(); window.scrollTo({top:0,behavior:"smooth"});
     }
     function toggleLang(){ lang = lang==="ar"?"en":"ar"; saveSession(); render(); }
-    function itemUnit(x){
-      const t = UI[lang];
-      if(x.u==="weight") return t.byWeight;
-      return x.u==="kg" ? `${x.p} ${t.perKg}` : `${x.p} ${t.cur}`;
-    }
+    function itemUnit(x){ const t = UI[lang]; if(x.u==="weight") return t.byWeight; return x.u==="kg" ? `${x.p} ${t.perKg}` : `${x.p} ${t.cur}`; }
     function render(){
       const t = UI[lang];
       document.documentElement.lang = t.lang; document.documentElement.dir = t.dir;
@@ -619,207 +227,95 @@
       homeView.style.display = view==="home" ? "block" : "none";
       catView.style.display = view==="cat" ? "block" : "none";
       cartView.style.display = view==="cart" ? "block" : "none";
-
       if(view==="home"){
-        heroImg.style.display = "block";
-        heroPh.style.display = "none";
-        heroImg.src = g(HERO_FILE);
-        heroHeading.textContent = t.heroH;
-        heroSub.textContent = t.heroSub;
-        heroPh.textContent = t.heroPh;
-        heroPills.innerHTML = t.pills.map(p=>`<span class="pill">${p}</span>`).join("");
-        featuresGrid.innerHTML = t.features.map(([h,d])=>`<div class="feat"><strong>${h}</strong><small>${d}</small></div>`).join("");
-        pageTitle.textContent = t.homeTitle;
-        count.textContent = t.sectionsCount(SECTIONS.length);
-        sectionsGrid.innerHTML = SECTIONS.map((s, idxSec)=>{
-          const n = items.filter(x=>x.c===s.key).length;
-          const loadAttr = idxSec === 0 ? "eager" : "lazy";
-          const imgsHtml = (s.preview||[]).slice(0,3).map(src=>`<img src="${src}" alt="${s.ar}" loading="${loadAttr}" decoding="async" onerror="this.style.visibility='hidden'"/>`).join("");
-          return `<div class="sec-card" onclick="goPage('${s.key}')">
-            <div class="sec-gallery">${imgsHtml}</div>
-            <div class="sec-top">
-              <div class="sec-name">${lang==="en"?s.en:s.ar}</div>
-              <span class="sec-badge">${t.itemsCount(n)}</span>
-            </div>
-            <div class="sec-desc">${lang==="en"?s.descEn:s.descAr}</div>
-            <div class="sec-cta">
-              <span>${t.openSection}</span>
-              <span>${lang==="en"?s.tagEn:s.tagAr}</span>
-            </div>
-          </div>`;
+        heroImg.style.display="block"; heroPh.style.display="none"; heroImg.src=g(HERO_FILE);
+        heroHeading.textContent=t.heroH; heroSub.textContent=t.heroSub; heroPh.textContent=t.heroPh;
+        heroPills.innerHTML=t.pills.map(p=>`<span class="pill">${p}</span>`).join("");
+        featuresGrid.innerHTML=t.features.map(([h,d])=>`<div class="feat"><strong>${h}</strong><small>${d}</small></div>`).join("");
+        pageTitle.textContent=t.homeTitle; count.textContent=t.sectionsCount(SECTIONS.length);
+        sectionsGrid.innerHTML=SECTIONS.map((s,idxSec)=>{
+          const n=items.filter(x=>x.c===s.key).length;
+          const loadAttr=idxSec===0?"eager":"lazy";
+          const imgsHtml=(s.preview||[]).slice(0,3).map(src=>`<img src="${src}" alt="${s.ar}" loading="${loadAttr}" decoding="async" onerror="this.style.visibility='hidden'"/>`).join("");
+          return `<div class="sec-card" onclick="goPage('${s.key}')"><div class="sec-gallery">${imgsHtml}</div><div class="sec-top"><div class="sec-name">${lang==="en"?s.en:s.ar}</div><span class="sec-badge">${t.itemsCount(n)}</span></div><div class="sec-desc">${lang==="en"?s.descEn:s.descAr}</div><div class="sec-cta"><span>${t.openSection}</span><span>${lang==="en"?s.tagEn:s.tagAr}</span></div></div>`;
         }).join("");
       } else if(view==="cat"){
-        const sec = SECTIONS.find(s=>s.key===activeCat) || SECTIONS[0];
-        catTitle.textContent = lang==="en"?sec.en:sec.ar;
-        q.placeholder = t.search;
-        const curSort = sort.value || "def";
-        sort.innerHTML = t.sort.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
-        sort.value = curSort;
+        const sec=SECTIONS.find(s=>s.key===activeCat)||SECTIONS[0];
+        catTitle.textContent=lang==="en"?sec.en:sec.ar; q.placeholder=t.search;
+        const curSort=sort.value||"def";
+        sort.innerHTML=t.sort.map(([v,l])=>`<option value="${v}">${l}</option>`).join(""); sort.value=curSort;
         drawCat();
       } else {
-        cartTitle.textContent = t.cartTitle;
-        count.textContent = "";
-        document.getElementById("custName").placeholder = t.namePh;
-        document.getElementById("custPhone").placeholder = t.phonePh;
-        phoneErr.textContent = t.phoneErr;
-        document.getElementById("custArea").placeholder = t.areaPh;
-        document.getElementById("custAddr").placeholder = t.addrPh;
-        payTitle.textContent = t.payTitle;
-        payDesc.textContent = t.payDesc;
-        sendBtn.textContent = t.send;
-        doneTitle.textContent = t.doneTitle;
-        doneWa.textContent = t.doneWa;
-        doneHome.textContent = t.doneHome;
+        cartTitle.textContent=t.cartTitle; count.textContent="";
+        document.getElementById("custName").placeholder=t.namePh;
+        document.getElementById("custPhone").placeholder=t.phonePh;
+        phoneErr.textContent=t.phoneErr;
+        document.getElementById("custArea").placeholder=t.areaPh;
+        document.getElementById("custAddr").placeholder=t.addrPh;
+        payTitle.textContent=t.payTitle; payDesc.textContent=t.payDesc;
+        sendBtn.textContent=t.send; doneTitle.textContent=t.doneTitle;
+        doneWa.textContent=t.doneWa; doneHome.textContent=t.doneHome;
       }
       syncCart();
     }
     function drawCat(){
-      const t = UI[lang];
-      const query = (q.value||"").trim().toLowerCase();
-      const sVal = sort.value;
-      let list = items.filter(x=>x.c===activeCat && (!query||x.n.toLowerCase().includes(query)||x.en.toLowerCase().includes(query)));
+      const t=UI[lang], query=(q.value||"").trim().toLowerCase(), sVal=sort.value;
+      let list=items.filter(x=>x.c===activeCat && (!query||x.n.toLowerCase().includes(query)||x.en.toLowerCase().includes(query)));
       if(sVal==="asc") list.sort((a,b)=>(a.p||999999)-(b.p||999999));
       if(sVal==="desc") list.sort((a,b)=>(b.p||0)-(a.p||0));
-      count.textContent = t.itemsCount(list.length);
-      const sec = SECTIONS.find(s=>s.key===activeCat);
-      grid.innerHTML = list.map((x, idxItem)=>{
-        const label = lang==="en"?x.en:x.n;
-        const waMsg = encodeURIComponent(lang==="en"?`Al Aqsa Farms order: ${x.en}`:`طلب مزارع الأقصى: ${x.n}`);
-        const loadAttr = idxItem < 4 ? "eager" : "lazy";
-        return `<div class="card">
-          <div class="img-box">
-            ${x.img ? `<img src="${x.img}" alt="${label}" loading="${loadAttr}" decoding="async" onclick="zoom(this.src)" onerror="if(this.dataset.fb){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.fb='1';this.src='${g("ostrich-kofta.jpg")}';}"/><div class="ph" style="display:none">${t.errImg}</div>`
-                   : `<div class="ph">${t.noImg}</div>`}
-            <span class="tag ${x.s?"special":""}">${x.s?t.byReq:(lang==="en"?sec.en:sec.ar)}</span>
-          </div>
-          <div class="body">
-            <strong class="title">${label}</strong>
-            <div class="price">${itemUnit(x)}</div>
-            ${x.s ? `<a class="btn wa" target="_blank" href="https://wa.me/${WA}?text=${waMsg}">${t.wa}</a>`
-                 : `<button class="add" onclick="add(${x.id})">${t.add}</button>`}
-          </div>
-        </div>`;
+      count.textContent=t.itemsCount(list.length);
+      const sec=SECTIONS.find(s=>s.key===activeCat);
+      grid.innerHTML=list.map((x,idxItem)=>{
+        const label=lang==="en"?x.en:x.n;
+        const waMsg=encodeURIComponent(lang==="en"?`Al Aqsa Farms order: ${x.en}`:`طلب مزارع الأقصى: ${x.n}`);
+        const loadAttr=idxItem<4?"eager":"lazy";
+        return `<div class="card"><div class="img-box">${x.img?`<img src="${x.img}" alt="${label}" loading="${loadAttr}" decoding="async" onclick="zoom(this.src)" onerror="if(this.dataset.fb){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.fb='1';this.src='${g("ostrich-kofta.jpg")}';}"/><div class="ph" style="display:none">${t.errImg}</div>`:`<div class="ph">${t.noImg}</div>`}<span class="tag ${x.s?"special":""}">${x.s?t.byReq:(lang==="en"?sec.en:sec.ar)}</span></div><div class="body"><strong class="title">${label}</strong><div class="price">${itemUnit(x)}</div>${x.s?`<a class="btn wa" target="_blank" href="https://wa.me/${WA}?text=${waMsg}">${t.wa}</a>`:`<button class="add" onclick="add(${x.id})">${t.add}</button>`}</div></div>`;
       }).join("");
     }
     function zoom(src){ lbImg.src=src; lb.classList.add("open"); }
-    function add(id){
-      const p = items.find(x=>x.id===id), f = cart.find(x=>x.id===id);
-      if(f) f.q++; else cart.push({id:p.id,n:p.n,en:p.en,p:p.p,q:1});
-      saveSession(); syncCart();
-    }
-    function chgQty(id,d){
-      const i = cart.findIndex(x=>x.id===id); if(i<0) return;
-      cart[i].q += d;
-      if(cart[i].q<=0) cart.splice(i,1);
-      saveSession(); syncCart();
-    }
+    function add(id){ const p=items.find(x=>x.id===id), f=cart.find(x=>x.id===id); if(f) f.q++; else cart.push({id:p.id,n:p.n,en:p.en,p:p.p,q:1}); saveSession(); syncCart(); }
+    function chgQty(id,d){ const i=cart.findIndex(x=>x.id===id); if(i<0) return; cart[i].q+=d; if(cart[i].q<=0) cart.splice(i,1); saveSession(); syncCart(); }
     function syncCart(){
-      const t = UI[lang];
-      const n = cart.reduce((s,x)=>s+x.q,0), tot = cart.reduce((s,x)=>s+x.p*x.q,0);
-      cartBtn.textContent = t.cart(n, tot);
-      clist.innerHTML = cart.length
-        ? cart.map(x=>`<div class="crow">
-            <div><strong>${lang==="en"?x.en:x.n}</strong><div style="font-size:13px;color:var(--muted)">${x.p*x.q} ${t.cur}</div></div>
-            <div class="qty"><button onclick="chgQty(${x.id},-1)">-</button><span>${x.q}</span><button onclick="chgQty(${x.id},1)">+</button></div>
-          </div>`).join("") + `<div class="crow"><strong>${t.total}</strong><strong>${tot} ${t.cur}</strong></div>`
-        : t.empty;
+      const t=UI[lang], n=cart.reduce((s,x)=>s+x.q,0), tot=cart.reduce((s,x)=>s+x.p*x.q,0);
+      cartBtn.textContent=t.cart(n,tot);
+      clist.innerHTML=cart.length ? cart.map(x=>`<div class="crow"><div><strong>${lang==="en"?x.en:x.n}</strong><div style="font-size:13px;color:var(--muted)">${x.p*x.q} ${t.cur}</div></div><div class="qty"><button onclick="chgQty(${x.id},-1)">-</button><span>${x.q}</span><button onclick="chgQty(${x.id},1)">+</button></div></div>`).join("")+`<div class="crow"><strong>${t.total}</strong><strong>${tot} ${t.cur}</strong></div>` : t.empty;
     }
-
     async function logToSheet(payload){
-      const bodyStr = JSON.stringify(payload);
-      for (const url of SHEET_WEBHOOK_URLS) {
-        if (!url || url.includes("BACKUP_EXEC_URL_HERE") || url.includes("YOUR_GOOGLE_SCRIPT")) continue;
-        try {
-          await fetch(url, {
-            method: "POST",
-            mode: "no-cors",
-            keepalive: true,
-            headers: { "Content-Type": "text/plain;charset=UTF-8" },
-            body: bodyStr
-          });
+      const bodyStr=JSON.stringify(payload);
+      for(const url of SHEET_WEBHOOK_URLS){
+        if(!url||url.includes("BACKUP_EXEC_URL_HERE")||url.includes("YOUR_GOOGLE_SCRIPT")) continue;
+        try{
+          await fetch(url,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"},body:bodyStr});
           return true;
-        } catch (e) {
-          if (navigator.sendBeacon) {
-            try {
-              const blob = new Blob([bodyStr], { type: "text/plain;charset=UTF-8" });
-              if (navigator.sendBeacon(url, blob)) return true;
-            } catch (err) {}
-          }
+        }catch(e){
+          if(navigator.sendBeacon){ try{ if(navigator.sendBeacon(url,new Blob([bodyStr],{type:"text/plain;charset=UTF-8"}))) return true; }catch(err){} }
         }
       }
       return false;
     }
-
     async function sendOrder(){
-      const t = UI[lang];
+      const t=UI[lang];
       if(!cart.length) return alert(t.alertEmpty);
-      const n = document.getElementById("custName").value.trim();
-      const phoneInput = document.getElementById("custPhone");
-      const ph = normalizeEgPhone(phoneInput.value);
-      const ar = document.getElementById("custArea").value.trim();
-      const ad = document.getElementById("custAddr").value.trim();
+      const n=document.getElementById("custName").value.trim(), phoneInput=document.getElementById("custPhone");
+      const ph=normalizeEgPhone(phoneInput.value), ar=document.getElementById("custArea").value.trim(), ad=document.getElementById("custAddr").value.trim();
       if(!n||!phoneInput.value.trim()||!ar||!ad) return alert(t.alertFields);
-
-      if(!isValidEgPhone(ph)){
-        phoneErr.textContent = t.phoneErr;
-        phoneErr.style.display = "block";
-        phoneInput.style.borderColor = "#b42318";
-        phoneInput.focus();
-        return;
-      }
+      if(!isValidEgPhone(ph)){ phoneErr.textContent=t.phoneErr; phoneErr.style.display="block"; phoneInput.style.borderColor="#b42318"; phoneInput.focus(); return; }
       clearPhoneErr();
-
-      const tot = cart.reduce((s,x)=>s+x.p*x.q,0);
-      const lines = cart.map(x=>`- ${lang==="en"?x.en:x.n} (${x.q})`).join("\n");
-      const orderId = "ORD-" + Date.now().toString().slice(-6);
-
-      sendBtn.disabled = true;
-      sendBtn.textContent = t.sending;
-
-      try {
-        await logToSheet({
-          orderId,
-          name: n,
-          phone: ph,
-          area: ar,
-          address: ad,
-          payment: "Cash on Delivery",
-          items: lines,
-          total: tot
-        });
-
-        const navUrl = "https://www.google.com/maps/dir/?api=1&destination=" +
-          encodeURIComponent([ad, ar, "Egypt"].filter(Boolean).join(", ")) +
-          "&travelmode=driving";
-        const summaryText =
-          (lang === "ar" ? "طلب جديد — مزارع الأقصى\n" : "New Order — Al Aqsa Farms\n") +
-          `Order ID: ${orderId}\n` +
-          `Name: ${n}\n` +
-          `Phone: ${ph}\n` +
-          `Area: ${ar}\n` +
-          `Address: ${ad}\n` +
-          `Payment: Cash on Delivery\n` +
-          `${lines}\n` +
-          `Total: ${tot} ${t.cur}\n` +
-          `Maps: ${navUrl}`;
-
-        doneOrderId.textContent = orderId;
-        doneMsg.textContent = t.doneMsg;
-        doneWa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(summaryText);
-
-        cart = [];
-        saveSession();
-        syncCart();
-        checkoutForm.style.display = "none";
-        orderDone.style.display = "block";
-      } catch (err) {
-        alert(lang === "ar" ? "حصل خطأ أثناء تسجيل الطلب، جرّب تاني." : "Error saving order, please try again.");
-      } finally {
-        sendBtn.disabled = false;
-        sendBtn.textContent = t.send;
+      const tot=cart.reduce((s,x)=>s+x.p*x.q,0), lines=cart.map(x=>`- ${lang==="en"?x.en:x.n} (${x.q})`).join("\n"), orderId="ORD-"+Date.now().toString().slice(-6);
+      sendBtn.disabled=true; sendBtn.textContent=t.sending;
+      try{
+        await logToSheet({orderId,name:n,phone:ph,area:ar,address:ad,payment:"Cash on Delivery",items:lines,total:tot});
+        const summaryText=(lang==="ar"?"طلب جديد — مزارع الأقصى\n":"New Order — Al Aqsa Farms\n")+`Order ID: ${orderId}\nName: ${n}\nPhone: ${ph}\nArea: ${ar}\nAddress: ${ad}\nPayment: Cash on Delivery\n${lines}\nTotal: ${tot} ${t.cur}`;
+        doneOrderId.textContent=orderId; doneMsg.textContent=t.doneMsg;
+        doneWa.href="https://wa.me/"+WA+"?text="+encodeURIComponent(summaryText);
+        cart=[]; saveSession(); syncCart(); checkoutForm.style.display="none"; orderDone.style.display="block";
+      }catch(err){
+        alert(lang==="ar"?"حصل خطأ أثناء تسجيل الطلب، جرّب تاني.":"Error saving order, please try again.");
+      }finally{
+        sendBtn.disabled=false; sendBtn.textContent=t.send;
       }
     }
-    window.addEventListener("hashchange", ()=>{ loadSession(); render(); });
+    window.addEventListener("hashchange",()=>{ loadSession(); render(); });
     loadSession(); render();
   </script>
 </body>
